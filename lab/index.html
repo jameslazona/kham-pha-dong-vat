@@ -257,8 +257,8 @@ body[data-xst=grip] .xs-grip,body[data-xst=leg] .xs-leg,body[data-xst=react] .xs
 .tabs button[data-go=race]{display:none}
 body[data-lab=matter] .tabs button[data-go=race]{display:inline-block}
 #drum{position:relative}
-#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#et6Host,#ptcHost{flex:1;min-width:0;display:flex}
-body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs{display:none}
+#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#et6Host,#ptcHost,#brwHost{flex:1;min-width:0;display:flex}
+body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs{display:none}
 #race{gap:.8rem;padding:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f1f8,#f7fafc)}
 #rcMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;min-height:0}
 #rcSide{width:21rem;flex:none;background:#fff;border-radius:1.1rem;padding:.8rem;box-shadow:0 .15rem .5rem rgba(18,38,58,.08);display:flex;flex-direction:column;gap:.45rem;overflow:auto}
@@ -476,7 +476,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
       </div>
     </section>
     <section class="gsec" data-g="7">
-      <h2 class="gh"><span class="gb">Middle School</span><span class="vi inline"> · Trung học cơ sở</span><small>7 activities</small></h2>
+      <h2 class="gh"><span class="gb">Middle School</span><span class="vi inline"> · Trung học cơ sở</span><small>8 activities</small></h2>
       <div class="cards">
       <div class="card">
         <canvas id="thumb3" width="600" height="340"></canvas>
@@ -495,6 +495,11 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <img class="thumb" src="ptc/thumb.webp" alt="">
         <h2>Particle Investigations: solids, liquids, dissolving and gases<span class="vi">Khám phá các hạt: chất rắn, chất lỏng, sự hòa tan và chất khí</span></h2>
         <button class="go" data-go="ptc">Start the simulation ➜</button>
+      </div>
+      <div class="card">
+        <img class="thumb" src="brw/thumb.webp" alt="">
+        <h2>Brownian Motion Simulator: smoke speck and air particles<span class="vi">Mô phỏng chuyển động Brown: hạt khói và hạt không khí</span></h2>
+        <button class="go" data-go="brw">Start the simulation ➜</button>
       </div>
       <div class="card">
         <canvas id="thumb5" width="600" height="340"></canvas>
@@ -799,6 +804,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
   <section class="screen" id="birds"><div id="birdsHost"></div></section>
   <section class="screen" id="alc"><div id="alcHost"></div></section>
   <section class="screen" id="ptc"><div id="ptcHost"></div></section>
+  <section class="screen" id="brw"><div id="brwHost"></div></section>
   <section class="screen" id="bdet"><div id="bdetHost"></div></section>
   <section class="screen" id="mdet"><div id="mdetHost"></div></section>
   <section class="screen" id="tdy"><div id="tdyHost"></div></section>
@@ -2018,6 +2024,87 @@ td:first-child{background:#fff6c8;color:#3a1878;font-weight:900;width:44%}
 <div class="top"><h1 id="ttl"></h1><div id="tabs" style="display:flex;gap:.4rem;flex-wrap:wrap"></div></div>
 <div class="main"><div class="sim"><canvas id="cv"></canvas><div class="hd"><h2 id="h2"></h2></div><div class="readout" id="ro"></div><div id="msg"></div></div><div class="side" id="side"></div></div>
 </div></template>
+<template id="brwTpl"><style>:host{--ink:#1c1840;--pur:#5b2a9e;--pur2:#7c3fd0;--sun:#ffd23f;--blue:#1f7ae0;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f1fb;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.vi{display:block;font-weight:700;opacity:.72;font-size:.78em;font-style:italic}
+.wrap{display:flex;flex-direction:column;flex:1;min-height:0}
+.top{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:linear-gradient(90deg,#3a1878,#6a31c4);color:#fff;flex-wrap:wrap;box-shadow:0 3px 10px #0003;z-index:2}
+.top h1{font-size:1.15rem;font-weight:900;margin-right:auto;line-height:1.05}.top h1 .vi{font-size:.72em}
+.tab{display:flex;align-items:center;gap:.45rem;background:#ffffff1f;border:2px solid #ffffff40;border-radius:.8rem;padding:.3rem .75rem .3rem .35rem;color:#fff;font-weight:800;font-size:.95rem;text-align:left;line-height:1.05}
+.tab b{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#ffffff30;font-size:1rem;flex:none}
+.tab .vi{font-size:.75em}
+.tab.on{background:#fff;color:var(--pur);border-color:#fff}.tab.on b{background:var(--sun);color:#3b2a00}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30vw,440px);gap:.7rem;padding:.7rem}
+.sim{position:relative;min-height:0;background:radial-gradient(ellipse at 40% 30%,#ffffff 0,#eef1f8 60%,#dfe4ef 100%);border-radius:1.2rem;box-shadow:inset 0 0 0 2px #fff,0 6px 20px #2a1a5a22;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hd{position:absolute;left:.8rem;top:.6rem;right:.8rem;display:flex;align-items:center;gap:.6rem;pointer-events:none}
+.hd h2{background:linear-gradient(90deg,#4b1f93,#7c3fd0);color:#fff;font-weight:900;font-size:clamp(1rem,1.9vw,1.6rem);padding:.35rem 1rem .35rem .6rem;border-radius:999px;box-shadow:0 4px 12px #4b1f9344;line-height:1.05;display:flex;align-items:center;gap:.5rem}
+.hd h2 em{font-style:normal;color:var(--sun)}.hd h2 .vi{font-size:.6em}
+.hd h2 i{font-style:normal;font-size:1.3em}
+.side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.6rem;padding-right:.1rem}
+.card{background:#fff;border-radius:1rem;padding:.75rem .9rem;box-shadow:0 4px 14px #2a1a5a18}
+.facts{background:#f6efff;border:2px solid #d9c4f7}
+.facts.bl{background:#eaf4ff;border-color:#bcd8f7}
+.facts ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.facts li{position:relative;padding-left:1.4rem;font-weight:800;font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.2}
+.facts li::before{content:"";position:absolute;left:0;top:.28rem;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c49af5,#6a2fc0)}
+.facts.bl li::before{background:radial-gradient(circle at 35% 35%,#8ec5ff,#1a62c9)}
+.facts li .vi{font-size:.78em}
+.ctl h3{font-size:.85rem;font-weight:900;letter-spacing:.06em;color:#6b5f8f;text-transform:uppercase;margin-bottom:.4rem}
+.ctl h3 .vi{display:inline;font-size:.95em;text-transform:none;letter-spacing:0;margin-left:.3rem}
+.ctl+.ctl{margin-top:.2rem}
+.btns{display:flex;gap:.45rem;flex-wrap:wrap}
+.b{background:#efeaff;color:#3a1878;font-weight:900;padding:.5rem .85rem;border-radius:.75rem;box-shadow:0 3px 0 #cfc3f0;font-size:.98rem;line-height:1.05;text-align:center}
+.b .vi{font-size:.72em}
+.b.on{background:var(--pur2);color:#fff;box-shadow:0 3px 0 #4b1f93}
+.b.go{background:#2f9e44;color:#fff;box-shadow:0 3px 0 #1d6b2c}
+.b.red{background:#e03131;color:#fff;box-shadow:0 3px 0 #9b1c1c}
+.b.blu{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1450a0}
+.b:active{transform:translateY(2px);box-shadow:none}
+input[type=range]{width:100%;accent-color:#7c3fd0;height:2rem}
+.val{display:flex;justify-content:space-between;font-weight:900;font-size:1.05rem}
+.think{background:#fff8dc;border:2px solid #f2c94c}
+.think .q{display:flex;gap:.6rem;align-items:flex-start;font-weight:900;font-size:clamp(.95rem,1.25vw,1.12rem);line-height:1.2}
+.think .q b{flex:none;background:#6a31c4;color:#fff;border-radius:999px;padding:.15rem .6rem;font-size:.9rem}
+.think .a{margin-top:.5rem;font-weight:800;color:#5a4400;font-size:.98rem;line-height:1.25;display:none}
+.think.open .a{display:block}
+.think .rv{margin-top:.5rem}
+.warn{background:#fff1f0;border:2px solid #f2a7a2;display:flex;gap:.6rem;align-items:center;font-weight:900;line-height:1.2;font-size:clamp(.92rem,1.2vw,1.08rem)}
+.warn .ex{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b6b,#c41414);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:900}
+table{width:100%;border-collapse:collapse;font-weight:800}
+td{border:1px solid #e3dcf5;padding:.3rem .5rem}
+td:first-child{background:#fff6c8;color:#3a1878;font-weight:900;width:44%}
+.voc td:first-child{width:40%}
+.ask li{list-style:none;display:flex;gap:.5rem;align-items:center;justify-content:space-between;font-weight:800;padding:.3rem 0;border-bottom:1px dashed #e6def7;line-height:1.15}
+.ask li .vi{font-size:.78em}
+.ask li button{flex:none;min-width:3.6rem;padding:.3rem .55rem;border-radius:.6rem;background:#efeaff;font-weight:900;color:#6a31c4}
+.ask li button.y{background:#ffe3e3;color:#d6336c}
+.ask li button.n{background:#ffe3e3;color:#c92a2a}
+.readout{position:absolute;right:.8rem;bottom:.7rem;display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end;pointer-events:none}
+.readout span{background:#ffffffe8;border-radius:.7rem;padding:.3rem .65rem;font-weight:900;font-size:clamp(.85rem,1.2vw,1.05rem);box-shadow:0 3px 10px #0002}
+.readout span small{display:block;font-size:.7em;color:#6b5f8f;font-weight:800}
+#msg{position:absolute;left:50%;top:4rem;transform:translate(-50%,-30px);opacity:0;background:#1c1840;color:#fff;font-weight:900;padding:.5rem 1rem;border-radius:999px;transition:.3s;pointer-events:none;text-align:center;font-size:1.05rem}
+#msg.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.main{grid-template-columns:1fr;grid-template-rows:minmax(320px,1fr) auto}.tab .vi{display:none}}
+.sim{background:#0b0d12}
+.tg{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.08rem;padding:.35rem 0;cursor:pointer}
+.tg input{width:1.5rem;height:1.5rem;accent-color:#7c3fd0}.tg .vi{font-size:.75em}
+.guide h3{font-weight:900;color:#5b2a9e;margin-bottom:.45rem;font-size:1.05rem}.guide h3 .vi{font-size:.75em}
+.steps{display:flex;flex-direction:column;gap:.35rem}
+.st{display:flex;align-items:center;gap:.55rem;text-align:left;font-weight:800;background:#f4f0ff;border:2px solid transparent;border-radius:.7rem;padding:.4rem .6rem;line-height:1.1}
+.st b{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#d9c9f7;color:#3a1878}
+.st.on{border-color:#7c3fd0;background:#ece3ff}.st.on b{background:#7c3fd0;color:#fff}.st .vi{font-size:.78em}
+.ask{margin-top:.6rem;background:#fff8dc;border:2px solid #f2c94c;border-radius:.8rem;padding:.55rem .75rem}
+.ask small{font-weight:900;color:#8a6a00;text-transform:uppercase;letter-spacing:.05em}.ask small .vi{display:inline;margin-left:.3rem;text-transform:none}
+.ask p{font-weight:900;font-size:clamp(1rem,1.35vw,1.2rem);margin-top:.35rem;line-height:1.2}.ask p .vi{font-size:.75em}
+.ask .obs{color:#2b7a3b}
+.concl{margin-top:.6rem;background:#e9f9ee;border:2px solid #69c07c;border-radius:.8rem;padding:.6rem .8rem;font-weight:900;font-size:1.1rem;color:#1d5c2c;line-height:1.25}.concl .vi{font-size:.8em}
+.note{font-weight:700;color:#5d5a70;font-size:.92rem;line-height:1.3}.note .vi{font-size:.9em}
+.hd h2{background:linear-gradient(90deg,#4b1f93cc,#7c3fd0cc)}</style><div class="wrap">
+<div class="top"><h1 id="ttl"></h1></div>
+<div class="main"><div class="sim"><canvas id="cv"></canvas><div class="hd"><h2 id="h2"></h2></div></div><div class="side" id="side"></div></div>
+</div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{opacity:.4;cursor:default}
@@ -2669,6 +2756,7 @@ function go(id){
   if(id==='race'&&cur!=='matter')return go('home');
   if(id==='race')rcRender();
   if(id==='freezer'&&cur!=='freeze')return go('home');
+  if(id==='brw'){document.body.dataset.lab='brw';$('#topic').innerHTML='Brownian Motion<span class="vi inline"> · Chuyển động Brown</span>'}
   if(id==='ptc'){document.body.dataset.lab='ptc';$('#topic').innerHTML='Particle Investigations<span class="vi inline"> · Khám phá các hạt</span>'}
   if(id==='neu2'){document.body.dataset.lab='neu2';$('#topic').innerHTML='Neutralisation Explorer<span class="vi inline"> · Khám phá phản ứng trung hòa</span>'}
   if(id==='chem'){document.body.dataset.lab='chem';$('#topic').innerHTML='Chemistry Mission Challenge<span class="vi inline"> · Thử thách nhiệm vụ hóa học</span>'}
@@ -8419,6 +8507,105 @@ function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))ret
 cv.addEventListener('pointerdown',e=>{const o=I[S.inv];if(o.down){const[x,y]=toD(e);if(o.down(x,y))cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{const o=I[S.inv];if(o.move){const[x,y]=toD(e);o.move(x,y)}});
 cv.addEventListener('pointerup',()=>{const o=I[S.inv];if(o.up)o.up()});
+document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
+new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');fit();render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
+render();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ===== Brownian Motion Simulator (Middle School) ===== */
+(()=>{const HOST=document.getElementById('brwHost'),ROOT=HOST.attachShadow({mode:'open'});ROOT.appendChild(document.getElementById('brwTpl').content.cloneNode(true));
+const $=s=>ROOT.querySelector(s),$$=s=>[...ROOT.querySelectorAll(s)];const SCR=document.getElementById('brw');
+let VI=document.body.classList.contains('vi-on');
+const bi=(en,vi)=>en+(VI?'<span class="vi">'+vi+'</span>':'');const tx=(en,vi)=>VI?vi:en;
+const cv=$('#cv'),ctx=cv.getContext('2d');const DW=1000,DH=620;let SC=1,OX=0,OY=0,DPR=1,SPR={};
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);SC=Math.min(r.width/DW,r.height/DH);OX=(r.width-DW*SC)/2;OY=(r.height-DH*SC)/2;SPR={}}
+new ResizeObserver(fit).observe(cv);
+function sprite(r){const k=r;if(SPR[k])return SPR[k];const s=Math.ceil(r*SC*DPR*2+4),c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),R=s/2-2;
+ const gr=g.createRadialGradient(s/2-R*.35,s/2-R*.4,R*.08,s/2,s/2,R);gr.addColorStop(0,'#f2fbff');gr.addColorStop(.4,'#7cc8ff');gr.addColorStop(1,'#1d5fb0');g.fillStyle=gr;g.beginPath();g.arc(s/2,s/2,R,0,7);g.fill();SPR[k]=c;return c}
+/* ---------- model ---------- */
+const CX=500,CY=310,FR=285;/* microscope field */
+const S={air:false,trail:false,speed:1,step:0,concl:false,paused:false};
+let air=[],sp,trail=[],hits=[],T=0;
+const AR=4,SR=17,SM=45;
+function reset(){air=[];for(let i=0;i<190;i++){let x,y;do{x=CX+(Math.random()*2-1)*FR;y=CY+(Math.random()*2-1)*FR}while(Math.hypot(x-CX,y-CY)>FR-8||Math.hypot(x-CX,y-CY)<SR+10);
+ const a=Math.random()*7,v=2.2+Math.random()*2.2;air.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v})}
+ sp={x:CX,y:CY,vx:0,vy:0,rot:0};trail=[{x:CX,y:CY}];hits=[];
+ // irregular smoke speck made of lumps
+ sp.lumps=Array.from({length:9},(_,i)=>{const a=i/9*7+Math.random()*.4,d=Math.random()*SR*.55;return{a,d,r:SR*(.45+Math.random()*.35)}})}
+function wall(p,r){const dx=p.x-CX,dy=p.y-CY,d=Math.hypot(dx,dy);if(d>FR-r){const nx=dx/d,ny=dy/d,vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=2*vn*nx;p.vy-=2*vn*ny}p.x=CX+nx*(FR-r);p.y=CY+ny*(FR-r)}}
+function step(dt){for(const a of air){a.x+=a.vx*dt;a.y+=a.vy*dt;wall(a,AR);
+  const dx=a.x-sp.x,dy=a.y-sp.y,d=Math.hypot(dx,dy),R=AR+SR;
+  if(d<R&&d>0){const nx=dx/d,ny=dy/d,rv=(a.vx-sp.vx)*nx+(a.vy-sp.vy)*ny;if(rv<0){const j=-2*rv/(1+1/SM);a.vx+=j*nx;a.vy+=j*ny;sp.vx-=j*nx/SM;sp.vy-=j*ny/SM;hits.push({x:sp.x+nx*SR,y:sp.y+ny*SR,nx,ny,t:14})}
+   a.x=sp.x+nx*R;a.y=sp.y+ny*R}}
+ sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;sp.rot+=(sp.vx-sp.vy)*.01*dt;
+ // keep the speck in the middle part of the field so it stays visible
+ const dx=sp.x-CX,dy=sp.y-CY,d=Math.hypot(dx,dy);if(d>FR*.72){sp.vx-=dx/d*.004*dt;sp.vy-=dy/d*.004*dt}wall(sp,SR)}
+/* ---------- drawing ---------- */
+function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);
+ // microscope body around the field
+ ctx.save();ctx.fillStyle='#0b0d12';ctx.fillRect(-300,-300,1600,1300);
+ let g=ctx.createRadialGradient(CX,CY,FR,CX,CY,FR+40);g.addColorStop(0,'#2c3039');g.addColorStop(.5,'#5d636e');g.addColorStop(1,'#1a1d23');ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,FR+34,0,7);ctx.fill();
+ // dark-field view: lit smoke cell
+ ctx.beginPath();ctx.arc(CX,CY,FR,0,7);ctx.save();ctx.clip();
+ g=ctx.createRadialGradient(CX-60,CY-40,10,CX,CY,FR);g.addColorStop(0,'#1b2738');g.addColorStop(.7,'#0d1522');g.addColorStop(1,'#04070c');ctx.fillStyle=g;ctx.fillRect(CX-FR,CY-FR,2*FR,2*FR);
+ // light beam from the side (the lamp in a smoke cell)
+ g=ctx.createLinearGradient(CX-FR,0,CX+FR,0);g.addColorStop(0,'rgba(255,240,200,.10)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(CX-FR,CY-120,2*FR,240);
+ // other faint smoke specks far away (out of focus)
+ for(let i=0;i<14;i++){const x=CX+Math.sin(i*12.9)*FR*.8+Math.sin(T*.01+i)*3,y=CY+Math.cos(i*7.3)*FR*.8+Math.cos(T*.013+i)*3;const r=4+(i%4)*2;g=ctx.createRadialGradient(x,y,0,x,y,r*2.4);g.addColorStop(0,'rgba(255,245,215,.28)');g.addColorStop(1,'rgba(255,245,215,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.4,0,7);ctx.fill()}
+ // trail
+ if(S.trail&&trail.length>1){ctx.lineJoin='round';ctx.lineCap='round';for(let i=1;i<trail.length;i++){const f=i/trail.length;ctx.strokeStyle='rgba(255,'+Math.round(120+100*f)+',60,'+(.25+.7*f)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}
+  ctx.fillStyle='#7CFF8A';ctx.beginPath();ctx.arc(trail[0].x,trail[0].y,5,0,7);ctx.fill()}
+ // air particles
+ if(S.air){for(const a of air){const s=sprite(AR),d=AR*2+4/(SC*DPR);ctx.drawImage(s,a.x-AR-2/(SC*DPR),a.y-AR-2/(SC*DPR),d,d)}
+  for(const h of hits){ctx.strokeStyle='rgba(140,220,255,'+(h.t/14)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(h.x,h.y,4+(14-h.t)*.8,0,7);ctx.stroke()}}
+ // smoke speck: glowing irregular particle of ash
+ ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(sp.rot);
+ g=ctx.createRadialGradient(0,0,SR*.3,0,0,SR*3);g.addColorStop(0,'rgba(255,236,190,.55)');g.addColorStop(1,'rgba(255,236,190,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,SR*3,0,7);ctx.fill();
+ for(const l of sp.lumps){const x=Math.cos(l.a)*l.d,y=Math.sin(l.a)*l.d;g=ctx.createRadialGradient(x-l.r*.3,y-l.r*.3,1,x,y,l.r);g.addColorStop(0,'#fffef6');g.addColorStop(.6,'#f3dfb0');g.addColorStop(1,'rgba(190,160,110,.85)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,l.r,0,7);ctx.fill()}
+ ctx.restore();
+ // vignette
+ g=ctx.createRadialGradient(CX,CY,FR*.65,CX,CY,FR);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');ctx.fillStyle=g;ctx.fillRect(CX-FR,CY-FR,2*FR,2*FR);
+ ctx.restore();
+ // eyepiece scale
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.font='700 11px Arial';ctx.fillStyle='rgba(255,255,255,.6)';ctx.textAlign='center';for(let i=0;i<=10;i++){const x=CX-100+i*20;ctx.beginPath();ctx.moveTo(x,CY+FR-34);ctx.lineTo(x,CY+FR-34-(i%5?6:12));ctx.stroke()}ctx.beginPath();ctx.moveTo(CX-100,CY+FR-34);ctx.lineTo(CX+100,CY+FR-34);ctx.stroke();
+ // side labels
+ const lab=(t,x,y,c,al,sz)=>{ctx.font='900 '+(sz||17)+'px Nunito,"Segoe UI",sans-serif';ctx.fillStyle=c;ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y)};
+ lab(tx('Microscope view of a smoke cell','Nhìn qua kính hiển vi vào buồng khói'),30,548,'#cfd6e4','left',16);
+ lab(tx('Smoke speck','Hạt khói'),815,250,'#ffe9b8');ctx.save();const g2=ctx.createRadialGradient(800,250,1,800,250,9);g2.addColorStop(0,'#fffef6');g2.addColorStop(1,'#d9b97a');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(800,250,8,0,7);ctx.fill();ctx.restore();
+ if(S.air){lab(tx('Air particles','Hạt không khí'),815,282,'#9fd3ff');ctx.drawImage(sprite(AR),796,278,8,8)}
+ if(S.trail){ctx.strokeStyle='#ffb347';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(792,314);ctx.lineTo(808,314);ctx.stroke();lab(tx('Path of the speck','Đường đi của hạt khói'),815,314,'#ffcf8a')}
+ lab(tx('Illustrative model. Particle sizes, speeds and','Mô hình minh họa. Kích thước, tốc độ và số'),30,575,'#8b94a6','left',13);lab(tx('numbers are not to scale.','lượng hạt không theo tỉ lệ thật.'),30,592,'#8b94a6','left',13);
+ if(S.paused)lab('⏸ '+tx('Paused','Tạm dừng'),CX,CY-FR+40,'#fff','center',20)}
+function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;if(!cv.width)fit();
+ if(!S.paused){const n=S.speed===.4?1:S.speed===1?2:4,dt=S.speed===.4?.4:1;for(let i=0;i<n;i++){step(dt*(S.speed===.4?1:.5));}T++;
+  if(T%2===0){const l=trail[trail.length-1];if(Math.hypot(sp.x-l.x,sp.y-l.y)>1.2){trail.push({x:sp.x,y:sp.y});if(trail.length>2500)trail.shift()}}
+  for(const h of hits)h.t--;hits=hits.filter(h=>h.t>0)}
+ draw()}
+/* ---------- side panel ---------- */
+const STEPS=[
+ {t:['Hide the air particles','Ẩn các hạt không khí'],air:false,trail:false,q:[['Can you see the smoke speck moving?','Các em có thấy hạt khói đang chuyển động không?'],['Is it moving in a straight line?','Nó có chuyển động theo đường thẳng không?']]},
+ {t:['Reveal the air particles','Hiện các hạt không khí'],air:true,trail:false,q:[['What is pushing the smoke speck?','Cái gì đang đẩy hạt khói?'],['Why does it change direction?','Vì sao nó đổi hướng?']]},
+ {t:['Turn on the movement trail','Bật đường đi của hạt khói'],air:true,trail:true,q:[['Look at the path. Is it straight or irregular?','Quan sát đường đi. Nó thẳng hay ngoằn ngoèo?']]}];
+function render(){$('#ttl').innerHTML=bi('Brownian Motion Simulator','Mô phỏng chuyển động Brown');
+ $('#h2').innerHTML='<i>💨</i><span>'+bi('Observe how moving air particles push a smoke speck.','Quan sát các hạt không khí chuyển động đẩy hạt khói như thế nào.')+'</span>';
+ const st=STEPS[S.step];
+ $('#side').innerHTML='<div class="card ctl">'+
+  '<label class="tg"><input type="checkbox" id="cA"'+(S.air?' checked':'')+'><span>'+bi('Show air particles','Hiện các hạt không khí')+'</span></label>'+
+  '<label class="tg"><input type="checkbox" id="cT"'+(S.trail?' checked':'')+'><span>'+bi('Show the movement trail','Hiện đường đi')+'</span></label>'+
+  '<h3 style="margin-top:.6rem">'+bi('Animation speed','Tốc độ chuyển động')+'</h3><div class="btns">'+[[.4,'Slow','Chậm'],[1,'Normal','Vừa'],[2,'Fast','Nhanh']].map(([v,e,vv])=>'<button class="b'+(S.speed===v?' on':'')+'" data-sp="'+v+'">'+bi(e,vv)+'</button>').join('')+'</div>'+
+  '<div class="btns" style="margin-top:.55rem"><button class="b" id="pz">'+(S.paused?'▶ '+bi('Play','Tiếp tục'):'⏸ '+bi('Pause','Tạm dừng'))+'</button><button class="b" id="ct">🧹 '+bi('Clear trail','Xóa đường đi')+'</button><button class="b" id="rs">↺ '+bi('Reset','Làm lại')+'</button></div></div>'+
+  '<div class="card guide"><h3>👩‍🏫 '+bi('Teacher-guided investigation','Hoạt động có hướng dẫn')+'</h3><div class="steps">'+STEPS.map((s,i)=>'<button class="st'+(S.step===i?' on':'')+'" data-st="'+i+'"><b>'+(i+1)+'</b>'+bi(s.t[0],s.t[1])+'</button>').join('')+'</div>'+
+  '<div class="ask"><small>'+bi('Ask students:','Hỏi học sinh:')+'</small>'+st.q.map(q=>'<p>“'+bi(q[0],q[1])+'”</p>').join('')+(S.step===2?'<p class="obs">👀 '+bi('Students should observe the irregular path.','Học sinh quan sát thấy đường đi ngoằn ngoèo, không đều.')+'</p>':'')+'</div>'+
+  '<div class="btns" style="margin-top:.5rem">'+(S.step<2?'<button class="b go" data-st="'+(S.step+1)+'">'+bi('Next step ➜','Bước tiếp theo ➜')+'</button>':'')+'<button class="b" id="cc">💡 '+(S.concl?bi('Hide conclusion','Ẩn kết luận'):bi('Show the conclusion','Xem kết luận'))+'</button></div>'+
+  (S.concl?'<div class="concl">'+bi('Moving air particles hit the smoke speck and push it in different directions.','Các hạt không khí chuyển động va vào hạt khói và đẩy nó theo nhiều hướng khác nhau.')+'</div>':'')+'</div>'+
+  '<div class="card note">ℹ️ '+bi('Illustrative model. Particle sizes, speeds and numbers are not to scale. Real air particles are far too small to see, even with a microscope.','Mô hình minh họa. Kích thước, tốc độ và số lượng hạt không theo tỉ lệ thật. Hạt không khí thật quá nhỏ, không thể nhìn thấy kể cả bằng kính hiển vi.')+'</div>';
+ $('#cA').onchange=e=>{S.air=e.target.checked;render()};$('#cT').onchange=e=>{S.trail=e.target.checked;if(S.trail)trail=[{x:sp.x,y:sp.y}];render()};
+ $$('[data-sp]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.sp;render()});$('#pz').onclick=()=>{S.paused=!S.paused;render()};
+ $('#ct').onclick=()=>{trail=[{x:sp.x,y:sp.y}]};$('#rs').onclick=()=>{reset();render()};
+ $$('[data-st]').forEach(b=>b.onclick=()=>{S.step=+b.dataset.st;const s=STEPS[S.step];S.air=s.air;if(s.trail&&!S.trail)trail=[{x:sp.x,y:sp.y}];S.trail=s.trail;render()});
+ $('#cc').onclick=()=>{S.concl=!S.concl;render()}}
+reset();
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');fit();render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
 render();requestAnimationFrame(loop);
