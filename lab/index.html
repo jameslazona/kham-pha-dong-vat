@@ -257,8 +257,8 @@ body[data-xst=grip] .xs-grip,body[data-xst=leg] .xs-leg,body[data-xst=react] .xs
 .tabs button[data-go=race]{display:none}
 body[data-lab=matter] .tabs button[data-go=race]{display:inline-block}
 #drum{position:relative}
-#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#et6Host,#ptcHost,#brwHost{flex:1;min-width:0;display:flex}
-body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs{display:none}
+#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#et6Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
+body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs{display:none}
 #race{gap:.8rem;padding:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f1f8,#f7fafc)}
 #rcMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;min-height:0}
 #rcSide{width:21rem;flex:none;background:#fff;border-radius:1.1rem;padding:.8rem;box-shadow:0 .15rem .5rem rgba(18,38,58,.08);display:flex;flex-direction:column;gap:.45rem;overflow:auto}
@@ -476,7 +476,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
       </div>
     </section>
     <section class="gsec" data-g="7">
-      <h2 class="gh"><span class="gb">Middle School</span><span class="vi inline"> · Trung học cơ sở</span><small>8 activities</small></h2>
+      <h2 class="gh"><span class="gb">Middle School</span><span class="vi inline"> · Trung học cơ sở</span><small>9 activities</small></h2>
       <div class="cards">
       <div class="card">
         <canvas id="thumb3" width="600" height="340"></canvas>
@@ -500,6 +500,11 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <img class="thumb" src="brw/thumb.webp" alt="">
         <h2>Brownian Motion Simulator: smoke speck and air particles<span class="vi">Mô phỏng chuyển động Brown: hạt khói và hạt không khí</span></h2>
         <button class="go" data-go="brw">Start the simulation ➜</button>
+      </div>
+      <div class="card">
+        <img class="thumb" src="pdl/thumb.webp" alt="">
+        <h2>Particle Detective Virtual Laboratory: 3 missions with a student worksheet<span class="vi">Phòng thí nghiệm ảo Thám tử hạt: 3 nhiệm vụ kèm phiếu học tập</span></h2>
+        <button class="go" data-go="pdl">Start the lab ➜</button>
       </div>
       <div class="card">
         <canvas id="thumb5" width="600" height="340"></canvas>
@@ -805,6 +810,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
   <section class="screen" id="alc"><div id="alcHost"></div></section>
   <section class="screen" id="ptc"><div id="ptcHost"></div></section>
   <section class="screen" id="brw"><div id="brwHost"></div></section>
+  <section class="screen" id="pdl"><div id="pdlHost"></div></section>
   <section class="screen" id="bdet"><div id="bdetHost"></div></section>
   <section class="screen" id="mdet"><div id="mdetHost"></div></section>
   <section class="screen" id="tdy"><div id="tdyHost"></div></section>
@@ -2105,6 +2111,76 @@ td:first-child{background:#fff6c8;color:#3a1878;font-weight:900;width:44%}
 <div class="top"><h1 id="ttl"></h1></div>
 <div class="main"><div class="sim"><canvas id="cv"></canvas><div class="hd"><h2 id="h2"></h2></div></div><div class="side" id="side"></div></div>
 </div></template>
+<template id="pdlTpl"><style>:host{--ink:#1c1840;--pur:#5b2a9e;--pur2:#7c3fd0;--sun:#ffd23f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f1fb;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.vi{display:block;font-weight:700;opacity:.72;font-size:.8em;font-style:italic}
+.wrap{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.top{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;background:linear-gradient(90deg,#2a1260,#6a31c4);color:#fff;box-shadow:0 3px 10px #0003;z-index:2}
+.top h1{font-size:1.15rem;font-weight:900;margin-right:auto;line-height:1.05}.top h1 .vi{font-size:.72em}
+#score{background:#fff;color:#7a5200;border-radius:999px;padding:.3rem .9rem;font-weight:900;font-size:1.1rem;box-shadow:inset 0 -3px 0 #f0c040}
+.hbtn{background:#ffffff24;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.3rem .9rem;font-weight:900}
+.b{background:#efeaff;color:#3a1878;font-weight:900;padding:.5rem .85rem;border-radius:.75rem;box-shadow:0 3px 0 #cfc3f0;font-size:.98rem;line-height:1.05;text-align:center}
+.b .vi{font-size:.72em}.b.on{background:var(--pur2);color:#fff;box-shadow:0 3px 0 #4b1f93}.b.go{background:#2f9e44;color:#fff;box-shadow:0 3px 0 #1d6b2c}.b.red{background:#e03131;color:#fff;box-shadow:0 3px 0 #9b1c1c}.b.blu{background:#1f7ae0;color:#fff;box-shadow:0 3px 0 #1450a0}
+.b:active{transform:translateY(2px);box-shadow:none}.b.sm{padding:.35rem .6rem;font-size:.85rem;border-radius:.6rem}
+.btns{display:flex;gap:.45rem;flex-wrap:wrap}
+.main{flex:1;min-height:0;padding:.7rem}
+.main.home{overflow:auto;background:radial-gradient(ellipse at 20% 0,#fff 0,#f3f1fb 50%,#e6e0f6 100%)}
+.hero{text-align:center;margin:.3rem 0 1rem}.hero h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1;color:#3a1878;text-shadow:0 3px 0 #fff}.hero h2 .vi{font-size:.45em}
+.ptoe{display:inline-flex;gap:.6rem;align-items:center;margin-top:.7rem;background:var(--sun);color:#3b2a00;border-radius:999px;padding:.35rem 1.2rem;font-weight:900;letter-spacing:.06em}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1200px;margin:0 auto}
+.mc{background:#fff;border-radius:1.2rem;overflow:hidden;text-align:left;box-shadow:0 6px 0 #0000000d,0 10px 26px #2a1a5a22;transition:transform .15s}.mc:active{transform:scale(.98)}
+.mc .pic{position:relative;height:clamp(130px,24vh,230px);background:#0b0d12}.mc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .num{position:absolute;left:.7rem;top:.7rem;background:var(--sun);color:#3b2a00;font-weight:900;border-radius:999px;padding:.25rem .8rem}
+.mc .ok{position:absolute;right:.7rem;top:.7rem;background:#2f9e44;color:#fff;font-weight:900;border-radius:999px;padding:.25rem .8rem;display:none}.mc.done .ok{display:block}
+.mc .tx{padding:.8rem 1rem}.mc h3{font-size:1.45rem;font-weight:900;color:#3a1878;line-height:1.05}.mc h3 .vi{font-size:.6em}.mc p{font-weight:800;color:#5d5a70;margin-top:.3rem}
+.hb{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.1rem 0 .5rem}.hb .b{font-size:1.1rem;padding:.7rem 1.1rem}
+.main.mis{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,460px);gap:.7rem}
+.sim{position:relative;display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:1.2rem;box-shadow:0 6px 20px #2a1a5a22;overflow:hidden}
+.sim.dark{background:#0b0d12}
+.mt{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem 0}.mt .mn{background:var(--sun);color:#3b2a00;border-radius:999px;padding:.2rem .8rem;font-weight:900}.mt h2{font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:900;color:#3a1878;line-height:1}.mt h2 .vi{font-size:.55em}.sim.dark .mt h2{color:#fff}
+.sbar{display:flex;align-items:center;gap:.3rem;padding:.5rem .8rem;flex-wrap:wrap}.sb{display:flex;align-items:center;gap:.35rem;background:#efeaff;border-radius:999px;padding:.3rem .8rem;font-weight:900;color:#5b2a9e;line-height:1}.sb i{font-style:normal}.sb .vi{display:none}
+.sb.on{background:var(--pur2);color:#fff;box-shadow:0 0 0 3px #d9c4f7}.sb.past{background:#d3f0da;color:#1d6b2c}.ar{color:#b9a9e0;font-weight:900}
+.sim.dark .sb{background:#ffffff1c;color:#e9e3ff}.sim.dark .sb.on{background:var(--pur2);color:#fff}.sim.dark .sb.past{background:#2f9e4466;color:#d3f0da}
+.cv{position:relative;flex:1;min-height:0}.cv>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0 .5rem .5rem}
+.tcol{display:flex;flex-direction:column;min-height:0;background:#f6f4fc;border-radius:.9rem;overflow:hidden}
+.tcol h5{font-size:.95rem;font-weight:900;color:#3a1878;padding:.4rem .6rem;background:#ece6fb}.tcol h5 .vi{display:inline;margin-left:.3rem;font-size:.8em}
+.tcol canvas{flex:1;min-height:0;width:100%;touch-action:none}
+.tbtn{display:flex;gap:.3rem;flex-wrap:wrap;padding:.4rem;justify-content:center}.tbtn .vi{display:none}
+.side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.6rem}
+.card{background:#fff;border-radius:1rem;padding:.75rem .9rem;box-shadow:0 4px 14px #2a1a5a18}
+.qh{margin:.2rem 0 .45rem}.qh h4{font-size:clamp(1rem,1.3vw,1.18rem);font-weight:900;line-height:1.2;margin-top:.3rem}.qh h4 .vi{font-size:.8em}
+.qh+.chs{margin-bottom:.4rem}.card .qh:not(:first-child){margin-top:.8rem;padding-top:.6rem;border-top:1px dashed #e0d8f5}
+.ws{display:inline-block;background:#fff3bf;color:#7a5200;border:1.5px solid #f2c94c;border-radius:999px;padding:.08rem .6rem;font-weight:900;font-size:.82rem}
+.chs{display:flex;flex-direction:column;gap:.35rem}
+.ch{display:flex;align-items:center;gap:.55rem;text-align:left;background:#f6f3ff;border:2.5px solid #e3dbf7;border-radius:.75rem;padding:.4rem .6rem;font-weight:800;line-height:1.15}
+.ch b{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#d9c9f7;color:#3a1878}.ch .vi{font-size:.8em}
+.ch.pick{border-color:#7c3fd0;background:#ece3ff}.ch.pick b{background:#7c3fd0;color:#fff}
+.ch.right{border-color:#2f9e44;background:#e6f7ea}.ch.right b{background:#2f9e44;color:#fff}.ch.wrong{border-color:#e03131;background:#fff0f0}.ch.wrong b{background:#e03131;color:#fff}
+.fb{margin-top:.4rem;font-weight:900;border-radius:.6rem;padding:.35rem .6rem;line-height:1.2}.fb.ok{background:#e6f7ea;color:#1d6b2c}.fb.no{background:#fff0f0;color:#b02525}.fb.pr{background:#fff8dc;color:#7a5200}.fb .vi{font-size:.8em}
+.sq{font-weight:800;margin:.55rem 0 .3rem}.sq .vi{font-size:.85em}
+.clue{font-weight:900;font-size:1.2rem;background:#fff8dc;border-radius:.7rem;padding:.5rem .7rem;margin-bottom:.5rem}.clue .vi{font-size:.75em}
+.stc{margin-top:.6rem;background:#f1f6ff;border:2px solid #cfe0fa;border-radius:.8rem;padding:.6rem .7rem}.stc h4{font-weight:900;color:#1450a0;letter-spacing:.04em}.stc h4 .vi{font-size:.8em}.stc p{font-weight:800;margin:.2rem 0 .5rem}.stc p .vi{font-size:.85em}
+.meter{display:flex;align-items:center;gap:.5rem;font-weight:900;flex-wrap:wrap}.meter span .vi,.meter b .vi{display:inline;margin-left:.25rem}.bars{display:flex;gap:.2rem}.bars i{width:1.6rem;height:.9rem;border-radius:.25rem;background:#dfe5ef}.bars i.on{background:linear-gradient(#ffb347,#e8590c)}
+.stc small{display:block;margin-top:.45rem;color:#6b6a80;font-weight:700;font-size:.8rem}.stc small .vi{font-size:.95em}
+.tip{background:#eef9f0;border:2px solid #b8e3c2;font-weight:800;line-height:1.3}.tip ol{margin:.4rem 0 0 1.3rem}.tip .vi{font-size:.85em}
+.look{margin-left:1.2rem;font-weight:800;line-height:1.3}.look li{margin:.3rem 0}.look .vi{font-size:.85em}
+table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}table.obs td,table.obs th{border:1px solid #ddd3f3;padding:.3rem;text-align:center}table.obs th{background:#f3eefe}table.obs td:first-child{background:#fff6c8;text-align:left}table.obs .vi{font-size:.8em}
+.big{font-weight:900;color:#e8590c;font-size:1.3rem;margin-bottom:.3rem}.big .vi{font-size:.7em}
+.nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.2rem}.nav .b{font-size:1.05rem}
+.cele{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#1c1040cc;overflow:hidden}
+.cb,.cert{background:#fff;border-radius:1.4rem;padding:1.4rem 2rem;text-align:center;box-shadow:0 20px 50px #0006;max-width:min(720px,92%)}
+.cb .big{font-size:4rem}.cb h2{font-size:2.2rem;font-weight:900;color:#3a1878}.cb h2 .vi{font-size:.5em}.cb p{font-weight:900;font-size:1.3rem;margin:.4rem 0 .8rem}
+.cert{border:10px double #7c3fd0}.cert .seal{font-size:3.4rem}.cert small{letter-spacing:.2em;font-weight:900;color:#7c3fd0}.cert h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:#3a1878;line-height:1}.cert h2 .vi{font-size:.45em}.cert p{font-weight:800;margin:.4rem 0}.cert p .vi{font-size:.85em}
+.cert input{font:inherit;font-weight:900;font-size:1.6rem;text-align:center;border:0;border-bottom:3px solid #b9a9e0;width:80%;padding:.2rem;color:#1c1840;outline:none;background:#faf8ff}
+.cert .sc{font-size:2rem;font-weight:900;color:#7a5200;margin:.3rem 0}.cert .mrow{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;font-weight:800;margin-bottom:.4rem}.cert .dt{color:#6b6a80}
+.conf{position:absolute;top:-3rem;font-size:2rem;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:900px){.main.mis{grid-template-columns:1fr;grid-template-rows:minmax(380px,1fr) auto}.mg{grid-template-columns:1fr}}
+</style><div class="wrap">
+<div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
+<div class="main" id="main"></div>
+</div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{opacity:.4;cursor:default}
@@ -2756,6 +2832,7 @@ function go(id){
   if(id==='race'&&cur!=='matter')return go('home');
   if(id==='race')rcRender();
   if(id==='freezer'&&cur!=='freeze')return go('home');
+  if(id==='pdl'){document.body.dataset.lab='pdl';$('#topic').innerHTML='Particle Detective Virtual Lab<span class="vi inline"> · Phòng thí nghiệm ảo Thám tử hạt</span>'}
   if(id==='brw'){document.body.dataset.lab='brw';$('#topic').innerHTML='Brownian Motion<span class="vi inline"> · Chuyển động Brown</span>'}
   if(id==='ptc'){document.body.dataset.lab='ptc';$('#topic').innerHTML='Particle Investigations<span class="vi inline"> · Khám phá các hạt</span>'}
   if(id==='neu2'){document.body.dataset.lab='neu2';$('#topic').innerHTML='Neutralisation Explorer<span class="vi inline"> · Khám phá phản ứng trung hòa</span>'}
@@ -8608,6 +8685,395 @@ function render(){$('#ttl').innerHTML=bi('Brownian Motion Simulator','Mô phỏn
 reset();
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');fit();render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
+render();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ===== Particle Detective Virtual Laboratory (Middle School) ===== */
+(()=>{const HOST=document.getElementById('pdlHost'),ROOT=HOST.attachShadow({mode:'open'});ROOT.appendChild(document.getElementById('pdlTpl').content.cloneNode(true));
+const $=s=>ROOT.querySelector(s),$$=s=>[...ROOT.querySelectorAll(s)];const SCR=document.getElementById('pdl');
+let VI=document.body.classList.contains('vi-on');
+const bi=(en,vi)=>en+(VI?'<span class="vi">'+vi+'</span>':'');const tx=(en,vi)=>VI?vi:en;
+let ctx=null,SC=1,OX=0,OY=0,DPR=1;const S={t:0};
+/* ---------- drawing helpers ---------- */
+let SPR={};
+function sprite(col,r){const k=col+'|'+r+'|'+SC+'|'+DPR;if(SPR[k])return SPR[k];const s=Math.ceil(r*SC*DPR*2+4),c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),R=s/2-2;
+ const gr=g.createRadialGradient(s/2-R*.35,s/2-R*.4,R*.08,s/2,s/2,R);const C=COL[col];gr.addColorStop(0,C[0]);gr.addColorStop(.35,C[1]);gr.addColorStop(1,C[2]);
+ g.fillStyle=gr;g.beginPath();g.arc(s/2,s/2,R,0,7);g.fill();g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(s/2-R*.35,s/2-R*.42,R*.28,R*.18,-.6,0,7);g.fill();SPR[k]=c;return c}
+const COL={blu:['#e8f4ff','#4aa3ff','#0b4fa8'],pl:['#eef0ff','#5a7cff','#1d2fa0'],wat:['#eaf8ff','#45b0f2','#0d5c9c'],sug:['#fffbe0','#ffcf33','#c47f00'],red:['#ffe8e8','#ff4d4d','#a30f0f'],gry:['#fff','#bbb','#666']};
+function ball(col,x,y,r){const s=sprite(col,r),d=r*2+4/(SC*DPR);ctx.drawImage(s,x-r-2/(SC*DPR),y-r-2/(SC*DPR),d,d)}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function label(t,x,y,sz,col,al){ctx.font='900 '+sz+'px Nunito,"Segoe UI",sans-serif';ctx.fillStyle=col||'#1c1840';ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+function pill(t,x,y,bg,fg,sz){ctx.font='900 '+(sz||17)+'px Nunito,"Segoe UI",sans-serif';const w=ctx.measureText(t).width+26;rr(x-w/2,y-16,w,32,16);ctx.fillStyle=bg;ctx.fill();label(t,x,y+1,sz||17,fg)}
+/* glass beaker, x = centre, y = bottom */
+function beakerBack(x,y,w,h){ctx.save();const g=ctx.createLinearGradient(x-w/2,0,x+w/2,0);g.addColorStop(0,'rgba(200,215,230,.35)');g.addColorStop(.5,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(190,205,225,.3)');
+ ctx.fillStyle=g;rr(x-w/2,y-h,w,h,16);ctx.fill();ctx.restore()}
+function beakerFront(x,y,w,h,grad){ctx.save();ctx.lineWidth=4;ctx.strokeStyle='rgba(120,140,165,.75)';ctx.beginPath();ctx.moveTo(x-w/2-6,y-h-4);ctx.quadraticCurveTo(x-w/2,y-h,x-w/2,y-h+10);ctx.lineTo(x-w/2,y-16);ctx.quadraticCurveTo(x-w/2,y,x-w/2+16,y);ctx.lineTo(x+w/2-16,y);ctx.quadraticCurveTo(x+w/2,y,x+w/2,y-16);ctx.lineTo(x+w/2,y-h+10);ctx.quadraticCurveTo(x+w/2,y-h,x+w/2+4,y-h-3);ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-w/2+12,y-h+22);ctx.lineTo(x-w/2+12,y-30);ctx.stroke();ctx.lineWidth=3;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(x+w/2-14,y-h+30);ctx.lineTo(x+w/2-14,y-h*.5);ctx.stroke();ctx.globalAlpha=1;
+ if(grad){ctx.strokeStyle='rgba(60,80,110,.55)';ctx.lineWidth=2;ctx.font='700 11px Nunito,sans-serif';ctx.fillStyle='rgba(60,80,110,.7)';ctx.textAlign='left';for(let i=1;i<=5;i++){const yy=y-h*i/6;ctx.beginPath();ctx.moveTo(x+w/2-40,yy);ctx.lineTo(x+w/2-22,yy);ctx.stroke();ctx.fillText(i*grad+'',x+w/2-62,yy)}}
+ ctx.restore()}
+function liquid(x,y,w,lv,c1,c2){if(lv<=0)return;ctx.save();rr(x-w/2+3,y-lv,w-6,lv-3,12);const g=ctx.createLinearGradient(0,y-lv,0,y);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(x,y-lv+2,w/2-4,6,0,0,7);ctx.fill();ctx.restore()}
+function magnifier(cx,cy,R,tx_,ty_,tr,draw,tint){ctx.save();ctx.strokeStyle='rgba(124,63,208,.35)';ctx.lineWidth=2;ctx.setLineDash([6,6]);
+ const a=Math.atan2(ty_-cy,tx_-cx),b=Math.asin(Math.min(1,(R-tr)/Math.hypot(tx_-cx,ty_-cy)));
+ for(const s of[1,-1]){const an=a+s*(Math.PI/2-b*0+0);ctx.beginPath();ctx.moveTo(cx+R*Math.cos(a+s*1.15),cy+R*Math.sin(a+s*1.15));ctx.lineTo(tx_+tr*Math.cos(a+s*1.15),ty_+tr*Math.sin(a+s*1.15));ctx.stroke()}
+ ctx.setLineDash([]);ctx.lineWidth=3;ctx.strokeStyle='#7c3fd0';ctx.beginPath();ctx.arc(tx_,ty_,tr,0,7);ctx.stroke();
+ ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=tint||'#f7f9ff';ctx.fill();ctx.save();ctx.clip();draw();ctx.restore();
+ const g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);g.addColorStop(0,'rgba(255,255,255,.25)');g.addColorStop(.7,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(80,60,140,.18)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+ ctx.lineWidth=12;ctx.strokeStyle='#3a2a6e';ctx.beginPath();ctx.arc(cx,cy,R+6,0,7);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#8f7ad6';ctx.beginPath();ctx.arc(cx,cy,R+1,0,7);ctx.stroke();
+ ctx.restore()}
+function thermo(x,y,h,frac,t){ctx.save();rr(x-9,y-h,18,h,9);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#8a94a6';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#e03131';const fh=(h-20)*Math.max(.04,Math.min(1,frac));ctx.fillRect(x-3.5,y-12-fh,7,fh);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.strokeStyle='#8a94a6';ctx.stroke();
+ for(let i=0;i<=10;i++){const yy=y-12-(h-20)*i/10;ctx.beginPath();ctx.moveTo(x+9,yy);ctx.lineTo(x+(i%5?14:18),yy);ctx.stroke()}pill(t,x,y-h-22,'#1c1840','#fff',16);ctx.restore()}
+/* ---------- realistic apparatus ---------- */
+const LG=(x0,y0,x1,y1,st)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+const RG=(x0,y0,r0,x1,y1,r1,st)=>{const g=ctx.createRadialGradient(x0,y0,r0,x1,y1,r1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+function ell(x,y,rx,ry,a0,a1,ccw){ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,a0==null?0:a0,a1==null?Math.PI*2:a1,!!ccw)}
+/* lab room: tiled wall and dark epoxy bench */
+function scene(benchY,x1){x1=x1||1000;ctx.save();ctx.fillStyle=LG(0,-40,0,benchY,[[0,'#eef1f5'],[1,'#d9dee6']]);ctx.fillRect(-400,-400,x1+800,benchY+400);
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;for(let y=benchY-46;y>-400;y-=46){ctx.beginPath();ctx.moveTo(-400,y);ctx.lineTo(x1+400,y);ctx.stroke()}
+ for(let r=0;r*46<benchY+400;r++)for(let x=-400+(r%2)*23;x<x1+400;x+=46){ctx.beginPath();ctx.moveTo(x,benchY-46*r);ctx.lineTo(x,benchY-46*(r+1));ctx.stroke()}
+ ctx.fillStyle=LG(0,benchY,0,benchY+120,[[0,'#3b424d'],[.08,'#2b3039'],[1,'#1b1f26']]);ctx.fillRect(-400,benchY,x1+800,600);
+ ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(-60,benchY,x1+120,3);ctx.restore()}
+function shadow(x,y,rx,ry,a){ctx.save();ctx.fillStyle=RG(x,y,0,x,y,rx,[[0,'rgba(0,0,0,'+(a||.45)+')'],[1,'rgba(0,0,0,0)']]);ctx.translate(x,y);ctx.scale(1,ry/rx);ctx.beginPath();ctx.arc(0,0,rx,0,7);ctx.fill();ctx.restore()}
+/* glass beaker in perspective. o: {liq:height of liquid, lc:[top,deep], inside(), mid() (after liquid, before glass front), grad:[step,label], cap:'250 mL'} */
+function beaker3D(cx,by,w,h,o){o=o||{};const rx=w/2,ry=w*.1,ty=by-h;ctx.save();
+ shadow(cx+8,by+4,rx*1.15,ry*1.3,.5);
+ // back half of the glass
+ ctx.beginPath();ctx.moveTo(cx-rx,ty);ctx.lineTo(cx-rx,by);ell(cx,by,rx,ry,Math.PI,0,true);ctx.lineTo(cx+rx,ty);ell(cx,ty,rx,ry,0,Math.PI,true);ctx.closePath();
+ ctx.fillStyle=LG(cx-rx,0,cx+rx,0,[[0,'rgba(190,205,222,.38)'],[.25,'rgba(240,246,252,.12)'],[.75,'rgba(240,246,252,.1)'],[1,'rgba(175,192,212,.38)']]);ctx.fill();
+ ctx.strokeStyle='rgba(150,166,186,.55)';ctx.lineWidth=1.5;ctx.beginPath();ell(cx,ty,rx-3,ry-1,Math.PI,0);ctx.stroke();
+ ctx.strokeStyle='rgba(150,166,186,.35)';ctx.beginPath();ell(cx,by-7,rx-4,ry-1,Math.PI,0);ctx.stroke();
+ if(o.inside)o.inside();
+ // liquid
+ if(o.liq>0){const ly=by-o.liq,lr=rx-3,c=o.lc||['rgba(170,215,250,.55)','rgba(70,150,225,.7)'];
+  ctx.beginPath();ctx.moveTo(cx-lr,ly);ctx.lineTo(cx-lr,by-6);ell(cx,by-6,lr,ry-1,Math.PI,0,true);ctx.lineTo(cx+lr,ly);ell(cx,ly,lr,ry-1,0,Math.PI);ctx.closePath();
+  ctx.fillStyle=LG(cx-lr,0,cx+lr,0,[[0,c[1]],[.18,c[0]],[.5,c[0]],[.82,c[0]],[1,c[1]]]);ctx.fill();
+  ctx.fillStyle=LG(0,ly,0,by,[[0,'rgba(255,255,255,0)'],[1,'rgba(0,40,90,.12)']]);ctx.fill();
+  ctx.beginPath();ell(cx,ly,lr,ry-1);ctx.fillStyle=LG(0,ly-ry,0,ly+ry,[[0,'rgba(255,255,255,.55)'],[1,'rgba(200,230,255,.35)']]);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();ell(cx,ly,lr,ry-1,0,Math.PI);ctx.stroke();
+  ctx.strokeStyle='rgba(60,110,170,.35)';ctx.lineWidth=1;ctx.beginPath();ell(cx,ly+1.5,lr,ry-.5,Math.PI*.05,Math.PI*.95);ctx.stroke()}
+ if(o.mid)o.mid();
+ // glass walls: thickness at the edges
+ ctx.fillStyle=LG(cx-rx,0,cx-rx+11,0,[[0,'rgba(110,130,152,.55)'],[1,'rgba(110,130,152,0)']]);ctx.fillRect(cx-rx,ty,11,h);
+ ctx.fillStyle=LG(cx+rx,0,cx+rx-11,0,[[0,'rgba(110,130,152,.55)'],[1,'rgba(110,130,152,0)']]);ctx.fillRect(cx+rx-11,ty,11,h);
+ ctx.strokeStyle='rgba(120,138,160,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx-rx,ty);ctx.lineTo(cx-rx,by);ell(cx,by,rx,ry,Math.PI,0,true);ctx.lineTo(cx+rx,ty);ctx.stroke();
+ // thick base
+ ctx.beginPath();ell(cx,by,rx,ry,0,Math.PI);ctx.lineTo(cx-rx,by-7);ell(cx,by-7,rx,ry,Math.PI,0,true);ctx.closePath();ctx.fillStyle='rgba(185,205,225,.45)';ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.5;ctx.beginPath();ell(cx,by-7,rx-2,ry-1,.15,Math.PI-.15);ctx.stroke();
+ // rim with thickness + pouring spout
+ ctx.lineWidth=5;ctx.strokeStyle='rgba(225,235,246,.95)';ctx.beginPath();ell(cx,ty,rx,ry,0,Math.PI);ctx.stroke();
+ ctx.lineWidth=1.4;ctx.strokeStyle='rgba(120,138,160,.9)';ctx.beginPath();ell(cx,ty,rx+2,ry+1.5,-.05,Math.PI+.05);ctx.stroke();ctx.beginPath();ell(cx,ty,rx,ry,Math.PI,0);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(cx-rx-1,ty-3);ctx.quadraticCurveTo(cx-rx-14,ty-8,cx-rx-12,ty+2);ctx.quadraticCurveTo(cx-rx-6,ty+6,cx-rx+2,ty+7);ctx.fillStyle='rgba(225,235,246,.9)';ctx.fill();ctx.stroke();
+ // printed white enamel graduations
+ if(o.grad){ctx.font='800 12px Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';const n=o.grad[2]||5;
+  for(let i=1;i<=n;i++){const yy=by-12-(h-34)*i/(n+.6);ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2.2;ctx.beginPath();ell(cx,yy,rx-2,ry-1,Math.PI*.55,Math.PI*(i%2?.66:.71));ctx.stroke();
+   ctx.strokeStyle='rgba(70,85,105,.35)';ctx.lineWidth=.8;ctx.beginPath();ell(cx,yy+1.4,rx-2,ry-1,Math.PI*.55,Math.PI*(i%2?.66:.71));ctx.stroke();
+   if(i%2===0||n<=6){ctx.fillStyle='rgba(70,85,105,.45)';ctx.fillText(i*o.grad[0]+'',cx-rx*.62+1,yy+5.5);ctx.fillStyle='#fff';ctx.fillText(i*o.grad[0]+'',cx-rx*.62,yy+4.5)}}
+  ctx.fillStyle='rgba(255,255,255,.88)';rr(cx+rx*.3,ty+ry+14,rx*.48,40,4);ctx.fill();ctx.fillStyle='#5b6b80';ctx.font='900 13px Arial,sans-serif';ctx.textAlign='center';ctx.fillText(o.grad[1],cx+rx*.54,ty+ry+28);ctx.font='700 10px Arial,sans-serif';ctx.fillText('Borosilicate',cx+rx*.54,ty+ry+44)}
+ // specular highlights
+ ctx.fillStyle=LG(cx-rx*.8,0,cx-rx*.62,0,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.75)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(cx-rx*.8,ty+ry+10,rx*.18,h-ry-28);
+ ctx.fillStyle=LG(cx+rx*.7,0,cx+rx*.8,0,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.45)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(cx+rx*.7,ty+ry+18,rx*.1,h*.55);
+ ctx.restore()}
+/* conical (Erlenmeyer) flask: profile radius at height */
+function flaskR(t,R,nr){/* t = 0 bottom .. 1 top */if(t>.66)return nr;const u=t/.66;return R-(R-nr)*Math.pow(u,1.05)}
+function flaskVol(by,h,R,nr,ly){let s=0;for(let y=by;y>ly;y-=1){s+=2*flaskR((by-y)/h,R,nr)}return s}
+function flaskLevel(by,h,R,nr,A){let lo=by-h,hi=by;for(let k=0;k<30;k++){const m=(lo+hi)/2;if(flaskVol(by,h,R,nr,m)>A)lo=m;else hi=m}return(lo+hi)/2}
+function flask3D(cx,by,h,R,nr,o){o=o||{};const ty=by-h,K=.2;ctx.save();shadow(cx+8,by+3,R*1.15,R*K*1.3,.5);
+ const side=s=>{const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([cx+s*flaskR(t,R,nr),by-t*h])}return pts};const L=side(-1),Rt=side(1);
+ const body=()=>{ctx.beginPath();L.slice().reverse().forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ell(cx,by,R,R*K,Math.PI,0,true);Rt.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath()};
+ body();ctx.fillStyle=LG(cx-R,0,cx+R,0,[[0,'rgba(185,202,220,.4)'],[.3,'rgba(240,246,252,.12)'],[.7,'rgba(240,246,252,.1)'],[1,'rgba(175,192,212,.4)']]);ctx.fill();
+ if(o.A>1){const ly=flaskLevel(by,h,R,nr,o.A),lr=flaskR((by-ly)/h,R,nr)-2.5;ctx.save();body();ctx.clip();
+  ctx.fillStyle=LG(cx-R,0,cx+R,0,[[0,'rgba(60,140,220,.75)'],[.2,'rgba(150,205,250,.6)'],[.8,'rgba(150,205,250,.6)'],[1,'rgba(60,140,220,.75)']]);ctx.fillRect(cx-R-5,ly,2*R+10,by-ly+R*K+5);ctx.restore();
+  ctx.beginPath();ell(cx,ly,lr,lr*K*.9);ctx.fillStyle='rgba(220,240,255,.6)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.5;ctx.beginPath();ell(cx,ly,lr,lr*K*.9,0,Math.PI);ctx.stroke()}
+ if(o.mid)o.mid();
+ // walls
+ ctx.lineJoin='round';for(const s of[-1,1]){const P=s<0?L:Rt;ctx.strokeStyle='rgba(110,130,152,.35)';ctx.lineWidth=9;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0]-s*3,p[1]):ctx.moveTo(p[0]-s*3,p[1]));ctx.stroke();
+  ctx.strokeStyle='rgba(120,138,160,.95)';ctx.lineWidth=1.6;ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}
+ ctx.beginPath();ell(cx,by,R,R*K,0,Math.PI);ctx.stroke();ctx.beginPath();ell(cx,by,R,R*K,0,Math.PI);ctx.lineTo(cx-R+2,by-7);ell(cx,by-7,R-2,R*K,Math.PI,0,true);ctx.closePath();ctx.fillStyle='rgba(185,205,225,.45)';ctx.fill();
+ // neck rim
+ ctx.lineWidth=6;ctx.strokeStyle='rgba(225,235,246,.95)';ctx.beginPath();ell(cx,ty,nr+3,(nr+3)*K);ctx.stroke();ctx.lineWidth=1.4;ctx.strokeStyle='rgba(120,138,160,.9)';ctx.beginPath();ell(cx,ty,nr+6,(nr+6)*K);ctx.stroke();ctx.beginPath();ell(cx,ty,nr,nr*K);ctx.stroke();
+ // printing and highlights
+ ctx.font='800 11px Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';for(let i=1;i<=4;i++){const yy=by-14-i*h*.13,r=flaskR((by-yy)/h,R,nr);ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.beginPath();ell(cx,yy,r-3,(r-3)*K,Math.PI*.56,Math.PI*.7);ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(i*50+'',cx-r*.52,yy+5)}
+ ctx.fillStyle='rgba(255,255,255,.88)';rr(cx+8,by-h*.28,R*.5,22,4);ctx.fill();ctx.fillStyle='#5b6b80';ctx.font='900 12px Arial,sans-serif';ctx.textAlign='center';ctx.fillText('250 mL',cx+8+R*.25,by-h*.28+11);
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();for(let i=4;i<=24;i++){const t=i/40,p=[cx-flaskR(t,R,nr)*.72,by-t*h];i===4?ctx.moveTo(...p):ctx.lineTo(...p)}ctx.stroke();
+ ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-nr*.55,by-h*.72);ctx.lineTo(cx-nr*.55,by-h*.95);ctx.stroke();ctx.restore()}
+/* hot plate */
+function hotplate(cx,ty,heat,temp){ctx.save();shadow(cx,ty+112,230,26,.6);
+ // body front
+ ctx.fillStyle=LG(0,ty,0,ty+108,[[0,'#fbfbfc'],[.6,'#e4e7ec'],[1,'#b9bec8']]);rr(cx-200,ty,400,108,14);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(cx-192,ty+3,384,2);
+ // control panel
+ ctx.fillStyle=LG(0,ty+30,0,ty+92,[[0,'#2c313a'],[1,'#171a20']]);rr(cx-180,ty+28,360,64,10);ctx.fill();
+ ctx.fillStyle='#0b0c0f';rr(cx-50,ty+40,100,40,5);ctx.fill();ctx.font='700 28px "Courier New",monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ff3b30';ctx.shadowColor='#ff3b30';ctx.shadowBlur=8;ctx.fillText(String(Math.round(temp)).padStart(3,' '),cx-8,ty+61);ctx.shadowBlur=0;ctx.font='700 13px Arial';ctx.fillText('°C',cx+34,ty+55);
+ for(const [kx,lab,val] of [[cx-120,'HEAT',heat],[cx+120,'STIR',.25]]){ctx.fillStyle=RG(kx-6,ty+54,2,kx,ty+60,24,[[0,'#ffffff'],[.45,'#c9ced6'],[1,'#6e7682']]);ctx.beginPath();ctx.arc(kx,ty+60,22,0,7);ctx.fill();
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;ctx.strokeStyle='rgba(60,66,76,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(kx+19*Math.cos(a),ty+60+19*Math.sin(a));ctx.lineTo(kx+22*Math.cos(a),ty+60+22*Math.sin(a));ctx.stroke()}
+  const a=-Math.PI*1.25+val*Math.PI*1.5;ctx.strokeStyle='#e03131';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(kx+6*Math.cos(a),ty+60+6*Math.sin(a));ctx.lineTo(kx+17*Math.cos(a),ty+60+17*Math.sin(a));ctx.stroke();
+  ctx.fillStyle='#aeb5c0';ctx.font='800 10px Arial';ctx.fillText(lab,kx+(kx<cx?42:-42),ty+38)}
+ ctx.fillStyle=heat>.15?'#ff8c00':'#4a3a20';if(heat>.15){ctx.shadowColor='#ff8c00';ctx.shadowBlur=10}ctx.beginPath();ctx.arc(cx+70,ty+46,4,0,7);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#aeb5c0';ctx.font='800 9px Arial';ctx.fillText('HOT',cx+70,ty+60);
+ // top plate in perspective (ceramic)
+ ctx.beginPath();ctx.moveTo(cx-200,ty+2);ctx.lineTo(cx-176,ty-34);ctx.lineTo(cx+176,ty-34);ctx.lineTo(cx+200,ty+2);ctx.closePath();ctx.fillStyle=LG(0,ty-34,0,ty,[[0,'#d4d8de'],[1,'#f2f3f5']]);ctx.fill();
+ ctx.beginPath();ctx.moveTo(cx-178,ty-2);ctx.lineTo(cx-160,ty-30);ctx.lineTo(cx+160,ty-30);ctx.lineTo(cx+178,ty-2);ctx.closePath();ctx.fillStyle=LG(0,ty-30,0,ty,[[0,'#e9ebee'],[1,'#fdfdfd']]);ctx.fill();
+ if(heat>.02){ctx.save();ctx.clip();ctx.fillStyle=RG(cx,ty-16,5,cx,ty-16,170,[[0,'rgba(255,90,10,'+(.9*heat)+')'],[.6,'rgba(255,60,0,'+(.45*heat)+')'],[1,'rgba(255,60,0,0)']]);ctx.fillRect(cx-200,ty-40,400,50);ctx.restore()}
+ ctx.strokeStyle='rgba(0,0,0,.15)';ctx.lineWidth=1;ctx.stroke();
+ // heat shimmer
+ if(heat>.25){ctx.strokeStyle='rgba(255,255,255,'+(.25*heat)+')';ctx.lineWidth=2;for(let i=0;i<6;i++){ctx.beginPath();const x0=cx-150+i*60;for(let y=ty-36;y>ty-90;y-=4){const x=x0+Math.sin(y*.15+S.t*.12+i)*4;y===ty-36?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}}
+ ctx.restore()}
+/* digital balance */
+function balance(cx,ty,reading){ctx.save();shadow(cx,ty+92,190,22,.55);
+ ctx.beginPath();ctx.moveTo(cx-170,ty+4);ctx.lineTo(cx-150,ty-24);ctx.lineTo(cx+150,ty-24);ctx.lineTo(cx+170,ty+4);ctx.closePath();ctx.fillStyle=LG(0,ty-24,0,ty,[[0,'#d9dce1'],[1,'#f4f5f7']]);ctx.fill();
+ ctx.fillStyle=LG(0,ty,0,ty+86,[[0,'#f7f8fa'],[1,'#c3c8d0']]);rr(cx-170,ty,340,86,10);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle='#2b3038';rr(cx-150,ty+18,300,54,8);ctx.fill();
+ ctx.fillStyle=LG(0,ty+26,0,ty+64,[[0,'#c8e6a0'],[1,'#a9cf7e']]);rr(cx-70,ty+26,140,38,4);ctx.fill();ctx.font='700 30px "Courier New",monospace';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#1d2a12';ctx.fillText(reading,cx+52,ty+46);ctx.font='800 14px Arial';ctx.textAlign='left';ctx.fillText('g',cx+54,ty+50);
+ for(const [bx,t] of [[cx-115,'ON/OFF'],[cx+115,'TARE']]){ctx.fillStyle=LG(0,ty+34,0,ty+56,[[0,'#5a616d'],[1,'#3a4049']]);rr(bx-26,ty+34,52,22,6);ctx.fill();ctx.fillStyle='#dfe3e8';ctx.font='800 10px Arial';ctx.textAlign='center';ctx.fillText(t,bx,ty+45)}
+ // stainless steel pan
+ ctx.fillStyle='#8f97a3';ctx.fillRect(cx-14,ty-30,28,10);ctx.beginPath();ell(cx,ty-30,130,20);ctx.fillStyle=RG(cx-40,ty-38,5,cx,ty-30,135,[[0,'#ffffff'],[.4,'#d5d9df'],[.8,'#a7aeb8'],[1,'#7d8591']]);ctx.fill();
+ ctx.strokeStyle='rgba(60,66,76,.5)';ctx.stroke();ctx.beginPath();ell(cx,ty-33,122,16);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.stroke();ctx.restore()}
+/* glass laboratory thermometer as a thin rod from bulb (x1,y1) to top (x2,y2) */
+function thermoGlass(x1,y1,x2,y2,frac,txt){const L=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1);ctx.save();ctx.translate(x1,y1);ctx.rotate(a);
+ ctx.fillStyle=LG(0,-7,0,7,[[0,'rgba(170,190,210,.8)'],[.35,'rgba(255,255,255,.95)'],[1,'rgba(150,170,195,.85)']]);rr(0,-6,L,12,6);ctx.fill();ctx.strokeStyle='rgba(110,128,150,.8)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle='#fffdf5';ctx.fillRect(22,-1,L-36,5);
+ ctx.strokeStyle='#333';ctx.lineWidth=.8;for(let i=0;i<=20;i++){const x=26+(L-44)*i/20;ctx.beginPath();ctx.moveTo(x,3.5);ctx.lineTo(x,i%5?1.5:-.5);ctx.stroke()}
+ ctx.fillStyle='#d61f1f';ctx.fillRect(4,-1.6,22+(L-44)*frac,3.2);ctx.beginPath();ell(4,0,9,7.5);ctx.fillStyle=RG(1,-3,1,4,0,9,[[0,'#ff8080'],[1,'#b80f0f']]);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(14,-4.5,L-24,1.5);ctx.restore();if(txt)pill(txt,x2+4,y2-22,'#1c1840','#fff',15)}
+function glassRod(x1,y1,x2,y2,w){ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(120,140,165,.7)';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ ctx.strokeStyle='rgba(225,236,248,.85)';ctx.lineWidth=w-3;ctx.stroke();const n=Math.hypot(x2-x1,y2-y1),ox=-(y2-y1)/n*w*.22,oy=(x2-x1)/n*w*.22;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1+ox,y1+oy);ctx.lineTo(x2+ox,y2+oy);ctx.stroke();ctx.restore()}
+/* ---------- particle physics (2-D molecular dynamics) ---------- */
+function W(o){return Object.assign({p:[],x0:0,y0:0,x1:300,y1:300,r:10,g:0,gx:0,att:0,v:1,K:.6,top:null,topF:0,topV:0,sub:2,e:1},o)}
+function add(w,x,y,o){const a=Math.random()*7,s=w.v;w.p.push(Object.assign({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,fx:0,fy:0,hx:x,hy:y,k:0,c:'blu'},o||{}))}
+function step(w){const P=w.p,n=P.length,d0=2*w.r,rc=d0*1.55;for(let s=0;s<w.sub;s++){let fTop=0;
+ for(const p of P){p.fx=w.gx;p.fy=w.g;if(p.k){p.fx-=p.k*(p.x-p.hx);p.fy-=p.k*(p.y-p.hy)}}
+ for(let i=0;i<n;i++){const a=P[i];for(let j=i+1;j<n;j++){const b=P[j];const dx=b.x-a.x;if(dx>rc||dx<-rc)continue;const dy=b.y-a.y;if(dy>rc||dy<-rc)continue;const d2=dx*dx+dy*dy;if(d2>=rc*rc||d2<1e-6)continue;const d=Math.sqrt(d2);let F;
+  if(d<d0)F=-w.K*(d0-d);else{if(!w.att||(a.free!==b.free&&w.mix===0))continue;const m=(d0+rc)/2,hw=(rc-d0)/2;F=w.att*(1-Math.abs(d-m)/hw)*(a.att0===0||b.att0===0?.3:1)}
+  const ux=dx/d,uy=dy/d;a.fx+=F*ux;a.fy+=F*uy;b.fx-=F*ux;b.fy-=F*uy}}
+ let ke=0;for(const p of P){p.vx+=p.fx;p.vy+=p.fy;const sp=p.vx*p.vx+p.vy*p.vy;if(sp>64){const f=8/Math.sqrt(sp);p.vx*=f;p.vy*=f}p.x+=p.vx/w.sub*1;p.y+=p.vy/w.sub*1;ke+=p.vx*p.vx+p.vy*p.vy;
+  const r=w.r;if(p.x<w.x0+r){p.x=w.x0+r;p.vx=Math.abs(p.vx)*w.e}if(p.x>w.x1-r){p.x=w.x1-r;p.vx=-Math.abs(p.vx)*w.e}if(p.y>w.y1-r){p.y=w.y1-r;p.vy=-Math.abs(p.vy)*w.e}
+  const t=w.top===null?w.y0:w.top;if(p.y<t+r){const pen=t+r-p.y;if(w.top!==null){fTop+=pen*w.K}p.y=t+r;p.vy=Math.abs(p.vy)*w.e+(w.topV>0?w.topV:0)}
+  if(w.xr!=null&&p.x>w.xr-r){const pen=p.x-(w.xr-r);w.hitR=(w.hitR||0)+Math.abs(p.vx);p.x=w.xr-r;p.vx=-Math.abs(p.vx)+(w.xrV<0?w.xrV:0)}}
+ w.fTop=fTop;
+ const T=ke/Math.max(1,n);if(T>0){const lam=Math.sqrt(1+.08*((w.v*w.v)/T-1));for(const p of P){p.vx*=lam;p.vy*=lam}}}}
+function clipBelow(poly,lv){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ia=a[1]>=lv,ib=b[1]>=lv;if(ia)out.push(a);if(ia!==ib){const t=(lv-a[1])/(b[1]-a[1]);out.push([a[0]+t*(b[0]-a[0]),lv])}}return out}
+function area(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2}
+function levelFor(poly,A){let lo=Math.min(...poly.map(p=>p[1])),hi=Math.max(...poly.map(p=>p[1]));if(A<=0)return hi;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(area(clipBelow(poly,m))>A)lo=m;else hi=m}return(lo+hi)/2}
+function fillPoly(p,c1,c2){if(p.length<3)return;const ys=p.map(q=>q[1]);const g=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill()}
+function strokePoly(p,close){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(close)ctx.closePath();ctx.stroke()}
+
+/* ---------- canvas views ---------- */
+let VIEWS=[];
+function view(el,dw,dh,draw,o){const v={el,c:el.getContext('2d'),dw,dh,draw,SC:1,OX:0,OY:0,DPR:1,w:0,h:0};
+ el.addEventListener('pointerdown',e=>{if(o&&o.down){const p=toD(v,e);if(o.down(p[0],p[1]))el.setPointerCapture(e.pointerId)}});
+ el.addEventListener('pointermove',e=>{if(o&&o.move){const p=toD(v,e);o.move(p[0],p[1])}});el.addEventListener('pointerup',()=>{if(o&&o.up)o.up()});return v}
+function toD(v,e){const r=v.el.getBoundingClientRect();return[(e.clientX-r.left-v.OX)/v.SC,(e.clientY-r.top-v.OY)/v.SC]}
+function use(v){const r=v.el.getBoundingClientRect();if(!r.width)return false;if(r.width!==v.w||r.height!==v.h){v.w=r.width;v.h=r.height;v.DPR=Math.min(2,window.devicePixelRatio||1);v.el.width=Math.round(r.width*v.DPR);v.el.height=Math.round(r.height*v.DPR);v.SC=Math.min(r.width/v.dw,r.height/v.dh);v.OX=(r.width-v.dw*v.SC)/2;v.OY=(r.height-v.dh*v.SC)/2}
+ ctx=v.c;SC=v.SC;OX=v.OX;OY=v.OY;DPR=v.DPR;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,v.el.width,v.el.height);ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);return true}
+/* ---------- state ---------- */
+const G={v:'home',step:0,pts:[0,0,0],done:[0,0,0],ans:{},name:''};
+function save(){try{localStorage.setItem('pdl-state',JSON.stringify(G))}catch(_){}}
+try{const s=JSON.parse(localStorage.getItem('pdl-state')||'null');if(s&&s.pts)Object.assign(G,s)}catch(_){}
+const total=()=>G.pts.reduce((a,b)=>a+b,0);
+/* answer a scored question once: first try decides the point */
+function answer(key,mi,ok){if(G.ans[key]===undefined){G.ans[key]=ok?1:0;if(ok)G.pts[mi]++}else if(!G.ans[key]&&ok){G.ans[key+'_r']=1}save()}
+/* ---------- Mission 1: Particle Builder ---------- */
+const PB={state:'solid',paused:false,ch:0,
+ mk(st){const w=W({x0:0,x1:560,y0:0,y1:380,r:14,g:0,att:0,v:1,K:.7,sub:2,e:1});const old=this.w;
+  for(let j=0;j<7;j++)for(let i=0;i<10;i++){const hx=280-4.5*29+i*29,hy=380-15-j*25.5;const o=old&&old.p[j*10+i];add(w,o?o.x:hx,o?o.y:hy,{hx,hy,c:'blu'});if(o){w.p[w.p.length-1].vx=o.vx;w.p[w.p.length-1].vy=o.vy}}
+  this.w=w;this.set(st)},
+ set(st){this.state=st;const w=this.w;if(st==='solid'){w.g=.01;w.att=.05;w.v=.32;for(const p of w.p){p.k=.08}}
+  else if(st==='liquid'){w.g=.05;w.att=.055;w.v=.85;for(const p of w.p)p.k=0}
+  else{w.g=0;w.att=0;w.v=2.6;w.e=1;for(const p of w.p){p.k=0;if(Math.hypot(p.vx,p.vy)<1){const a=Math.random()*7;p.vx=Math.cos(a)*2.6;p.vy=Math.sin(a)*2.6}}}},
+ draw(){const w=this.w;if(!this.paused)step(w);S.t++;
+  ctx.save();ctx.fillStyle=LG(0,0,0,460,[[0,'#f4f6fb'],[1,'#dfe5ef']]);ctx.fillRect(-200,-200,1100,900);
+  const x0=60,y0=40;ctx.translate(x0,y0);
+  ctx.fillStyle='rgba(230,240,252,.75)';rr(-10,-10,580,400,14);ctx.fill();
+  ctx.save();rr(0,0,560,380,8);ctx.clip();
+  if(this.state==='solid'&&!this.hideBonds){ctx.strokeStyle='rgba(30,70,160,.22)';ctx.lineWidth=3;for(let i=0;i<w.p.length;i++)for(let j=i+1;j<w.p.length;j++){const a=w.p[i],b=w.p[j];if(Math.abs(a.x-b.x)<34&&Math.abs(a.y-b.y)<34&&Math.hypot(a.x-b.x,a.y-b.y)<33){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}
+  for(const p of w.p)ball('blu',p.x,p.y,w.r);ctx.restore();
+  ctx.strokeStyle='rgba(110,130,160,.9)';ctx.lineWidth=5;rr(-6,-6,572,392,12);ctx.stroke();
+  ctx.fillStyle=LG(0,0,0,30,[[0,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(4,2,552,24);ctx.restore();
+  if(this.paused){pill('⏸ '+tx('Paused: look at the arrangement','Tạm dừng: quan sát cách sắp xếp'),340,24,'#1c1840','#fff',16)}}};
+const ST={solid:{en:'SOLID',vi:'CHẤT RẮN',d:['Very close together. Vibrate in place.','Rất gần nhau. Chỉ dao động tại chỗ.'],f:3,fe:'Strong',fv:'Mạnh'},
+ liquid:{en:'LIQUID',vi:'CHẤT LỎNG',d:['Close together. Move past each other.','Gần nhau. Di chuyển qua nhau.'],f:2,fe:'Fairly strong',fv:'Khá mạnh'},
+ gas:{en:'GAS',vi:'CHẤT KHÍ',d:['Far apart. Move freely in all directions.','Ở xa nhau. Chuyển động tự do theo mọi hướng.'],f:1,fe:'Weak',fv:'Yếu'}};
+const CH=[{k:'A',st:'solid',en:'Particles vibrate in place.',vi:'Các hạt dao động tại chỗ.'},{k:'B',st:'liquid',en:'Particles can move past each other.',vi:'Các hạt có thể di chuyển qua nhau.'},{k:'C',st:'gas',en:'Particles move freely in all directions.',vi:'Các hạt chuyển động tự do theo mọi hướng.'}];
+/* ---------- Mission 2: three tests ---------- */
+const T1={tilt:0,pv:false,drag:false,
+ init(){const w=W({x0:0,x1:150,y0:0,y1:200,r:7,g:.05,att:.045,v:.7,K:.7,sub:2,e:.6});let n=0;for(let j=0;n<84;j++)for(let i=0;i<9&&n<84;i++,n++)add(w,9+i*15.5+(j%2)*6,200-8-j*13.5,{c:'wat'});this.w=w},
+ draw(){const w=this.w,a=this.tilt*Math.PI/180;w.g=.05*Math.cos(a);w.gx=-.05*Math.sin(a);step(w);
+  scene(300,400);const cw=150,chh=200,px=262,py=298;/* pivot = bottom-left corner on the bench */
+  const loc=[[0,-chh],[0,0],[cw,0],[cw,-chh]];const c=Math.cos(-a),s=Math.sin(-a);const P=loc.map(([x,y])=>[px-cw/2+ (x*c-y*s),py+(x*s+y*c)]);
+  ctx.save();shadow(P[1][0]+cw*.5*Math.cos(a),py+6,cw*.7,10,.45);
+  if(!this.pv){const A=cw*chh*.42;const lv=levelFor(P,A);const lp=clipBelow(P,lv);ctx.fillStyle='rgba(230,240,252,.35)';ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill();
+   if(lp.length>2){const xs=lp.map(p=>p[0]);ctx.beginPath();lp.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=LG(Math.min(...xs),0,Math.max(...xs),0,[[0,'rgba(60,140,220,.75)'],[.2,'rgba(150,205,250,.6)'],[.8,'rgba(150,205,250,.6)'],[1,'rgba(60,140,220,.75)']]);ctx.fill();
+    const top=lp.filter(p=>Math.abs(p[1]-lv)<.6).map(p=>p[0]);if(top.length>1){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Math.min(...top),lv);ctx.lineTo(Math.max(...top),lv);ctx.stroke()}}}
+  ctx.translate(px-cw/2,py);ctx.rotate(-a);ctx.translate(0,-chh);
+  if(this.pv){ctx.fillStyle='rgba(235,244,253,.8)';ctx.fillRect(0,0,cw,chh);ctx.save();ctx.beginPath();ctx.rect(0,0,cw,chh);ctx.clip();for(const p of w.p)ball('wat',p.x,p.y,w.r);ctx.restore()}
+  ctx.fillStyle=LG(0,0,9,0,[[0,'rgba(110,130,152,.55)'],[1,'rgba(110,130,152,0)']]);ctx.fillRect(0,0,9,chh);ctx.fillStyle=LG(cw,0,cw-9,0,[[0,'rgba(110,130,152,.55)'],[1,'rgba(110,130,152,0)']]);ctx.fillRect(cw-9,0,9,chh);
+  ctx.strokeStyle='rgba(110,128,150,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(0,chh);ctx.lineTo(cw,chh);ctx.lineTo(cw,-4);ctx.stroke();ctx.fillStyle='rgba(185,205,225,.5)';ctx.fillRect(0,chh-7,cw,7);
+  ctx.fillStyle=LG(12,0,28,0,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.75)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(12,10,16,chh-30);ctx.restore();
+  if(!this.drag&&this.tilt<5){ctx.globalAlpha=.6+.4*Math.sin(S.t*.08);label('↶ '+tx('drag to tip','kéo để nghiêng'),200,40,17,'#5b2a9e');ctx.globalAlpha=1}},
+ down(x,y){this.drag=true;this.sx=x;this.st=this.tilt;return true},move(x){if(this.drag){this.tilt=Math.max(0,Math.min(50,this.st+(this.sx-x)*.35))}},up(){this.drag=false}};
+const T2={pv:false,stir:false,ang:0,
+ init(){const w=W({x0:0,x1:300,y0:0,y1:250,r:9,g:.035,att:.03,v:.8,K:.7,sub:2,e:.8});this.w=w;
+  for(let j=0;j<3;j++)for(let i=0;i<5;i++)add(w,110+i*18+(j%2)*9,242-j*16,{c:'sug',k:.09,bound:1});this.n0=15;
+  for(let j=0;j<14;j++)for(let i=0;i<16;i++){const x=9+i*18+(j%2)*9,y=242-j*16;if(x>w.x1-9)continue;if(j<3&&x>98&&x<200)continue;add(w,x,y,{c:'wat'})}},
+ draw(){const w=this.w,B=w.p.filter(p=>p.bound);
+  for(const p of B){let nb=0;for(const q of B)if(q!==p&&Math.abs(q.x-p.x)<24&&Math.abs(q.y-p.y)<24)nb++;if(nb<5&&Math.random()<(this.stir?.006:.0008)){p.bound=0;p.k=0}}
+  const Wt=w.p.filter(p=>p.c==='wat');for(const p of w.p){if(p.c!=='sug'||p.bound)continue;if(Math.random()<(this.stir?.04:.01)){const q=Wt[Math.floor(Math.random()*Wt.length)];if(Math.hypot(q.x-p.x,q.y-p.y)<80){[p.x,q.x]=[q.x,p.x];[p.y,q.y]=[q.y,p.y]}}}
+  if(this.stir){this.ang+=.08;for(const p of w.p){if(p.bound)continue;const dx=p.x-150,dy=p.y-125;p.vx+=-dy*.0008;p.vy+=dx*.0008}}
+  step(w);const frac=w.p.filter(p=>p.bound).length/this.n0;this.frac=frac;
+  if(!this.pv){scene(300,400);const bx=200,by=282,bw=190,bh=210,lq=150;
+   beaker3D(bx,by,bw,bh,{liq:lq,grad:[50,'250 mL',4],inside:()=>{if(frac>0){ctx.save();const pw=110*Math.sqrt(frac)+5,ph=38*Math.sqrt(frac)+2,y0=by-8;ctx.beginPath();ctx.moveTo(bx-pw/2,y0);ctx.quadraticCurveTo(bx,y0-ph*1.5,bx+pw/2,y0);ctx.closePath();ctx.fillStyle=LG(0,y0-ph,0,y0,[[0,'#fff'],[1,'#d8dde6']]);ctx.fill();ctx.restore()}
+    if(this.stir){const sx=bx+Math.sin(this.ang)*42;glassRod(sx-5,by-18,sx-30,by-bh-40,10)}}});
+   pill(frac>=1?tx('Sugar at the bottom','Đường ở đáy cốc'):frac>0?tx('Dissolving…','Đang hòa tan…'):tx('Clear solution','Dung dịch trong suốt'),200,32,frac>0&&frac<1?'#e8590c':'#5b2a9e','#fff',15)}
+  else{ctx.fillStyle='#eef7ff';ctx.fillRect(-400,-400,1200,1200);ctx.save();ctx.translate(50,28);ctx.fillStyle='rgba(220,236,252,.9)';rr(-6,-6,312,262,10);ctx.fill();ctx.save();rr(0,0,300,250,6);ctx.clip();for(const p of w.p)if(p.c==='wat')ball('wat',p.x,p.y,w.r);for(const p of w.p)if(p.c==='sug')ball('sug',p.x,p.y,w.r*.8);ctx.restore();ctx.strokeStyle='rgba(110,130,160,.8)';ctx.lineWidth=3;rr(-6,-6,312,262,10);ctx.stroke();ctx.restore();
+   ball('wat',70,298,8);label(tx('water','nước'),84,299,14,'#1f4f8a','left');ball('sug',190,298,7);label(tx('sugar','đường')+': '+this.n0+' '+tx('particles','hạt'),202,299,14,'#9a6400','left')}}};
+const T3={pv:false,V:50,V0:50,drag:false,X0:70,PX:5.2,
+ init(){const w=W({x0:this.X0,x1:400,y0:128,y1:192,r:7,g:0,att:0,v:1.8,K:.8,sub:2,e:1});w.xr=this.X0+this.V*this.PX;this.w=w;
+  for(let i=0;i<14;i++){let x,y,t=0;do{x=this.X0+10+Math.random()*(this.V*this.PX-20);y=136+Math.random()*48;t++}while(t<100&&w.p.some(p=>Math.hypot(p.x-x,p.y-y)<18));add(w,x,y,{c:'red'})}},
+ setV(v){v=Math.max(15,Math.min(55,v));this.w.xrV=(this.X0+v*this.PX)-this.w.xr;this.w.xr=this.X0+v*this.PX;this.V=v},
+ draw(){const w=this.w;step(w);w.xrV=0;scene(250,400);const X0=this.X0,xr=w.xr,yT=124,yB=196;ctx.save();shadow(220,246,190,9,.5);
+  ctx.fillStyle=LG(0,150,0,170,[[0,'rgba(200,215,232,.95)'],[.45,'#fff'],[1,'rgba(160,180,202,.95)']]);ctx.beginPath();ctx.moveTo(X0-8,148);ctx.lineTo(X0-8,172);ctx.lineTo(42,166);ctx.lineTo(42,154);ctx.closePath();ctx.fill();
+  ctx.fillStyle=LG(0,146,0,174,[[0,'#ff8a8a'],[1,'#b81d1d']]);rr(22,146,24,28,6);ctx.fill();
+  ctx.fillStyle=LG(0,yT-5,0,yB+5,[[0,'rgba(170,188,210,.55)'],[.15,'rgba(250,252,255,.35)'],[.85,'rgba(170,188,210,.25)'],[1,'rgba(130,150,175,.55)']]);rr(X0-8,yT-5,370-X0+8,yB-yT+10,10);ctx.fill();
+  if(this.pv){ctx.save();ctx.beginPath();ctx.rect(X0,yT+3,xr-X0,yB-yT-6);ctx.clip();for(const p of w.p)ball('red',p.x,p.y,w.r);ctx.restore()}
+  ctx.fillStyle=LG(0,150,0,170,[[0,'#f4f6f9'],[1,'#a9b0bb']]);ctx.fillRect(xr+14,148,112,24);
+  ctx.fillStyle=LG(0,yT,0,yB,[[0,'#16181d'],[.5,'#2a2e36'],[1,'#121418']]);rr(xr,yT+3,16,yB-yT-6,4);ctx.fill();ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(xr+6,yT+3,2,yB-yT-6);
+  ctx.fillStyle=LG(xr+124,0,xr+138,0,[[0,'#c3c9d2'],[.5,'#f5f7fa'],[1,'#9aa2ae']]);ctx.beginPath();ell(xr+131,160,7,44);ctx.fill();
+  ctx.strokeStyle='rgba(120,138,160,.95)';ctx.lineWidth=1.4;rr(X0-8,yT-5,370-X0+8,yB-yT+10,10);ctx.stroke();ctx.fillStyle=LG(0,yT,0,yT+14,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.85)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(X0,yT+1,290,12);
+  ctx.fillStyle=LG(366,0,380,0,[[0,'rgba(200,214,230,.95)'],[1,'rgba(160,178,200,.95)']]);rr(366,98,12,124,5);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(20,24,32,.85)';ctx.fillStyle='rgba(20,24,32,.9)';ctx.lineWidth=1;ctx.font='800 9px Arial';ctx.textAlign='center';for(let v=0;v<=55;v++){const x=X0+v*this.PX;ctx.beginPath();ctx.moveTo(x,yB-3);ctx.lineTo(x,yB-(v%10===0?16:v%5===0?11:6));ctx.stroke();if(v%10===0&&v>0)ctx.fillText(v+'',x,yB-22)}ctx.restore();
+  if(!this.drag){ctx.globalAlpha=.6+.4*Math.sin(S.t*.08);label('⇆',xr+131,98,24,'#7c3fd0');ctx.globalAlpha=1}
+  label(this.pv?tx('Particle view','Chế độ xem hạt'):tx('Normal view: air is invisible','Bình thường: không nhìn thấy không khí'),200,34,15,'#5b2a9e');
+  const box=(t,s,x)=>{ctx.fillStyle='#fff';rr(x-58,262,116,42,10);ctx.fill();label(t,x,276,15,'#1c1840');label(s,x,294,10,'#6b5f8f')};
+  box(this.V.toFixed(0)+' mL',tx('volume','thể tích'),75);box((this.V0/this.V).toFixed(1)+'×',tx('density','khối lượng riêng'),200);box(this.pv?'14':'?',tx('particles','số hạt'),325)},
+ down(x,y){if(Math.abs(x-(this.w.xr+80))<80&&y>80&&y<230){this.drag=true;this.dx=x-this.w.xr;return true}},move(x){if(this.drag)this.setV((x-this.dx-this.X0)/this.PX)},up(){this.drag=false}};
+/* ---------- Mission 3: Brownian motion ---------- */
+const BM={air:false,trail:false,slow:false,paused:false,
+ init(){this.a=[];const CX=300,CY=230,FR=205;this.c=[CX,CY,FR];for(let i=0;i<150;i++){let x,y;do{x=CX+(Math.random()*2-1)*FR;y=CY+(Math.random()*2-1)*FR}while(Math.hypot(x-CX,y-CY)>FR-6||Math.hypot(x-CX,y-CY)<26);const a=Math.random()*7,v=2+Math.random()*2;this.a.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v})}
+  this.sp={x:CX,y:CY,vx:0,vy:0,rot:0,l:Array.from({length:8},(_,i)=>({a:i/8*7,d:Math.random()*7,r:7+Math.random()*5}))};this.tr=[{x:CX,y:CY}];this.hits=[]},
+ wall(p,r){const[CX,CY,FR]=this.c,dx=p.x-CX,dy=p.y-CY,d=Math.hypot(dx,dy);if(d>FR-r){const nx=dx/d,ny=dy/d,vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=2*vn*nx;p.vy-=2*vn*ny}p.x=CX+nx*(FR-r);p.y=CY+ny*(FR-r)}},
+ tick(dt){const sp=this.sp,AR=3.5,SR=14,SM=40;for(const a of this.a){a.x+=a.vx*dt;a.y+=a.vy*dt;this.wall(a,AR);const dx=a.x-sp.x,dy=a.y-sp.y,d=Math.hypot(dx,dy),R=AR+SR;
+  if(d<R&&d>0){const nx=dx/d,ny=dy/d,rv=(a.vx-sp.vx)*nx+(a.vy-sp.vy)*ny;if(rv<0){const j=-2*rv/(1+1/SM);a.vx+=j*nx;a.vy+=j*ny;sp.vx-=j*nx/SM;sp.vy-=j*ny/SM;this.hits.push({x:sp.x+nx*SR,y:sp.y+ny*SR,t:16})}a.x=sp.x+nx*R;a.y=sp.y+ny*R}}
+  sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;sp.rot+=(sp.vx-sp.vy)*.01;const[CX,CY,FR]=this.c,dx=sp.x-CX,dy=sp.y-CY,d=Math.hypot(dx,dy);if(d>FR*.6){sp.vx-=dx/d*.004*dt;sp.vy-=dy/d*.004*dt}this.wall(sp,SR)},
+ draw(){if(!this.paused){if(this.slow)this.tick(.25);else{this.tick(.5);this.tick(.5)}S.t++;if(S.t%2===0){const l=this.tr[this.tr.length-1];if(Math.hypot(this.sp.x-l.x,this.sp.y-l.y)>1){this.tr.push({x:this.sp.x,y:this.sp.y});if(this.tr.length>2000)this.tr.shift()}}for(const h of this.hits)h.t-=this.slow?.5:1;this.hits=this.hits.filter(h=>h.t>0)}
+  const[CX,CY,FR]=this.c;ctx.save();ctx.fillStyle='#0b0d12';ctx.fillRect(-300,-300,1300,1100);let g=RG(CX,CY,FR,CX,CY,FR+30,[[0,'#2c3039'],[.5,'#5d636e'],[1,'#1a1d23']]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,FR+26,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(CX,CY,FR,0,7);ctx.save();ctx.clip();ctx.fillStyle=RG(CX-50,CY-30,10,CX,CY,FR,[[0,'#1b2738'],[.7,'#0d1522'],[1,'#04070c']]);ctx.fillRect(CX-FR,CY-FR,2*FR,2*FR);
+  ctx.fillStyle=LG(CX-FR,0,CX+FR,0,[[0,'rgba(255,240,200,.1)'],[1,'rgba(255,240,200,0)']]);ctx.fillRect(CX-FR,CY-90,2*FR,180);
+  if(this.trail&&this.tr.length>1){for(let i=1;i<this.tr.length;i++){const f=i/this.tr.length;ctx.strokeStyle='rgba(255,'+Math.round(120+100*f)+',60,'+(.25+.7*f)+')';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(this.tr[i-1].x,this.tr[i-1].y);ctx.lineTo(this.tr[i].x,this.tr[i].y);ctx.stroke()}ctx.fillStyle='#7CFF8A';ctx.beginPath();ctx.arc(this.tr[0].x,this.tr[0].y,4,0,7);ctx.fill()}
+  if(this.air){for(const a of this.a)ball('blu',a.x,a.y,3.5);for(const h of this.hits){ctx.strokeStyle='rgba(140,220,255,'+(h.t/16)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(h.x,h.y,4+(16-h.t)*.7,0,7);ctx.stroke()}}
+  const sp=this.sp;ctx.save();ctx.translate(sp.x,sp.y);ctx.rotate(sp.rot);ctx.fillStyle=RG(0,0,4,0,0,42,[[0,'rgba(255,236,190,.55)'],[1,'rgba(255,236,190,0)']]);ctx.beginPath();ctx.arc(0,0,42,0,7);ctx.fill();
+  for(const l of sp.l){const x=Math.cos(l.a)*l.d,y=Math.sin(l.a)*l.d;ctx.fillStyle=RG(x-l.r*.3,y-l.r*.3,1,x,y,l.r,[[0,'#fffef6'],[.6,'#f3dfb0'],[1,'rgba(190,160,110,.85)']]);ctx.beginPath();ctx.arc(x,y,l.r,0,7);ctx.fill()}ctx.restore();
+  ctx.fillStyle=RG(CX,CY,FR*.65,CX,CY,FR,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.7)']]);ctx.fillRect(CX-FR,CY-FR,2*FR,2*FR);ctx.restore();
+  ctx.font='900 15px Nunito,sans-serif';ctx.textAlign='left';ctx.fillStyle='#ffe9b8';ctx.fillText('● '+tx('smoke speck','hạt khói'),560,150);if(this.air){ctx.fillStyle='#9fd3ff';ctx.fillText('● '+tx('air particles','hạt không khí'),560,178)}if(this.trail){ctx.fillStyle='#ffcf8a';ctx.fillText('— '+tx('path','đường đi'),560,206)}
+  if(this.slow){ctx.fillStyle='#fff';ctx.fillText('🐢 '+tx('slow motion','chuyển động chậm'),560,240)}if(this.paused){ctx.fillStyle='#fff';ctx.fillText('⏸ '+tx('paused','tạm dừng'),560,268)}
+  ctx.font='700 11px Nunito,sans-serif';ctx.fillStyle='#8b94a6';ctx.fillText(tx('Model only: sizes, speeds and numbers are not to scale.','Mô hình: kích thước, tốc độ, số lượng không theo tỉ lệ.'),20,452);ctx.restore()}};
+/* ---------- missions: Predict • Test • Observe • Explain ---------- */
+const STEPN=[['Predict','Dự đoán','🤔'],['Test','Thử nghiệm','🧪'],['Observe','Quan sát','👀'],['Explain','Giải thích','💡']];
+const MIS=[
+ {en:'Particle Builder',vi:'Xây dựng hạt',min:2,img:'pdl/m1.webp'},
+ {en:'Matter Investigator',vi:'Điều tra vật chất',min:3,img:'ptc/thumb.webp'},
+ {en:'Motion Detective',vi:'Thám tử chuyển động',min:3,img:'brw/thumb.webp'}];
+const wsTag=n=>'<span class="ws">📝 '+tx('Worksheet','Phiếu học tập')+' '+n+'</span>';
+function choice(key,opts,correct,mi){const a=G.ans[key],pk=G.ans[key+'_c'];
+ return '<div class="chs">'+opts.map((o,i)=>{let cls='';if(a!==undefined){if(correct===null)cls=pk===i?' pick':'';else if(pk===i)cls=i===correct?' right':' wrong'}
+  return '<button class="ch'+cls+'" data-q="'+key+'" data-i="'+i+'" data-c="'+(correct===null?'':correct)+'" data-m="'+mi+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+bi(o[0],o[1])+'</span></button>'}).join('')+'</div>'+
+  (a!==undefined&&correct!==null?(pk===correct?'<div class="fb ok">✅ '+bi('Correct!','Chính xác!')+(a&&mi>=0?' +1 ⭐':'')+'</div>':'<div class="fb no">❌ '+bi('Not quite. Look at the simulation again and try once more.','Chưa đúng. Quan sát lại mô phỏng và thử lại nhé.')+'</div>'):'')+
+  (a!==undefined&&correct===null?'<div class="fb pr">✍️ '+bi('Prediction saved. Write it on your worksheet. We will test it!','Đã lưu dự đoán. Hãy ghi vào phiếu học tập. Chúng ta sẽ kiểm tra!')+'</div>':'')}
+function q(title,n){return '<div class="qh">'+wsTag(n)+'<h4>'+title+'</h4></div>'}
+function m1Side(){const s=G.step,st=ST[PB.state];
+ if(s===0)return '<div class="card">'+q(bi('In which state are the forces of attraction between particles strongest?','Ở trạng thái nào lực hút giữa các hạt mạnh nhất?'),'1')+choice('m1p',[['Solid','Chất rắn'],['Liquid','Chất lỏng'],['Gas','Chất khí']],null,0)+'</div>';
+ const ctl='<div class="card"><div class="btns">'+['solid','liquid','gas'].map(k=>'<button class="b'+(PB.state===k?' on':'')+'" data-st="'+k+'">'+bi(ST[k].en[0]+ST[k].en.slice(1).toLowerCase(),ST[k].vi[0]+ST[k].vi.slice(1).toLowerCase())+'</button>').join('')+'<button class="b" id="pz">'+(PB.paused?'▶ '+bi('Play','Tiếp tục'):'⏸ '+bi('Pause','Tạm dừng'))+'</button></div>'+
+  '<div class="stc"><h4>'+bi(st.en+' PARTICLES','CÁC HẠT '+st.vi)+'</h4><p>'+bi(st.d[0],st.d[1])+'</p><div class="meter"><span>'+bi('Force of attraction','Lực hút')+'</span><div class="bars">'+[1,2,3].map(i=>'<i class="'+(i<=st.f?'on':'')+'"></i>').join('')+'</div><b>'+bi(st.fe,st.fv)+'</b></div><small>'+bi('Simplified visual model; the attraction indicator is qualitative, not a measured value.','Mô hình đơn giản; chỉ số lực hút chỉ mang tính định tính, không phải giá trị đo.')+'</small></div></div>';
+ if(s===1)return ctl+'<div class="card tip">🧪 '+bi('Try Solid, Liquid and Gas. Use Pause to look closely at how the particles are arranged.','Thử Rắn, Lỏng và Khí. Dùng Tạm dừng để quan sát kỹ cách sắp xếp các hạt.')+'</div>';
+ if(s===2)return ctl+'<div class="card">'+q(bi('Complete the table on your worksheet for each state.','Hoàn thành bảng trong phiếu học tập cho từng trạng thái.'),'2')+'<table class="obs"><tr><th></th><th>'+bi('Arrangement','Sắp xếp')+'</th><th>'+bi('Movement','Chuyển động')+'</th><th>'+bi('Attraction','Lực hút')+'</th></tr>'+['solid','liquid','gas'].map(k=>'<tr><td>'+bi(ST[k].en[0]+ST[k].en.slice(1).toLowerCase(),ST[k].vi)+'</td><td>?</td><td>?</td><td>?</td></tr>').join('')+'</table></div>';
+ const c=CH[PB.ch];return '<div class="card">'+q(bi('Challenge '+c.k+': Which state of matter is this?','Thử thách '+c.k+': Đây là trạng thái nào?'),'3'+c.k)+'<p class="clue">🔎 '+bi(c.en,c.vi)+'</p>'+choice('m1c'+c.k,[['Solid','Chất rắn'],['Liquid','Chất lỏng'],['Gas','Chất khí']],['solid','liquid','gas'].indexOf(c.st),0)+
+  '<div class="btns" style="margin-top:.6rem">'+CH.map((x,i)=>'<button class="b'+(PB.ch===i?' on':'')+'" data-chl="'+i+'">'+x.k+(G.ans['m1c'+x.k]!==undefined?' ✓':'')+'</button>').join('')+'</div></div>'}
+function m2Side(){const s=G.step;
+ if(s===0)return '<div class="card">'+q(bi('Predict before you test.','Dự đoán trước khi thử nghiệm.'),'4')+
+  '<p class="sq">'+bi('Test 1: When we tip the container, the water will…','Thử nghiệm 1: Khi nghiêng bình, nước sẽ…')+'</p>'+choice('m2p1',[['keep its shape','giữ nguyên hình dạng'],['flow and change shape','chảy và thay đổi hình dạng']],null,1)+
+  '<p class="sq">'+bi('Test 2: After stirring, the sugar particles will…','Thử nghiệm 2: Sau khi khuấy, các hạt đường sẽ…')+'</p>'+choice('m2p2',[['disappear','biến mất'],['spread through the water','phân tán khắp nước']],null,1)+
+  '<p class="sq">'+bi('Test 3: When we push the plunger, the gas particles will…','Thử nghiệm 3: Khi đẩy pít-tông, các hạt khí sẽ…')+'</p>'+choice('m2p3',[['get smaller','nhỏ đi'],['move closer together','lại gần nhau hơn']],null,1)+'</div>';
+ if(s===1)return '<div class="card tip">🧪 '+bi('Do all three tests in the normal view:','Làm cả ba thử nghiệm ở chế độ bình thường:')+'<ol><li>'+bi('Drag to tip the container.','Kéo để nghiêng bình.')+'</li><li>'+bi('Click Stir.','Bấm Khuấy.')+'</li><li>'+bi('Push the syringe plunger.','Đẩy pít-tông ống tiêm.')+'</li></ol></div>';
+ if(s===2)return '<div class="card">'+q(bi('Click Particle View on each test. What happens to the tiny particles inside?','Bấm Xem hạt ở mỗi thử nghiệm. Điều gì xảy ra với các hạt nhỏ bên trong?'),'5')+'<ul class="look"><li>'+bi('Test 1: How do the water particles move when you tip?','Thử nghiệm 1: Các hạt nước chuyển động thế nào khi nghiêng?')+'</li><li>'+bi('Test 2: Count the sugar particles. Are they all still there?','Thử nghiệm 2: Đếm các hạt đường. Chúng còn đủ không?')+'</li><li>'+bi('Test 3: Do the gas particles change size or number?','Thử nghiệm 3: Các hạt khí có thay đổi kích thước hay số lượng không?')+'</li></ul></div>';
+ return '<div class="card">'+q(bi('Test 1: Why can liquids flow?','Thử nghiệm 1: Vì sao chất lỏng có thể chảy?'),'6')+choice('m2q1',[['Particles move past each other.','Các hạt di chuyển qua nhau.'],['Particles stop moving.','Các hạt ngừng chuyển động.']],0,1)+
+  q(bi('Test 2: Where are the sugar particles?','Thử nghiệm 2: Các hạt đường ở đâu?'),'7')+choice('m2q2',[['They disappear completely.','Chúng biến mất hoàn toàn.'],['They spread through the water.','Chúng phân tán khắp nước.']],1,1)+
+  q(bi('Test 3: What happens when gas is compressed?','Thử nghiệm 3: Điều gì xảy ra khi nén chất khí?'),'8')+choice('m2q3',[['The particles become smaller.','Các hạt nhỏ đi.'],['The particles move closer together.','Các hạt lại gần nhau hơn.']],1,1)+'</div>'}
+function m3Side(){const s=G.step;const ctl='<div class="card"><div class="btns"><button class="b" id="bp">'+(BM.paused?'▶ '+bi('Start','Bắt đầu'):'⏸ '+bi('Pause','Tạm dừng'))+'</button>'+(s>=2?'<button class="b'+(BM.air?' on':'')+'" id="ba">'+(BM.air?bi('Hide air particles','Ẩn hạt không khí'):bi('Show air particles','Hiện hạt không khí'))+'</button>':'')+'<button class="b'+(BM.trail?' on':'')+'" id="bt">'+bi('Movement trail','Đường đi')+'</button><button class="b'+(BM.slow?' on':'')+'" id="bs">🐢 '+bi('Slow motion','Chậm')+'</button><button class="b" id="br">↺ '+bi('Reset','Làm lại')+'</button></div></div>';
+ if(s===0)return ctl+'<div class="card"><h3 class="big">'+bi('FOLLOW THE SMOKE SPECK!','HÃY THEO DÕI HẠT KHÓI!')+'</h3>'+q(bi('Watch the smoke speck. How does it move?','Quan sát hạt khói. Nó chuyển động thế nào?'),'9')+'<p class="sq">'+bi('Turn on the movement trail to help you.','Bật đường đi để quan sát dễ hơn.')+'</p></div>';
+ if(s===1)return ctl+'<div class="card">'+q(bi('Why do you think the smoke speck moves?','Theo em, vì sao hạt khói chuyển động?'),'10')+choice('m3p',[['It is alive and swims.','Nó còn sống và tự bơi.'],['Tiny air particles hit it.','Các hạt không khí nhỏ va vào nó.'],['Wind blows it in one direction.','Gió thổi nó theo một hướng.']],null,2)+'</div>';
+ if(s===2)return ctl+'<div class="card tip">🧪 '+bi('Click Show air particles. Use Slow motion to watch single hits. What do the air particles do to the speck?','Bấm Hiện hạt không khí. Dùng chế độ Chậm để xem từng va chạm. Các hạt không khí làm gì với hạt khói?')+wsTag('11')+'</div>';
+ return ctl+'<div class="card">'+q(bi('Complete the sentence: “Air particles _____ the smoke speck.”','Hoàn thành câu: “Các hạt không khí _____ hạt khói.”'),'12')+choice('m3s',[['hit','va vào'],['stop','dừng lại']],0,-1)+
+  q(bi('How does the smoke speck move?','Hạt khói chuyển động thế nào?'),'13')+choice('m3q1',[['In a straight line.','Theo đường thẳng.'],['Randomly.','Ngẫu nhiên.']],1,2)+
+  q(bi('What makes it move?','Điều gì làm nó chuyển động?'),'14')+choice('m3q2',[['Air particles hitting it.','Các hạt không khí va vào nó.'],['It moves by itself.','Nó tự chuyển động.']],0,2)+
+  q(bi('Does Brownian motion support the particle theory?','Chuyển động Brown có ủng hộ thuyết hạt không?'),'15')+choice('m3q3',[['Yes','Có'],['No','Không']],0,2)+'</div>'}
+/* ---------- render ---------- */
+const ORD=[[0,1,2,3],[0,1,2,3],[2,0,1,3]];const SN=i=>STEPN[ORD[+G.v[1]-1][i]];
+function stepBar(){return '<div class="sbar">'+[0,1,2,3].map(i=>SN(i)).map((s,i)=>'<button class="sb'+(G.step===i?' on':'')+(G.step>i?' past':'')+'" data-step="'+i+'"><i>'+s[2]+'</i>'+bi(s[0],s[1])+'</button>').join('<span class="ar">›</span>')+'</div>'}
+function render(){$('#ttl').innerHTML=bi('Particle Detective Virtual Laboratory','Phòng thí nghiệm ảo: Thám tử hạt');$('#score').textContent='⭐ '+total()+' / 9';
+ $('#homeB').style.display=G.v==='home'?'none':'';
+ const main=$('#main');VIEWS=[];
+ if(G.v==='home'){main.className='main home';main.innerHTML='<div class="hero"><h2>'+bi('PARTICLE DETECTIVE<br>VIRTUAL LABORATORY!','PHÒNG THÍ NGHIỆM ẢO<br>THÁM TỬ HẠT!')+'</h2><div class="ptoe">'+STEPN.map(s=>'<span>'+s[2]+' '+(VI?s[1]:s[0]).toUpperCase()+'</span>').join('<b>•</b>')+'</div></div>'+
+  '<div class="mg">'+MIS.map((m,i)=>'<button class="mc'+(G.done[i]?' done':'')+'" data-mis="'+i+'"><div class="pic"><img src="'+m.img+'" alt=""><span class="num">'+tx('MISSION ','NHIỆM VỤ ')+(i+1)+'</span><span class="ok">✓ '+G.pts[i]+'/3</span></div><div class="tx"><h3>'+bi(m.en,m.vi)+'</h3><p>⏱ '+m.min+' '+tx('minutes','phút')+' • ⭐ 3 '+tx('points','điểm')+'</p></div></button>').join('')+'</div>'+
+  '<div class="hb"><button class="b blu" id="wsB">🖨 '+bi('Print the student worksheet','In phiếu học tập')+'</button><button class="b go" id="certB">🏅 '+bi('Finish and get the certificate','Hoàn thành và nhận chứng nhận')+'</button><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div>';
+  $('#wsB').onclick=printWS;$('#certB').onclick=cert;$('#rsAll').onclick=()=>{if(confirmReset()){G.pts=[0,0,0];G.done=[0,0,0];G.ans={};save();render()}};
+  $$('[data-mis]').forEach(b=>b.onclick=()=>{G.v='m'+(+b.dataset.mis+1);G.step=0;save();render()});return}
+ const mi=+G.v[1]-1,m=MIS[mi];main.className='main mis';
+ let sim='';if(mi===1)sim='<div class="tri">'+[['Pour the liquid','Rót chất lỏng'],['Dissolve the sugar','Hòa tan đường'],['Compress the gas','Nén chất khí']].map((t,i)=>{const T=[T1,T2,T3][i];return '<div class="tcol"><h5>'+(VI?'THỬ NGHIỆM ':'TEST ')+(i+1)+' · '+bi(t[0],t[1])+'</h5><canvas id="c'+i+'"></canvas><div class="tbtn"><button class="b sm'+(T.pv?'':' on')+'" data-pv="'+i+'" data-val="0">'+bi('Normal view','Bình thường')+'</button><button class="b sm'+(T.pv?' on':'')+'" data-pv="'+i+'" data-val="1">🔬 '+bi('Particle View','Xem hạt')+'</button>'+(i===1?'<button class="b sm'+(T2.stir?' on':'')+'" id="stirB">🥄 '+bi('Stir','Khuấy')+'</button><button class="b sm" id="sugB">↺</button>':'')+(i===2?'<button class="b sm red" id="pushB">'+bi('Push','Đẩy')+'</button><button class="b sm blu" id="pullB">'+bi('Pull','Kéo')+'</button>':'')+(i===0?'<button class="b sm" id="tipB">↺</button>':'')+'</div></div>'}).join('')+'</div>';
+ else sim='<canvas id="c0"></canvas>';
+ main.innerHTML='<div class="sim'+(mi===2?' dark':'')+'"><div class="mt"><span class="mn">'+tx('MISSION ','NHIỆM VỤ ')+(mi+1)+'</span><h2>'+bi(m.en,m.vi)+'</h2></div>'+stepBar()+'<div class="cv">'+sim+'</div></div><div class="side">'+[m1Side,m2Side,m3Side][mi]()+'<div class="nav">'+(G.step>0?'<button class="b" data-step="'+(G.step-1)+'">‹ '+bi('Back','Quay lại')+'</button>':'')+(G.step<3?'<button class="b go" data-step="'+(G.step+1)+'">'+bi('Next: '+SN(G.step+1)[0],'Tiếp: '+SN(G.step+1)[1])+' ›</button>':'<button class="b go" id="finM">🏁 '+bi('Finish mission','Hoàn thành nhiệm vụ')+'</button>')+'</div></div>';
+ // views
+ if(mi===0){PB.hideBonds=false;if(G.step===3&&PB.state!==CH[PB.ch].st)PB.set(CH[PB.ch].st);VIEWS.push(view($('#c0'),680,460,()=>PB.draw()))}
+ if(mi===1){VIEWS.push(view($('#c0'),400,320,()=>T1.draw(),T1),view($('#c1'),400,320,()=>T2.draw()),view($('#c2'),400,320,()=>T3.draw(),T3))}
+ if(mi===2){if(G.step<2)BM.air=false;VIEWS.push(view($('#c0'),720,460,()=>BM.draw()))}
+ bindAll(mi)}
+function bindAll(mi){$$('[data-step]').forEach(b=>b.onclick=()=>{G.step=+b.dataset.step;save();render()});
+ $$('.ch').forEach(b=>b.onclick=()=>{const k=b.dataset.q,i=+b.dataset.i,c=b.dataset.c,m=+b.dataset.m;
+  if(c===''){G.ans[k]=1;G.ans[k+'_c']=i}else{const ok=i===+c;if(G.ans[k]===undefined){G.ans[k]=ok?1:0;if(ok&&m>=0)G.pts[m]++}G.ans[k+'_c']=i;if(ok&&/^m1c/.test(k)&&PB.ch<2)setTimeout(()=>{if(G.v==='m1'&&G.step===3){PB.ch++;render()}},1400)}save();render()});
+ const f=$('#finM');if(f)f.onclick=()=>{G.done[mi]=1;G.v='home';save();render();celebrate(mi)};
+ if(mi===0){$$('[data-st]').forEach(b=>b.onclick=()=>{PB.set(b.dataset.st);render()});const p=$('#pz');if(p)p.onclick=()=>{PB.paused=!PB.paused;render()};$$('[data-chl]').forEach(b=>b.onclick=()=>{PB.ch=+b.dataset.chl;render()})}
+ if(mi===1){$$('[data-pv]').forEach(b=>b.onclick=()=>{[T1,T2,T3][+b.dataset.pv].pv=b.dataset.val==='1';render()});$('#stirB').onclick=()=>{T2.stir=!T2.stir;render()};$('#sugB').onclick=()=>{T2.init();T2.stir=false;render()};$('#tipB').onclick=()=>{T1.tilt=0};
+  let H=null;const hold=d=>{clearInterval(H);H=setInterval(()=>T3.setV(T3.V+d),30)},stop=()=>clearInterval(H);for(const[id,d]of[['pushB',-.35],['pullB',.35]]){const b=$('#'+id);b.onpointerdown=()=>hold(d);b.onpointerup=b.onpointerleave=stop}}
+ if(mi===2){const on=(id,fn)=>{const b=$('#'+id);if(b)b.onclick=()=>{fn();render()}};on('bp',()=>BM.paused=!BM.paused);on('ba',()=>BM.air=!BM.air);on('bt',()=>{BM.trail=!BM.trail;BM.tr=[{x:BM.sp.x,y:BM.sp.y}]});on('bs',()=>BM.slow=!BM.slow);on('br',()=>{BM.init()})}}
+function confirmReset(){return window.confirm(tx('Clear all points and answers for a new class?','Xóa toàn bộ điểm và câu trả lời để bắt đầu lớp mới?'))}
+function celebrate(mi){const o=document.createElement('div');o.className='cele';o.innerHTML='<div class="cb"><div class="big">🎉</div><h2>'+bi('Mission '+(mi+1)+' complete!','Hoàn thành nhiệm vụ '+(mi+1)+'!')+'</h2><p>⭐ '+G.pts[mi]+' / 3 '+tx('points','điểm')+'</p><button class="b go">'+bi('Continue','Tiếp tục')+'</button></div>';ROOT.querySelector('.wrap').appendChild(o);o.querySelector('button').onclick=()=>{o.remove();if(G.done.every(Boolean))cert()}}
+/* ---------- certificate ---------- */
+function cert(){const o=document.createElement('div');o.className='cele';const t=total();
+ o.innerHTML='<div class="cert"><div class="seal">🔍</div><small>'+tx('CERTIFICATE OF ACHIEVEMENT','GIẤY CHỨNG NHẬN')+'</small><h2>'+bi('Particle Detective','Thám tử hạt')+'</h2><p>'+bi('This certifies that','Chứng nhận rằng')+'</p><input id="cn" placeholder="'+tx('Student or team name','Tên học sinh hoặc nhóm')+'" value="'+(G.name||'').replace(/"/g,'&quot;')+'"><p>'+bi('completed the Particle Detective Virtual Laboratory.','đã hoàn thành Phòng thí nghiệm ảo Thám tử hạt.')+'</p><div class="sc">⭐ '+t+' / 9</div><div class="mrow">'+MIS.map((m,i)=>'<span>'+(G.done[i]?'✅':'⬜')+' '+(VI?m.vi:m.en)+': '+G.pts[i]+'/3</span>').join('')+'</div><p class="dt">'+new Date().toLocaleDateString('en-GB')+'</p><div class="btns" style="justify-content:center"><button class="b blu" id="cp">🖨 '+bi('Print certificate','In chứng nhận')+'</button><button class="b" id="cx">'+bi('Close','Đóng')+'</button></div></div>';
+ ROOT.querySelector('.wrap').appendChild(o);for(let i=0;i<26;i++){const s=document.createElement('div');s.className='conf';s.textContent=['⭐','🔬','✨','🎉'][i%4];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.7+'s';o.appendChild(s)}
+ o.querySelector('#cn').oninput=e=>{G.name=e.target.value;save()};o.querySelector('#cx').onclick=()=>o.remove();
+ o.querySelector('#cp').onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Particle Detective certificate</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Georgia,serif;text-align:center;color:#1c1840}.f{border:10px double #5b2a9e;padding:30px 40px;height:160mm}h1{font-size:46px;margin:6px 0;color:#5b2a9e}h2{font-size:34px;margin:14px 0;border-bottom:2px solid #999;display:inline-block;min-width:60%}p{font-size:18px}.s{font-size:28px;font-weight:bold}</style></head><body><div class="f"><div style="font-size:54px">🔍</div><p style="letter-spacing:4px">CERTIFICATE OF ACHIEVEMENT</p><h1>Particle Detective</h1><p>This certifies that</p><h2>'+(G.name||'&nbsp;').replace(/</g,'&lt;')+'</h2><p>completed the Particle Detective Virtual Laboratory<br>(Particle Builder • Matter Investigator • Motion Detective)</p><p class="s">Score: '+t+' / 9</p><p>Date: '+new Date().toLocaleDateString('en-GB')+'</p><p style="margin-top:30px">Teacher: ____________________</p></div><script>setTimeout(()=>print(),300)<\/script></body></html>');w.document.close()}}
+/* ---------- printable worksheet ---------- */
+function printWS(){const w=window.open('','_blank');if(!w)return;const box='<span class="bx"></span>';
+ const opt=(a)=>a.map((o,i)=>'<span class="op">'+box+' '+String.fromCharCode(65+i)+'. '+o[0]+' <i>('+o[1]+')</i></span>').join('');
+ const line='<div class="ln"></div>';
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Particle Detective Worksheet</title><style>@page{size:A4;margin:12mm 13mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#111;font-size:12.5px;line-height:1.35}h1{font-size:20px;text-align:center;margin:0}.sub{text-align:center;font-size:11.5px;margin:2px 0 8px}.hd{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:8px}.hd div{border-bottom:1px solid #333;padding:3px 0}h2{font-size:14px;background:#e6e6e6;border:1px solid #333;padding:4px 8px;margin:10px 0 6px;display:flex;justify-content:space-between}.q{margin:6px 0 8px;page-break-inside:avoid}.q b.n{display:inline-block;min-width:26px}i{color:#444;font-size:11px}.op{display:inline-block;margin:3px 14px 3px 26px}.bx{display:inline-block;width:12px;height:12px;border:1.5px solid #111;vertical-align:-2px}.ln{border-bottom:1px solid #666;height:20px;margin:0 0 0 26px}table{border-collapse:collapse;width:calc(100% - 26px);margin-left:26px}td,th{border:1px solid #333;padding:5px;height:26px;font-size:12px}th{background:#f0f0f0}.pg{page-break-before:always}.tot{border:2px solid #111;padding:8px;text-align:center;font-size:15px;font-weight:bold;margin-top:10px}.st{font-size:11px;border:1px solid #333;border-radius:10px;padding:1px 6px;margin-left:4px}</style></head><body>'+
+ '<h1>PARTICLE DETECTIVE: VIRTUAL LABORATORY WORKSHEET</h1><p class="sub">Phiếu học tập: Phòng thí nghiệm ảo Thám tử hạt &nbsp;•&nbsp; PREDICT • TEST • OBSERVE • EXPLAIN</p>'+
+ '<div class="hd"><div>Name / Team:</div><div>Class:</div><div>Date:</div></div>'+
+ '<h2><span>MISSION 1: PARTICLE BUILDER <i>(Xây dựng hạt)</i></span><span>___ / 3</span></h2>'+
+ '<div class="q"><b class="n">1.</b><span class="st">PREDICT</span> In which state are the forces of attraction between particles strongest? <i>(Lực hút giữa các hạt mạnh nhất ở trạng thái nào?)</i><br>'+opt([['Solid','Rắn'],['Liquid','Lỏng'],['Gas','Khí']])+'</div>'+
+ '<div class="q"><b class="n">2.</b><span class="st">OBSERVE</span> Complete the table. <i>(Hoàn thành bảng.)</i> Use: close together / far apart; vibrate in place / move past each other / move freely; strong / fairly strong / weak.<table><tr><th style="width:16%">State</th><th>How are the particles arranged?</th><th>How do the particles move?</th><th style="width:20%">Force of attraction</th></tr><tr><th>Solid</th><td></td><td></td><td></td></tr><tr><th>Liquid</th><td></td><td></td><td></td></tr><tr><th>Gas</th><td></td><td></td><td></td></tr></table></div>'+
+ '<div class="q"><b class="n">3.</b><span class="st">EXPLAIN</span> Particle challenge. Write the state of matter. <i>(Viết trạng thái của chất.)</i><table><tr><th style="width:12%">Challenge</th><th>What the particles do</th><th style="width:30%">State of matter</th></tr><tr><th>A</th><td>Particles vibrate in place.</td><td></td></tr><tr><th>B</th><td>Particles can move past each other.</td><td></td></tr><tr><th>C</th><td>Particles move freely in all directions.</td><td></td></tr></table></div>'+
+ '<h2><span>MISSION 2: MATTER INVESTIGATOR <i>(Điều tra vật chất)</i></span><span>___ / 3</span></h2>'+
+ '<div class="q"><b class="n">4.</b><span class="st">PREDICT</span> Tick your prediction before each test. <i>(Đánh dấu dự đoán trước mỗi thử nghiệm.)</i><br><b style="margin-left:26px">Test 1</b> When we tip the container, the water will… '+opt([['keep its shape','giữ nguyên hình dạng'],['flow and change shape','chảy và đổi hình dạng']])+'<br><b style="margin-left:26px">Test 2</b> After stirring, the sugar particles will… '+opt([['disappear','biến mất'],['spread through the water','phân tán khắp nước']])+'<br><b style="margin-left:26px">Test 3</b> When we push the plunger, the gas particles will… '+opt([['get smaller','nhỏ đi'],['move closer together','lại gần nhau hơn']])+'</div>'+
+ '<div class="q"><b class="n">5.</b><span class="st">OBSERVE</span> Use <b>Particle View</b>. What did you see? <i>(Em quan sát thấy gì ở chế độ Xem hạt?)</i><table><tr><th style="width:22%">Test</th><th>What happened to the particles?</th></tr><tr><th>1. Pour the liquid</th><td></td></tr><tr><th>2. Dissolve the sugar</th><td></td></tr><tr><th>3. Compress the gas</th><td></td></tr></table></div>'+
+ '<div class="q"><b class="n">6.</b><span class="st">EXPLAIN</span> Why can liquids flow? <i>(Vì sao chất lỏng có thể chảy?)</i><br>'+opt([['Particles move past each other.','Các hạt di chuyển qua nhau'],['Particles stop moving.','Các hạt ngừng chuyển động']])+'</div>'+
+ '<div class="q"><b class="n">7.</b> Where are the sugar particles? <i>(Các hạt đường ở đâu?)</i><br>'+opt([['They disappear completely.','Biến mất hoàn toàn'],['They spread through the water.','Phân tán khắp nước']])+'</div>'+
+ '<div class="q"><b class="n">8.</b> What happens when gas is compressed? <i>(Điều gì xảy ra khi nén chất khí?)</i><br>'+opt([['The particles become smaller.','Các hạt nhỏ đi'],['The particles move closer together.','Các hạt lại gần nhau hơn']])+'</div>'+
+ '<h2 class="pg"><span>MISSION 3: MOTION DETECTIVE <i>(Thám tử chuyển động)</i></span><span>___ / 3</span></h2><p style="margin:0 0 4px"><b>FOLLOW THE SMOKE SPECK!</b> <i>(Hãy theo dõi hạt khói!)</i></p>'+
+ '<div class="q"><b class="n">9.</b><span class="st">OBSERVE</span> Describe how the smoke speck moves. You may draw its path. <i>(Mô tả cách hạt khói chuyển động. Có thể vẽ đường đi.)</i>'+line+'<div style="margin-left:26px;border:1px solid #666;height:90px;margin-top:6px"></div></div>'+
+ '<div class="q"><b class="n">10.</b><span class="st">PREDICT</span> Why do you think the smoke speck moves? <i>(Theo em, vì sao hạt khói chuyển động?)</i><br>'+opt([['It is alive and swims.','Nó còn sống'],['Tiny air particles hit it.','Hạt không khí va vào nó'],['Wind blows it in one direction.','Gió thổi một hướng']])+'</div>'+
+ '<div class="q"><b class="n">11.</b><span class="st">TEST</span> Click <b>Show air particles</b> and use <b>Slow motion</b>. What do the air particles do? <i>(Các hạt không khí làm gì?)</i>'+line+'</div>'+
+ '<div class="q"><b class="n">12.</b><span class="st">EXPLAIN</span> Complete the sentence: “Air particles ____________ the smoke speck.” <i>(Hoàn thành câu.)</i><br>'+opt([['hit','va vào'],['stop','dừng lại']])+'</div>'+
+ '<div class="q"><b class="n">13.</b> How does the smoke speck move? <i>(Hạt khói chuyển động thế nào?)</i><br>'+opt([['In a straight line.','Theo đường thẳng'],['Randomly.','Ngẫu nhiên']])+'</div>'+
+ '<div class="q"><b class="n">14.</b> What makes it move? <i>(Điều gì làm nó chuyển động?)</i><br>'+opt([['Air particles hitting it.','Hạt không khí va vào nó'],['It moves by itself.','Nó tự chuyển động']])+'</div>'+
+ '<div class="q"><b class="n">15.</b> Does Brownian motion support the particle theory? Explain in one sentence. <i>(Chuyển động Brown có ủng hộ thuyết hạt không? Giải thích bằng một câu.)</i><br>'+opt([['Yes','Có'],['No','Không']])+line+'</div>'+
+ '<div class="tot">MY TOTAL SCORE: ______ / 9 &nbsp;&nbsp; <span style="font-weight:normal;font-size:12px">(Particle Builder 3 + Matter Investigator 3 + Motion Detective 3)</span></div>'+
+ '<script>setTimeout(()=>print(),300)<\/script></body></html>');w.document.close()}
+/* ---------- loop ---------- */
+T1.init();T2.init();T3.init();PB.mk('solid');BM.init();
+function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;for(const v of VIEWS)if(use(v))v.draw();S.t++}
+$('#homeB').onclick=()=>{G.v='home';save();render()};
+document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
+new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
 render();requestAnimationFrame(loop);
 })();
 </script>
