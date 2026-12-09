@@ -9058,7 +9058,7 @@ function cert(){const o=document.createElement('div');o.className='cele';const t
 function printWS(){const w=window.open('','_blank');if(!w)return;
  const MC=['#1f6fd6','#1f9e5a','#e0662a'];
  const bx='<span class="bx"></span>';
- const ops=(a,inl)=>'<div class="ops'+(inl?' in':'')+'">'+a.map((o,i)=>'<span class="op">'+bx+'<b>'+String.fromCharCode(65+i)+'</b> '+o[0]+(o[1]?' <i>('+o[1]+')</i>':'')+'</span>').join('')+'</div>';
+ const ops=(a,inl)=>'<div class="ops'+(inl?' in':'')+'">'+a.map((o,i)=>'<span class="op">'+bx+'<b>'+String.fromCharCode(65+i)+'</b> '+o[0]+''+'</span>').join('')+'</div>';
  /* small drawings */
  const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#123" stroke-width=".6"/>';
  const box=(inner)=>'<svg viewBox="0 0 64 46" width="64" height="46"><rect x="1" y="1" width="62" height="44" rx="5" fill="#f3f8ff" stroke="#7a8aa6" stroke-width="1.4"/>'+inner+'</svg>';
@@ -9072,37 +9072,37 @@ function printWS(){const w=window.open('','_blank');if(!w)return;
   cup:'<svg viewBox="0 0 40 40" width="30" height="30"><g transform="rotate(-30 20 22)"><path d="M10 8h20l-2 26H12z" fill="#eaf4ff" stroke="#3b5a85" stroke-width="1.6"/><path d="M11 22h18l-1 12H12z" fill="#6fb3ee"/></g></svg>',
   sugar:'<svg viewBox="0 0 40 40" width="30" height="30"><path d="M8 6h24l-2 28H10z" fill="#eaf4ff" stroke="#3b5a85" stroke-width="1.6"/><path d="M9 14h22l-1 20H10z" fill="#bfe0fb"/><circle cx="16" cy="22" r="2" fill="#f2b632"/><circle cx="24" cy="27" r="2" fill="#f2b632"/><circle cx="20" cy="18" r="2" fill="#f2b632"/><path d="M26 2l-6 26" stroke="#7a8aa6" stroke-width="2"/></svg>',
   syr:'<svg viewBox="0 0 44 30" width="34" height="24"><rect x="8" y="9" width="24" height="12" rx="2" fill="#eaf4ff" stroke="#3b5a85" stroke-width="1.6"/><path d="M2 15h6" stroke="#3b5a85" stroke-width="3"/><rect x="24" y="9" width="3" height="12" fill="#333"/><path d="M27 15h12M39 9v12" stroke="#3b5a85" stroke-width="2.4"/><circle cx="13" cy="13" r="1.6" fill="#e04848"/><circle cx="18" cy="17" r="1.6" fill="#e04848"/><circle cx="21" cy="12" r="1.6" fill="#e04848"/></svg>'};
- const head=(n)=>'<div class="ban"><div class="logo">🔍</div><div><div class="ttl">PARTICLE DETECTIVE</div><div class="st">Virtual Lab Worksheet <span>• Phiếu học tập phòng thí nghiệm ảo</span></div></div><div class="pg">Page '+n+'/3</div></div>'+
-  '<div class="nm"><div class="f w">Name <i>(Tên)</i>:</div><div class="f">Class <i>(Lớp)</i>:</div><div class="f">Team <i>(Nhóm)</i>:</div></div>';
- const mis=(n,en,vi,ic)=>'<div class="mis" style="--c:'+MC[n-1]+'"><span class="mi">'+ic+'</span><div><small>MISSION '+n+'</small><div class="mt">'+en+' <i>('+vi+')</i></div></div><div class="pts">⭐ ____ / 3</div></div>';
+ const head=(n)=>'<div class="ban"><div class="logo">🔍</div><div><div class="ttl">PARTICLE DETECTIVE</div><div class="st">Virtual Lab Worksheet</div></div><div class="pg">Page '+n+'/3</div></div>'+
+  '<div class="nm"><div class="f w">Name:</div><div class="f">Class:</div><div class="f">Team:</div></div>';
+ const mis=(n,en,vi,ic)=>'<div class="mis" style="--c:'+MC[n-1]+'"><span class="mi">'+ic+'</span><div><small>MISSION '+n+'</small><div class="mt">'+en+'</div></div><div class="pts">⭐ ____ / 3</div></div>';
  const TG={GUESS:'g',LOOK:'l',TEST:'t',EXPLAIN:'e'};
- const q=(mn,n,tag,txt,vi)=>'<div class="q"><span class="n" style="background:'+MC[mn-1]+'">'+n+'</span><span class="tag tg'+TG[tag]+'">'+tag+'</span><b>'+txt+'</b>'+(vi?' <i>('+vi+')</i>':'')+'</div>';
+ const q=(mn,n,tag,txt,vi)=>'<div class="q"><span class="n" style="background:'+MC[mn-1]+'">'+n+'</span><span class="tag tg'+TG[tag]+'">'+tag+'</span><b>'+txt+'</b>'+''+'</div>';
  const p1=head(1)+
-  '<div class="row2"><div class="how"><b>How to use</b> <i>(Cách dùng)</i><ol><li>Open the Virtual Lab. <i>(Mở phòng thí nghiệm ảo.)</i></li><li>Do each mission. <i>(Làm từng nhiệm vụ.)</i></li><li>Tick ☑ or write here. <i>(Đánh dấu hoặc viết vào đây.)</i></li></ol><div class="steps"><span class="tag tgg">GUESS</span>→<span class="tag tgt">TEST</span>→<span class="tag tgl">LOOK</span>→<span class="tag tge">EXPLAIN</span></div></div>'+
-  '<div class="voc"><b>📖 Words</b> <i>(Từ vựng)</i><table><tr><td><b>particle</b></td><td>hạt</td><td><b>solid</b></td><td>chất rắn</td></tr><tr><td><b>liquid</b></td><td>chất lỏng</td><td><b>gas</b></td><td>chất khí</td></tr><tr><td><b>attraction</b></td><td>lực hút</td><td><b>vibrate</b></td><td>rung tại chỗ</td></tr><tr><td><b>close</b></td><td>gần</td><td><b>far apart</b></td><td>xa nhau</td></tr></table></div></div>'+
+  '<div class="row2"><div class="how"><b>How to use</b><ol><li>Open the Virtual Lab.</li><li>Do each mission.</li><li>Tick ☑ or write here.</li></ol><div class="steps"><span class="tag tgg">GUESS</span>→<span class="tag tgt">TEST</span>→<span class="tag tgl">LOOK</span>→<span class="tag tge">EXPLAIN</span></div></div>'+
+  '<div class="voc"><b>📖 Key words</b><table><tr><td><b>particle</b></td><td>a very tiny piece of matter</td></tr><tr><td><b>attraction</b></td><td>a pull between particles</td></tr><tr><td><b>vibrate</b></td><td>shake in one place</td></tr><tr><td><b>close</b> / <b>far apart</b></td><td>near / not near</td></tr></table></div></div>'+
   mis(1,'PARTICLE BUILDER','Xây dựng hạt',ico.m1)+
   q(1,'1','GUESS','Which state has the strongest attraction?','Chất nào có lực hút mạnh nhất?')+ops([['Solid','rắn'],['Liquid','lỏng'],['Gas','khí']],1)+
   q(1,'2','LOOK','Click Solid, Liquid and Gas. Look at the particles. Fill in the table.','Nhìn các hạt. Điền vào bảng.')+
   '<div class="bank"><b>Word bank:</b> <span>close</span><span>far apart</span><span>vibrate in place</span><span>slide past each other</span><span>move freely</span><span>strong</span><span>fairly strong</span><span>weak</span></div>'+
-  '<table class="t"><tr><th style="width:23%"></th><th>Close or far apart?<br><i>(Gần hay xa nhau?)</i></th><th>How do they move?<br><i>(Chuyển động thế nào?)</i></th><th style="width:19%">Attraction<br><i>(Lực hút)</i></th></tr>'+
+  '<table class="t"><tr><th style="width:23%"></th><th>Close or far apart?<br></th><th>How do they move?<br></th><th style="width:19%">Attraction<br></th></tr>'+
   [['Solid',solid],['Liquid',liquid],['Gas',gas]].map(r=>'<tr><th><div class="pic">'+r[1]+'<span>'+r[0]+'</span></div></th><td></td><td></td><td></td></tr>').join('')+'</table>'+
   q(1,'3','EXPLAIN','Read. Write <u>solid</u>, <u>liquid</u> or <u>gas</u>.','Đọc. Viết rắn, lỏng hoặc khí.')+
   '<table class="t"><tr><th style="width:9%"></th><th>What do the particles do?</th><th style="width:32%">Solid, liquid or gas?</th></tr><tr><th>A</th><td>They vibrate in place.</td><td></td></tr><tr><th>B</th><td>They slide past each other.</td><td></td></tr><tr><th>C</th><td>They move freely everywhere.</td><td></td></tr></table>';
  const p2=head(2)+mis(2,'MATTER INVESTIGATOR','Điều tra vật chất',ico.m2)+
   q(2,'4','GUESS','Guess first. Then do the test.','Đoán trước. Sau đó làm thử nghiệm.')+
-  '<table class="t g"><tr><th style="width:36%">Test</th><th>My guess <i>(Em đoán)</i></th></tr>'+
+  '<table class="t g"><tr><th style="width:36%">Test</th><th>My guess</th></tr>'+
   '<tr><th><div class="ti">'+ico.cup+'<div>1. Pour the liquid<span>I tip the cup. The water will…</span></div></div></th><td>'+ops([['keep its shape','giữ hình dạng'],['flow and change shape','chảy và đổi hình dạng']])+'</td></tr>'+
   '<tr><th><div class="ti">'+ico.sugar+'<div>2. Dissolve the sugar<span>I stir. The sugar particles will…</span></div></div></th><td>'+ops([['disappear','biến mất'],['spread in the water','tan đều trong nước']])+'</td></tr>'+
   '<tr><th><div class="ti">'+ico.syr+'<div>3. Compress the gas<span>I push the plunger. The gas particles will…</span></div></div></th><td>'+ops([['get smaller','nhỏ đi'],['move closer together','lại gần nhau hơn']])+'</td></tr></table>'+
   q(2,'5','LOOK','Click <u>Particle View</u>. What do you see? Tick ☑.','Bấm Xem hạt. Em thấy gì?')+
-  '<table class="t g"><tr><th style="width:36%">Test</th><th>I see… <i>(Em thấy…)</i></th></tr>'+
+  '<table class="t g"><tr><th style="width:36%">Test</th><th>I see…</th></tr>'+
   '<tr><th><div class="ti">'+ico.cup+'<div>1. Pour the liquid</div></div></th><td><span class="lead">The water particles…</span>'+ops([['slide past each other','trượt qua nhau'],['stay in one place','đứng yên']],1)+'</td></tr>'+
   '<tr><th><div class="ti">'+ico.sugar+'<div>2. Dissolve the sugar</div></div></th><td><span class="lead">The sugar particles…</span>'+ops([['are gone','biến mất'],['are still there, spread out','vẫn còn, phân tán']],1)+'</td></tr>'+
   '<tr><th><div class="ti">'+ico.syr+'<div>3. Compress the gas</div></div></th><td><span class="lead">The gas particles…</span>'+ops([['get smaller','nhỏ đi'],['stay the same size','giữ nguyên kích thước']],1)+'<span class="lead">The spaces between them…</span>'+ops([['get bigger','to ra'],['get smaller','nhỏ đi']],1)+'</td></tr></table>'+
   '<div class="ex">'+q(2,'6','EXPLAIN','Why can liquids flow?','Vì sao chất lỏng chảy được?')+ops([['The particles slide past each other.','Các hạt trượt qua nhau'],['The particles stop moving.','Các hạt ngừng chuyển động']],1)+
   q(2,'7','EXPLAIN','Where are the sugar particles?','Các hạt đường ở đâu?')+ops([['They are gone.','Chúng biến mất'],['They spread in the water.','Chúng tan đều trong nước']],1)+
   q(2,'8','EXPLAIN','We push a gas. What happens?','Ta nén chất khí. Điều gì xảy ra?')+ops([['The particles get smaller.','Các hạt nhỏ đi'],['The particles move closer together.','Các hạt lại gần nhau hơn']],1)+'</div>';
- const p3=head(3)+mis(3,'MOTION DETECTIVE','Thám tử chuyển động',ico.m3)+'<div class="follow">🔦 FOLLOW THE SMOKE SPECK! <i>(Hãy theo dõi hạt khói!)</i></div>'+
+ const p3=head(3)+mis(3,'MOTION DETECTIVE','Thám tử chuyển động',ico.m3)+'<div class="follow">🔦 FOLLOW THE SMOKE SPECK!</div>'+
   q(3,'9','LOOK','Watch the smoke speck. Draw its path in the box.','Quan sát hạt khói. Vẽ đường đi của nó vào ô.')+
   '<div class="draw"><span class="sd">● START</span><span class="sc">microscope view</span></div><div class="sline"><b>It moves in…</b>'+ops([['a straight line','đường thẳng'],['a zig-zag, random path','đường ngoằn ngoèo, ngẫu nhiên']],1)+'</div>'+
   q(3,'10','GUESS','Why does the smoke speck move?','Vì sao hạt khói chuyển động?')+ops([['It is alive.','Nó còn sống'],['Tiny air particles hit it.','Hạt không khí nhỏ va vào nó'],['The wind blows it one way.','Gió thổi nó một hướng']],1)+
@@ -9112,7 +9112,7 @@ function printWS(){const w=window.open('','_blank');if(!w)return;
   q(3,'14','EXPLAIN','What makes it move?','Điều gì làm nó chuyển động?')+ops([['Air particles hit it.','Hạt không khí va vào nó'],['It moves by itself.','Nó tự chuyển động']],1)+
   q(3,'15','EXPLAIN','Does this show that air is made of tiny moving particles?','Điều này có cho thấy không khí gồm các hạt nhỏ đang chuyển động không?')+ops([['Yes','Có'],['No','Không']],1)+
   '<div class="sline">Air is made of tiny moving <span class="blank"></span> .</div></div>'+
-  '<div class="score"><div class="sh">🏅 MY SCORE <i>(Điểm của em)</i></div>'+['Mission 1','Mission 2','Mission 3'].map((m,i)=>'<div class="sb" style="--c:'+MC[i]+'"><small>'+m+'</small>___ / 3</div>').join('')+'<div class="sb tot"><small>TOTAL</small>___ / 9</div></div>';
+  '<div class="score"><div class="sh">🏅 MY SCORE</div>'+['Mission 1','Mission 2','Mission 3'].map((m,i)=>'<div class="sb" style="--c:'+MC[i]+'"><small>'+m+'</small>___ / 3</div>').join('')+'<div class="sb tot"><small>TOTAL</small>___ / 9</div></div>';
  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Particle Detective Worksheet</title><style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:#8a8a99}body{font-family:Arial,Helvetica,sans-serif;color:#1b1b2b;font-size:13.2px;line-height:1.35}'+
   '.page{width:210mm;height:297mm;padding:9mm 12mm 10mm;background:#fff;margin:8mm auto;overflow:hidden;break-after:page;page-break-after:always;display:flex;flex-direction:column;gap:2.4mm;position:relative}.page:last-child{break-after:auto;page-break-after:auto}@media print{html{background:#fff}.page{margin:0}}'+
   '.page::after{content:"Science Lab • Particle Detective Virtual Laboratory";position:absolute;bottom:4mm;left:0;right:0;text-align:center;font-size:9.5px;color:#8a86a8}'+
