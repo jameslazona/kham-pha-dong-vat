@@ -18,6 +18,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .myban{margin:0;font-family:Fredoka;font-weight:600;font-size:clamp(15px,1.45vw,22px);line-height:1.25}
 .myban em{font-style:normal;color:var(--pink)}
 .mysent{font-family:Fredoka;font-weight:600;font-size:clamp(19px,2vw,31px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.25}
+.mysentbox{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:1.9em;word-spacing:.05em}
+.mycaret{display:inline-block;width:3px;height:1.1em;background:var(--ink);margin-left:3px;animation:myBl 1s steps(1) infinite}
+@keyframes myBl{50%{opacity:0}}
+.mypad .myop{background:#e7e3fb;border-color:#c9bff2;font-size:clamp(22px,2.2vw,34px)}
 .mybox{min-width:2.6em;height:1.6em;padding:0 .3em;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);border:3px solid var(--ink);border-radius:10px}
 .mydone{font-family:Fredoka;font-weight:600;font-size:clamp(16px,1.6vw,25px);color:#12592f;background:#e9f9ee;border-radius:12px;padding:4px 12px}
 .mymsg{font-weight:800;border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.35vw,20px)}
@@ -59,19 +63,19 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:860px){.my{grid-template-columns:1fr}.mybot{display:none}.mymain,.myasm{grid-template-columns:1fr}.mycards{grid-template-columns:repeat(2,1fr)}}
 </style>`);
 
-const M={cur:-1,step:0,val:'',solved:[0,0,0,0,0],picks:{},mode:'q',pick:null,pair:[null,null],cells:new Set(),showAll:false,msg:null,tok:0,lastNew:null,ran:false};
+const M={sent:{},cur:-1,step:0,val:'',solved:[0,0,0,0,0],picks:{},mode:'q',pick:null,pair:[null,null],cells:new Set(),showAll:false,msg:null,tok:0,lastNew:null,ran:false};
 S.my=M;
 const PARTL={head:'Head',body:'Body',arms:'Arms',legs:'Legs',extra:'Extra'};
 const CH=[
  {title:'The Adventure Play Area',part:'head',art:()=>playArea(),
-  steps:[{q:'What is the perimeter?',pre:'2 + 2 + 2 + 2 =',ans:8,unit:'m'}],explain:'Each side is 2 m. 2 + 2 + 2 + 2 = 8 m.'},
+  steps:[{q:'Look at the shape. Write the number sentence for its perimeter.',terms:[2,2,2,2],ans:8,unit:'m',what:'This shape has 4 sides'}],explain:'Each side is 2 m. 2 + 2 + 2 + 2 = 8 m.'},
  {title:'The School Playing Field',part:'body',art:()=>field(),banner:'THE CHILDREN RUN AROUND THE FIELD <em>THREE TIMES</em>. HOW FAR DO THEY RUN?',
-  steps:[{q:'Find the perimeter first!',pre:'30 + 5 + 10 + 5 + 10 + 5 + 30 + 15 =',ans:110,unit:'m'},{q:'Now they run around three times.',pre:'110 + 110 + 110 =',ans:330,unit:'m',run:true}],
+  steps:[{q:'Find the perimeter first! Look at every side and write the number sentence.',terms:[30,5,10,5,10,5,30,15],ans:110,unit:'m',what:'The field has 8 sides'},{q:'They run around the field three times. Write the number sentence.',terms:[110,110,110],ans:330,unit:'m',run:true,what:'They run around 3 times'}],
   explain:'Perimeter: 110 m. Total running distance: 110 + 110 + 110 = 330 m.'},
  {title:'Reena’s Stick Shape',part:'arms',art:()=>sticks(),
-  steps:[{q:'What is its perimeter?',pre:'30 + 20 + 15 =',ans:65,unit:'cm'}],explain:'Add the three sticks: 30 + 20 + 15 = 65 cm.'},
+  steps:[{q:'Look at the sticks. Write the number sentence for the perimeter.',terms:[30,20,15],ans:65,unit:'cm',what:'This shape has 3 sides'}],explain:'Add the three sticks: 30 + 20 + 15 = 65 cm.'},
  {title:'The Missing Sides Mystery',part:'legs',art:()=>nature(),banner:'A school’s nature area has <em>four sides</em>. Perimeter = 18 m. One side is 6 m. Another side is 4 m.',
-  steps:[{q:'How much is left for the two missing sides?',pre:'18 − 6 − 4 =',ans:8,unit:'m'},{q:'What could the other two sides be?',pair:8}],
+  steps:[{q:'How much is left for the two missing sides? Start with 18 and take away the sides you know.',sub:{from:18,take:10},model:'18−6−4=8',ans:8,unit:'m'},{q:'What could the other two sides be?',pair:8}],
   explain:'The two missing sides must add up to 8 m. There can be more than one correct answer!'},
  {title:'Bonus: Leo’s 14 cm String',part:'extra',bonus:true,art:()=>grid(),banner:'Leo makes a shape with a perimeter of <em>14 cm</em>. Can you make a possible shape?',
   steps:[{q:'Tap the squares to make a shape. Each square is 1 cm.',grid:14}],explain:'Any shape with a perimeter of 14 cm is correct, like a 5 cm by 2 cm rectangle or a 4 cm by 3 cm rectangle.'}];
@@ -201,24 +205,32 @@ function cardSVG(type,i){const T=RB_TYPES.find(x=>x.key===type);
   return `<svg viewBox="20 -14 360 534"><defs>${p.defs}${gh.defs}</defs>${p.back?p.svg+ghost:ghost+p.svg}</svg>`}
 
 /* ---------- panel content for the current challenge ---------- */
-function stepDone(st){return `<div class="mydone">${st.pre} ${st.ans} ${st.unit} ✓</div>`}
+const isSent=st=>!!(st.terms||st.sub);
+const model=st=>st.model||st.terms.join('+')+'='+st.ans;
+const pretty=v=>v.replace(/([+−=])/g,' $1 ').replace(/\s+/g,' ').trim();
+function sentHTML(st){const v=M.val;return `<div class="mysent mysentbox">${v?pretty(v):'<span style="color:#9aa3c2">Type the number sentence here</span>'}${/=\d+$/.test(v)?' '+st.unit:''}<span class="mycaret"></span></div>`}
+function stepDone(i){const st=CH[M.cur].steps[i],v=(M.sent[M.cur]||{})[i]||model(st);return `<div class="mydone">${pretty(v)} ${st.unit} ✓</div>`}
+function keyIn(k){const st=CH[M.cur].steps[M.step];if(k==='back')M.val=M.val.slice(0,-1);else if(k==='clear')M.val='';
+  else if(M.val.length<44){const op=/[+−=]/.test(k),last=M.val.slice(-1);if(op&&(!M.val||/[+−=]/.test(last)))return;if(k==='='&&M.val.includes('='))return;M.val+=k}
+  M.msg=null;sfx('pop');const box=$('#v-myst .mysentbox');if(box)box.outerHTML=sentHTML(st);const m=$('#v-myst .mymsg');if(m)m.remove()}
 function panel(){const c=CH[M.cur];let h=`<p class="mykick">${c.bonus?'Bonus challenge':'Challenge '+(M.cur+1)} · wins the robot ${PARTL[c.part].toLowerCase()}</p><p class="fch">${c.title}</p>`;
   if(c.banner)h+=`<p class="myban">${c.banner}</p>`;
-  c.steps.forEach((st,i)=>{if(i<M.step&&st.pre)h+=stepDone(st)});
+  c.steps.forEach((st,i)=>{if(i<M.step&&isSent(st))h+=stepDone(i)});
   const solved=M.solved[M.cur],st=c.steps[Math.min(M.step,c.steps.length-1)];
   if(!solved){
     h+=`<p class="fcp">${st.q}</p>`;
-    if(st.pre)h+=`<div class="mysent">${st.pre} <span class="mybox">${M.val||'?'}</span> ${st.unit}</div>`;
+    if(isSent(st))h+=sentHTML(st);
     if(st.pair){h+=`<div class="mypair"><b>First missing side</b><div class="mychips">${[1,2,3,4,5,6,7].map(n=>`<button data-p0="${n}" class="${M.pair[0]===n?'on':''}">${n} m</button>`).join('')}</div>
       <b>Second missing side</b><div class="mychips">${[1,2,3,4,5,6,7].map(n=>`<button data-p1="${n}" class="${M.pair[1]===n?'on':''}">${n} m</button>`).join('')}</div></div>`;
       if(M.pair[0]&&M.pair[1])h+=`<div class="mysent">6 + 4 + ${M.pair[0]} + ${M.pair[1]} = ${10+M.pair[0]+M.pair[1]} m</div>`}
     if(st.grid){const p=perim(M.cells);h+=`<div class="flen">Perimeter <b>${p} cm</b></div>`}
     if(M.msg)h+=`<div class="mymsg ${M.msg[0]}">${M.msg[1]}</div>`;
-    if(st.pre)h+=`<div class="mypad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="back" aria-label="Delete">⌫</button></div>`;
+    if(isSent(st))h+=`<div class="mypad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="back" aria-label="Delete">⌫</button><button data-k="clear" style="font-size:clamp(13px,1.1vw,17px);font-family:Nunito;font-weight:800">Clear</button>
+      <button data-k="+" class="myop" style="grid-column:span 2">+</button><button data-k="−" class="myop" style="grid-column:span 2">−</button><button data-k="=" class="myop" style="grid-column:span 2">=</button></div>`;
     h+=`<div class="frow">${st.pair?'':`<button class="btn pri" id="myCheck">${st.grid?'Check my shape':'Check'}</button>`}<button class="btn" id="myReveal">${st.pair?'Show all answers':st.grid?'Show possible shapes':'Reveal answer'}</button>${st.grid?'<button class="btn" id="myClear">Clear</button>':''}</div>`;
     if(M.cur===1&&M.step===1)h+=`<div class="frow"><button class="btn go" id="myRun">Watch them run 3 laps</button><span class="fcp" id="myLap"></span></div>`;
   }else{
-    if(c.steps[c.steps.length-1].pre)h+=stepDone(c.steps[c.steps.length-1]);
+    if(isSent(c.steps[c.steps.length-1]))h+=stepDone(c.steps.length-1);
     if(c.steps.some(s=>s.pair)){if(M.pair[0]&&M.pair[1]&&M.pair[0]+M.pair[1]===8)h+=`<div class="mydone">6 + 4 + ${M.pair[0]} + ${M.pair[1]} = 18 m ✓</div>`;
       h+=`<table class="mytable"><tr><th>Missing side 1</th><th>Missing side 2</th></tr>${[[1,7],[2,6],[3,5],[4,4]].map(([a,b])=>`<tr><td>${a} m</td><td>${b} m</td></tr>`).join('')}</table>`}
     if(M.cur===1)h+=`<div class="frow"><button class="btn go" id="myRun">Watch them run 3 laps</button><span class="fcp" id="myLap"></span></div>`;
@@ -273,13 +285,26 @@ function solveStep(byReveal){const c=CH[M.cur];M.msg=null;M.val='';if(M.step<c.s
 function check(){const c=CH[M.cur],st=c.steps[M.step];
   if(st.grid){const p=perim(M.cells);if(!M.cells.size)say('bad','Tap some squares first.');else if(!joined(M.cells))say('bad','Keep all the squares joined together.');
     else if(p===14){say('good','Yes! The perimeter is 14 cm.');return solveStep()}else say('bad',p<14?`The perimeter is ${p} cm. Add more squares to make it longer.`:`The perimeter is ${p} cm. That is too long. Take some squares away.`);sfx('buzz');return mysRender()}
-  if(!M.val){say('bad','Type your answer first.');return mysRender()}
-  if(+M.val===st.ans)return solveStep();
-  say('bad','Not yet. Add all the sides again.');sfx('buzz');mysRender()}
+  const v=M.val,bad=t=>{say('bad',t);sfx('buzz');mysRender()};
+  if(!v)return bad('Write your number sentence first.');
+  if(!v.includes('=')||/=$/.test(v))return bad('Finish your number sentence with = and the answer.');
+  const[L,R]=v.split('='),res=+R;
+  if(st.sub){const parts=L.split('−');if(/\+/.test(L)||parts.length<2)return bad('Start with 18, then take away the sides you know, like 18 − … − … = …');
+    const nums=parts.map(Number),val=nums.slice(1).reduce((a,b)=>a-b,nums[0]);
+    if(nums[0]!==st.sub.from)return bad(`Start your number sentence with the whole perimeter, ${st.sub.from}.`);
+    if(nums.slice(1).reduce((a,b)=>a+b,0)!==st.sub.take)return bad('Take away the two sides you know: 6 m and 4 m.');
+    if(val!==res)return bad(`Check your taking away. ${pretty(L)} is not ${res}.`);
+    (M.sent[M.cur]=M.sent[M.cur]||{})[M.step]=v;return solveStep()}
+  if(/−/.test(L))return bad('For the perimeter, add the sides together with +.');
+  const terms=L.split('+').map(Number),sum=terms.reduce((a,b)=>a+b,0),want=[...st.terms].sort((a,b)=>a-b).join(),got=[...terms].sort((a,b)=>a-b).join();
+  if(terms.length!==st.terms.length)return bad(`${st.what}. You added ${terms.length} number${terms.length===1?'':'s'}. Look again!`);
+  if(got!==want)return bad('Some numbers do not match the shape. Look at the length of each side again.');
+  if(sum!==res)return bad(`Your numbers are right! Now check your adding: ${pretty(L)} is not ${res}.`);
+  (M.sent[M.cur]=M.sent[M.cur]||{})[M.step]=v;solveStep()}
 function reveal(){const c=CH[M.cur],st=c.steps[M.step];
   if(st.grid){M.showAll=true;return solveStep(true)}
   if(st.pair){if(!(M.pair[0]&&M.pair[1]&&M.pair[0]+M.pair[1]===8))M.pair=[3,5];return solveStep(true)}
-  M.val=String(st.ans);mysRender();setTimeout(()=>solveStep(true),700)}
+  M.val=model(st);(M.sent[M.cur]=M.sent[M.cur]||{})[M.step]=M.val;mysRender();setTimeout(()=>solveStep(true),900)}
 function goTo(i){M.cur=i;M.mode='q';M.pick=null;M.msg=null;M.val='';M.tok++;
   if(i>=0&&i<5){const c=CH[i];M.step=M.solved[i]?c.steps.length-1:0}mysRender()}
 function runLaps(){const P=$('#myRunP');if(!P)return;const L=P.getTotalLength(),tok=++M.tok,t0=performance.now(),D=3600;sfx('pop');
@@ -291,8 +316,7 @@ function runLaps(){const P=$('#myRunP');if(!P)return;const L=P.getTotalLength(),
 $('#v-myst').addEventListener('click',e=>{const b=e.target.closest('button,.mycell');if(!b)return;const c=CH[M.cur];
   if(b.classList.contains('mycell')){if(M.solved[M.cur])return;const k=b.dataset.k;M.cells.has(k)?M.cells.delete(k):M.cells.add(k);M.msg=null;sfx('pop');return mysRender()}
   if(b.dataset.go!=null)return goTo(+b.dataset.go);
-  if(b.dataset.k){const st=c.steps[M.step];if(b.dataset.k==='back')M.val=M.val.slice(0,-1);else if(M.val.length<4)M.val+=b.dataset.k;M.msg=null;sfx('pop');
-    const box=$('#v-myst .mybox');if(box)box.textContent=M.val||'?';const m=$('#v-myst .mymsg');if(m)m.remove();return}
+  if(b.dataset.k)return keyIn(b.dataset.k);
   if(b.dataset.p0||b.dataset.p1){if(b.dataset.p0)M.pair[0]=+b.dataset.p0;else M.pair[1]=+b.dataset.p1;M.msg=null;sfx('pop');
     if(M.pair[0]&&M.pair[1]){if(M.pair[0]+M.pair[1]===8){say('good','Yes! The perimeter is 18 m.');return solveStep()}say('bad',`That makes ${10+M.pair[0]+M.pair[1]} m. We need 18 m. Try again!`);sfx('buzz')}return mysRender()}
   if(b.dataset.pk){M.pick=+b.dataset.pk;sfx('pop');return mysRender()}
@@ -308,10 +332,10 @@ $('#v-myst').addEventListener('click',e=>{const b=e.target.closest('button,.myce
       setTimeout(()=>{if(S.sec==='mc'&&M.mode==='q')goTo(M.cur<4?M.cur+1:5)},1300);return;
     case'myNext':return goTo(M.cur<4?M.cur+1:5);
     case'myReplay':return mysRender();
-    case'myRestart':Object.assign(M,{solved:[0,0,0,0,0],picks:{},pair:[null,null],cells:new Set(),showAll:false});return goTo(-1)}});
-document.addEventListener('keydown',e=>{if(S.sec!=='mc'||M.cur<0||M.cur>4||M.mode!=='q'||e.target.isContentEditable)return;const st=CH[M.cur].steps[M.step];if(!st||!st.pre||M.solved[M.cur])return;
-  if(/^\d$/.test(e.key)&&M.val.length<4)M.val+=e.key;else if(e.key==='Backspace')M.val=M.val.slice(0,-1);else if(e.key==='Enter')return check();else return;
-  e.preventDefault();const box=$('#v-myst .mybox');if(box)box.textContent=M.val||'?'});
+    case'myRestart':Object.assign(M,{sent:{},solved:[0,0,0,0,0],picks:{},pair:[null,null],cells:new Set(),showAll:false});return goTo(-1)}});
+document.addEventListener('keydown',e=>{if(S.sec!=='mc'||M.cur<0||M.cur>4||M.mode!=='q'||e.target.isContentEditable)return;const st=CH[M.cur].steps[M.step];if(!st||!isSent(st)||M.solved[M.cur])return;
+  const k=/^\d$/.test(e.key)?e.key:e.key==='+'?'+':e.key==='-'?'−':e.key==='='?'=':e.key==='Backspace'?'back':null;
+  if(e.key==='Enter'){e.preventDefault();return check()}if(!k)return;e.preventDefault();keyIn(k)});
 /* the teacher bar's Next and Back move between challenges */
 window.mysNext=()=>{if(M.cur>=5)return false;goTo(M.cur+1);return true};
 window.mysPrev=()=>{if(M.cur<=-1)return false;goTo(M.cur-1);return true};
