@@ -548,6 +548,98 @@ const EU=[
 ];
 
 
+
+/* ---------- realistic drawings for the 3G1 challenge ---------- */
+const R_FONT='font-family="Fredoka" font-weight="600"';
+function rPaper(id){return `<defs><pattern id="${id}-g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c3df" stroke-width=".8"/></pattern>
+  <filter id="${id}-sh" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="5" dy="9" stdDeviation="7" flood-color="#2b1d0e" flood-opacity=".33"/></filter>
+  <filter id="${id}-ns"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .07 0"/></filter>
+  <marker id="${id}-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2340"/></marker></defs>
+  <rect width="560" height="360" fill="#f8f4ea"/><rect width="560" height="360" fill="url(#${id}-g)" opacity=".55"/><rect width="560" height="360" filter="url(#${id}-ns)"/>`}
+function rDim(id,x1,y1,x2,y2,lab,side){const v=x1===x2,mx=(x1+x2)/2,my=(y1+y2)/2;
+  const t=v?`<text x="${mx+(side==='r'?16:-16)}" y="${my}" text-anchor="${side==='r'?'start':'end'}" dominant-baseline="middle" ${R_FONT} font-size="26" fill="#1c2340">${lab}</text>`
+           :`<text x="${mx}" y="${my+(side==='t'?-18:30)}" text-anchor="middle" dominant-baseline="middle" ${R_FONT} font-size="26" fill="#1c2340">${lab}</text>`;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1c2340" stroke-width="2.5" marker-start="url(#${id}-ar)" marker-end="url(#${id}-ar)"/>${t}`}
+function hexBlockSVG(lab){const id='rhx',cx=280,cy=140,r=108,t=16,P=[];for(let i=0;i<6;i++){const a=Math.PI/3*i;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+  const pts=d=>P.map(([x,y])=>`${x.toFixed(1)},${(y+d).toFixed(1)}`).join(' '),yb=cy+r*Math.sin(Math.PI/3);
+  return `<svg viewBox="0 0 560 360" width="560" height="360">${rPaper(id)}<defs>
+   <radialGradient id="${id}-top" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd52b"/><stop offset="1" stop-color="#e2a400"/></radialGradient>
+   <linearGradient id="${id}-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d59a00"/><stop offset="1" stop-color="#8f6200"/></linearGradient></defs>
+   <g filter="url(#${id}-sh)"><polygon points="${pts(t)}" fill="url(#${id}-side)"/>
+   ${[0,1,2,3,4,5].map(i=>{const a=P[i],b=P[(i+1)%6];return `<polygon points="${a[0]},${a[1]} ${b[0]},${b[1]} ${b[0]},${b[1]+t} ${a[0]},${a[1]+t}" fill="url(#${id}-side)"/>`}).join('')}
+   <polygon points="${pts(0)}" fill="url(#${id}-top)" stroke="#c99200" stroke-width="2" stroke-linejoin="round"/></g>
+   <polygon points="${pts(0)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" transform="translate(${cx} ${cy}) scale(.94) translate(${-cx} ${-cy})" stroke-linejoin="round"/>
+   <ellipse cx="${cx-38}" cy="${cy-52}" rx="46" ry="16" fill="#fff" opacity=".35" transform="rotate(-18 ${cx-38} ${cy-52})"/>
+   <line x1="${P[2][0]}" y1="${yb+t+6}" x2="${P[2][0]}" y2="${yb+t+44}" stroke="#1c2340" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="${P[1][0]}" y1="${yb+t+6}" x2="${P[1][0]}" y2="${yb+t+44}" stroke="#1c2340" stroke-width="1.2" stroke-dasharray="4 4"/>
+   ${rDim(id,P[2][0],yb+t+36,P[1][0],yb+t+36,lab,'b')}</svg>`}
+function stickySVG(lab){const id='rst',x=175,y=38,sz=210,c=26;
+  return `<svg viewBox="0 0 560 360" width="560" height="360">${rPaper(id)}<defs>
+   <linearGradient id="${id}-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff38a"/><stop offset=".6" stop-color="#ffe24a"/><stop offset="1" stop-color="#f4cc2c"/></linearGradient>
+   <linearGradient id="${id}-cl" x1="1" y1="1" x2=".4" y2=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#e9c62f"/></linearGradient></defs>
+   <path d="M${x} ${y}H${x+sz}V${y+sz-c}L${x+sz-c} ${y+sz}H${x}Z" fill="url(#${id}-g1)" filter="url(#${id}-sh)"/>
+   <rect x="${x}" y="${y}" width="${sz}" height="30" fill="#7a5a00" opacity=".07"/>
+   <path d="M${x+sz} ${y+sz-c}Q${x+sz-c*.15} ${y+sz-c*.15} ${x+sz-c} ${y+sz}Q${x+sz-c*.6} ${y+sz-c*.6} ${x+sz} ${y+sz-c}Z" fill="url(#${id}-cl)" stroke="#d9b21f" stroke-width="1"/>
+   <path d="M${x+sz} ${y+sz-c}L${x+sz-c} ${y+sz}" stroke="#8a6a00" stroke-opacity=".25" stroke-width="3"/>
+   <line x1="${x}" y1="${y+sz+6}" x2="${x}" y2="${y+sz+46}" stroke="#1c2340" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="${x+sz}" y1="${y+sz-c+6}" x2="${x+sz}" y2="${y+sz+46}" stroke="#1c2340" stroke-width="1.2" stroke-dasharray="4 4"/>
+   ${rDim(id,x,y+sz+38,x+sz,y+sz+38,lab,'b')}</svg>`}
+function cardSVG(){const id='rcd',x=110,y=95,w=380,h=170;let ln='';for(let yy=y+62;yy<y+h-10;yy+=24)ln+=`<line x1="${x}" y1="${yy}" x2="${x+w}" y2="${yy}" stroke="#7fb2e5" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 560 360" width="560" height="360">${rPaper(id)}<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ece0"/></linearGradient></defs>
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${id}-g)" filter="url(#${id}-sh)"/>
+   <line x1="${x}" y1="${y+36}" x2="${x+w}" y2="${y+36}" stroke="#e05a6a" stroke-width="2"/>${ln}
+   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#d8d0bd" stroke-width="1.5"/>
+   ${rDim(id,x,y-26,x+w,y-26,'long side: measure it!','t')}
+   <line x1="${x-30}" y1="${y}" x2="${x-30}" y2="${y+h}" stroke="#1c2340" stroke-width="2.5" marker-start="url(#${id}-ar)" marker-end="url(#${id}-ar)"/>
+   <text transform="translate(${x-48} ${y+h/2}) rotate(-90)" text-anchor="middle" ${R_FONT} font-size="24" fill="#1c2340">short side</text></svg>`}
+function woodRulerSVG(mm){const id='rwr',x0=40,k=150,g=[];
+  for(let i=0;i<=30;i++){const x=x0+i*k/10,big=i%10===0,half=i%5===0;g.push(`<line x1="${x}" y1="152" x2="${x}" y2="${152+(big?38:half?27:17)}" stroke="#3a220f" stroke-width="${big?2.6:1.5}"/>`);
+    if(big)g.push(`<text x="${x}" y="214" text-anchor="middle" ${R_FONT} font-size="25" fill="#3a220f">${i/10}</text>`)}
+  const re=x0+mm*k/10;
+  return `<svg viewBox="0 0 560 280" width="560" height="280"><defs>
+   <filter id="${id}-sh" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dx="3" dy="8" stdDeviation="6" flood-color="#2b1d0e" flood-opacity=".35"/></filter>
+   <filter id="${id}-gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .22" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .18  0 0 0 0 .07  2.4 0 0 0 -1"/></filter>
+   <linearGradient id="${id}-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf9a"/><stop offset=".55" stop-color="#ddb072"/><stop offset="1" stop-color="#bf8a4c"/></linearGradient>
+   <linearGradient id="${id}-rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d0a1f"/><stop offset=".28" stop-color="#ff6b82"/><stop offset=".42" stop-color="#ffd0d8"/><stop offset=".55" stop-color="#e3203f"/><stop offset="1" stop-color="#6e0517"/></linearGradient>
+   <clipPath id="${id}-cp"><rect x="${x0-22}" y="150" width="${3*k+72}" height="90" rx="6"/></clipPath></defs>
+   <rect width="560" height="280" fill="#f8f4ea"/>
+   <g filter="url(#${id}-sh)"><rect x="${x0-22}" y="150" width="${3*k+72}" height="90" rx="6" fill="url(#${id}-w)"/></g>
+   <g clip-path="url(#${id}-cp)"><rect x="${x0-22}" y="150" width="${3*k+72}" height="90" filter="url(#${id}-gr)"/></g>
+   <rect x="${x0-20}" y="151.500" width="${3*k+68}" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="${x0-22}" y="234" width="${3*k+72}" height="6" rx="3" fill="#7a4f22" opacity=".35"/>
+   ${g.join('')}<text x="${x0+3*k+30}" y="214" ${R_FONT} font-size="20" fill="#3a220f">cm</text>
+   <g filter="url(#${id}-sh)"><rect x="${x0}" y="96" width="${re-x0}" height="32" rx="2" fill="url(#${id}-rb)"/></g>
+   <path d="M${x0+8} 100 C ${x0+60} 108, ${re-60} 104, ${re-6} 101" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+   <line x1="${re}" y1="128" x2="${re}" y2="152" stroke="#e3203f" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`}
+function tapeSVG(){const id='rtp',x1=190,x2=520,y=128;let tk='';for(let i=0;i<=52;i++){const x=x1+12+i*6,big=i%5===0;tk+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+(big?16:9)}" stroke="#1c1c1c" stroke-width="${big?1.6:1}"/>`;if(big&&i&&i<=50)tk+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#b0121f">${i/5}</text>`}
+  return `<svg viewBox="0 0 560 210" width="560" height="210"><defs>
+   <filter id="${id}-sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="4" dy="9" stdDeviation="7" flood-color="#2b1d0e" flood-opacity=".35"/></filter>
+   <linearGradient id="${id}-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".5" stop-color="#f6bb07"/><stop offset="1" stop-color="#b98100"/></linearGradient>
+   <linearGradient id="${id}-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a6"/><stop offset=".5" stop-color="#ffd83d"/><stop offset="1" stop-color="#d9a700"/></linearGradient>
+   <radialGradient id="${id}-m" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b8bec8"/><stop offset="1" stop-color="#5d6470"/></radialGradient>
+   <linearGradient id="${id}-k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7280"/><stop offset=".5" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></linearGradient></defs>
+   <rect width="560" height="210" fill="#f8f4ea"/>
+   <g filter="url(#${id}-sh)"><rect x="${x1}" y="${y}" width="${x2-x1}" height="32" fill="url(#${id}-t)"/>${tk}
+   <rect x="${x2}" y="${y-8}" width="9" height="48" rx="2" fill="url(#${id}-k)"/>
+   <rect x="28" y="40" width="170" height="150" rx="34" fill="url(#${id}-c)"/>
+   <rect x="46" y="58" width="134" height="114" rx="24" fill="#262626"/><rect x="46" y="58" width="134" height="20" rx="10" fill="#fff" opacity=".08"/>
+   <circle cx="113" cy="115" r="30" fill="url(#${id}-m)"/><circle cx="113" cy="115" r="9" fill="#3b3f46"/>
+   <rect x="96" y="30" width="44" height="18" rx="6" fill="#262626"/></g>
+   <path d="M44 52 Q 70 44 120 46" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`}
+function chalkSVG(){const id='rck';
+  return `<svg viewBox="0 0 560 360" width="560" height="360"><defs>
+   <filter id="${id}-sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#2b1d0e" flood-opacity=".35"/></filter>
+   <filter id="${id}-sm"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0"/></filter>
+   <filter id="${id}-ch"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/><feComponentTransfer><feFuncA type="linear" slope=".92"/></feComponentTransfer></filter>
+   <linearGradient id="${id}-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98252"/><stop offset="1" stop-color="#7a4b25"/></linearGradient></defs>
+   <rect width="560" height="360" fill="#f8f4ea"/>
+   <g filter="url(#${id}-sh)"><rect x="14" y="10" width="532" height="320" rx="10" fill="url(#${id}-f)"/></g>
+   <rect x="32" y="28" width="496" height="284" rx="4" fill="#24503d"/><rect x="32" y="28" width="496" height="284" filter="url(#${id}-sm)"/>
+   <g filter="url(#${id}-ch)" text-anchor="middle" ${R_FONT}>
+    <text x="280" y="88" font-size="40" fill="#f4f4ef">USE THE SAME UNIT</text>
+    <text x="280" y="140" font-size="40" fill="#ffe27a">BEFORE ADDING!</text>
+    <line x1="120" y1="166" x2="440" y2="166" stroke="#f4f4ef" stroke-width="3" stroke-dasharray="14 8"/>
+    <text x="280" y="218" font-size="36" fill="#ffb8c9">1 cm = 10 mm</text>
+    <text x="280" y="274" font-size="36" fill="#b8e6ff">1 m = 100 cm</text></g>
+   <rect x="150" y="322" width="260" height="14" rx="4" fill="#8b5a2b"/><rect x="330" y="314" width="46" height="11" rx="5" fill="#fbfbf6"/></svg>`}
+
 /* ---------- 3G1 Perimeter Challenge ---------- */
 function rulerSVG(mm){const x0=40,k=150,g=[];
   g.push(`<rect x="${x0-20}" y="150" width="${3*k+70}" height="90" rx="8" fill="#ffe27a" stroke="#1c2340" stroke-width="3"/>`);
@@ -557,14 +649,14 @@ function rulerSVG(mm){const x0=40,k=150,g=[];
   g.push(`<rect x="${x0}" y="95" width="${mm*k/10}" height="34" rx="6" fill="#e23d5b" stroke="#1c2340" stroke-width="3"/><line x1="${x0+mm*k/10}" y1="95" x2="${x0+mm*k/10}" y2="150" stroke="#e23d5b" stroke-width="3" stroke-dasharray="5 4"/>`);
   return `<svg viewBox="0 0 560 280" width="560" height="280">${g.join('')}</svg>`}
 const PC=[
- {tag:'Challenge',unit:'Perimeter Challenge',fig:`<div class="bigfact">LET’S MEASURE<br>THE <em>PERIMETER!</em><small>MEASURE → ADD → ANSWER</small></div>`,title:'Today’s challenge',hint:'Press “Show answer” to share the plan with the class.',talk:true,explain:'Measure each side. Add all the sides together. Write the answer with its unit, like cm or mm.'},
- {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Hexagon',fig:polySVG(6,'3 cm'),title:'Find the perimeter of the hexagon.',hint:'All the sides are the same length. Do we need to measure every side?',lines:['The hexagon has [[6]] sides.','3 + 3 + 3 + 3 + 3 + 3 = [[18]] cm'],explain:'Every side is 3 cm, so we only measure one side. 3 + 3 + 3 + 3 + 3 + 3 = 18 cm.'},
- {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Square',fig:polySVG(4,'25 mm'),title:'Find the perimeter of the square.',hint:'A square has 4 equal sides.',lines:['The square has [[4]] equal sides.','25 + 25 + 25 + 25 = [[100]] mm'],explain:'All 4 sides are 25 mm. 25 + 25 + 25 + 25 = 100 mm.'},
- {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Rectangle',fig:rectSVG({w:10,h:4,labels:{top:'long side',left:'short'},fill:'#ffd9b3'}),title:'Find the perimeter of the rectangle.',hint:'Measure the long side in your textbook with a ruler. Do not measure the TV screen!',lines:['Short side = [[o]] cm','Long side = [[o]] cm','Perimeter = [[o]] cm'],
+ {tag:'Challenge',unit:'Perimeter Challenge',fig:`<div class="combo">${tapeSVG()}<div class="bigfact">LET’S MEASURE THE <em>PERIMETER!</em><small>MEASURE → ADD → ANSWER</small></div></div>`,title:'Today’s challenge',hint:'Press “Show answer” to share the plan with the class.',talk:true,explain:'Measure each side. Add all the sides together. Write the answer with its unit, like cm or mm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Hexagon',fig:hexBlockSVG('3 cm'),title:'Find the perimeter of the hexagon.',hint:'All the sides are the same length. Do we need to measure every side?',lines:['The hexagon has [[6]] sides.','3 + 3 + 3 + 3 + 3 + 3 = [[18]] cm'],explain:'Every side is 3 cm, so we only measure one side. 3 + 3 + 3 + 3 + 3 + 3 = 18 cm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Square',fig:stickySVG('25 mm'),title:'Find the perimeter of the square.',hint:'A square has 4 equal sides.',lines:['The square has [[4]] equal sides.','25 + 25 + 25 + 25 = [[100]] mm'],explain:'All 4 sides are 25 mm. 25 + 25 + 25 + 25 = 100 mm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Rectangle',fig:cardSVG(),title:'Find the perimeter of the rectangle.',hint:'Measure the long side in your textbook with a ruler. Do not measure the TV screen!',lines:['Short side = [[o]] cm','Long side = [[o]] cm','Perimeter = [[o]] cm'],
   custom:v=>{const[a,b,p]=v;if(!a||!b)return{ok:false,msg:'Write the length of the short side and the long side.'};return p===2*(a+b)?{ok:true,msg:`${a} + ${a} + ${b} + ${b} = ${p} cm.`}:{ok:false,msg:'Not yet. Add the two short sides and the two long sides.'}},
   explain:'Add the two short sides and the two long sides. The answer depends on what you measure in your book.'},
- {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:`<div class="bigfact" style="font-size:clamp(26px,3.6vw,54px)">USE THE <em>SAME UNIT</em><br>BEFORE ADDING!<small>1 cm = 10 mm &nbsp;·&nbsp; 1 m = 100 cm</small></div>`,title:'Fill in the missing numbers.',lines:['1 cm = [[10]] mm','1 m = [[100]] cm'],explain:'1 cm is 10 mm, and 1 m is 100 cm. Change the lengths to the same unit before you add them.'},
- {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:rulerSVG(15),title:'How long is the red strip?',hint:'Count the small marks. Each small mark is 1 mm.',lines:['1 cm 5 mm = [[15]] mm','15 mm = [[1]] cm [[5]] mm'],explain:'1 cm is 10 mm. 10 mm + 5 mm = 15 mm.'}
+ {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:chalkSVG(),title:'Fill in the missing numbers.',lines:['1 cm = [[10]] mm','1 m = [[100]] cm'],explain:'1 cm is 10 mm, and 1 m is 100 cm. Change the lengths to the same unit before you add them.'},
+ {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:woodRulerSVG(15),title:'How long is the red ribbon?',hint:'Count the small marks. Each small mark is 1 mm.',lines:['1 cm 5 mm = [[15]] mm','15 mm = [[1]] cm [[5]] mm'],explain:'1 cm is 10 mm. 10 mm + 5 mm = 15 mm.'}
 ];
 
 /* ---------- Grade 1 pictures ---------- */
