@@ -344,6 +344,9 @@ footer .btn{padding:8px 11px;font-size:clamp(12px,1.05vw,17px)}
     </div>
   </section>
 
+  <!-- PERIMETER MYSTERY CHALLENGE -->
+  <section class="view" id="v-myst"><div class="my" id="my"></div></section>
+
   <!-- FENCE CHALLENGE -->
   <section class="view" id="v-fence">
     <div class="fc">
@@ -747,7 +750,7 @@ const S={cls:'g4',sec:'intro',i:{l1:0,l2:0,m5:0,m6:0,eu:0,l6:0,l7:0,l8:0,a3:0,a4
 const LES={l1:L1,l2:L2,m5:M5,m6:M6,eu:EU,l6:L6,l7:L7,l8:L8,pc:PC,a3:K3,a4:K4,ip:KP};
 let CLS={};
 const C=()=>CLS[S.cls];
-const hashOf=(c,x)=>(c==='g4'?'':c+'-')+(x==='intro'||x==='practice'||x==='play'||x==='pw'?x:x==='ip'?'individual':x==='eu'?'unit-check':x==='pc'?'challenge':x==='fc'?'fence':'lesson-'+x.slice(1));
+const hashOf=(c,x)=>(c==='g4'?'':c+'-')+(x==='intro'||x==='practice'||x==='play'||x==='pw'?x:x==='ip'?'individual':x==='eu'?'unit-check':x==='pc'?'challenge':x==='fc'?'fence':x==='mc'?'mystery':'lesson-'+x.slice(1));
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const f=C().folders.find(x=>x.k===b.dataset.f);return go(f.last||f.kids[0])}go(b.dataset.s)};
 $('#sub').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
 const folderOf=sec=>(C().folders||[]).find(f=>f.kids.includes(sec));
@@ -778,9 +781,9 @@ function go(sec){
   $('#sub').style.display=fo?'flex':'none';
   if(fo)$('#sub').innerHTML=`<span class="flab">${fo.label}:</span>`+fo.kids.map(k=>`<button data-s="${k}" class="${k===sec?'on':''}">${C().secs.find(x=>x[0]===k)[1]}</button>`).join('');
   voStop();S.pw.tok++;
-  $('#v-fence').classList.toggle('on',sec==='fc');S.fc.tok++;
-  $('#v-intro').classList.toggle('on',sec==='intro');$('#v-play').classList.toggle('on',sec==='play');$('#v-pw').classList.toggle('on',sec==='pw');$('#v-q').classList.toggle('on',sec!=='intro'&&sec!=='play'&&sec!=='pw'&&sec!=='fc');
-  if(sec==='play')playRender();if(sec==='pw')pwRender();if(sec==='fc')fcRender();
+  $('#v-fence').classList.toggle('on',sec==='fc');$('#v-myst').classList.toggle('on',sec==='mc');S.fc.tok++;
+  $('#v-intro').classList.toggle('on',sec==='intro');$('#v-play').classList.toggle('on',sec==='play');$('#v-pw').classList.toggle('on',sec==='pw');$('#v-q').classList.toggle('on',sec!=='intro'&&sec!=='play'&&sec!=='pw'&&sec!=='fc'&&sec!=='mc');
+  if(sec==='play')playRender();if(sec==='pw')pwRender();if(sec==='fc')fcRender();if(sec==='mc'&&window.mysRender)mysRender();
   $('#topics').style.display=sec==='practice'?'flex':'none';
   try{history.replaceState(null,'','#'+hashOf(S.cls,sec))}catch(e){}
   if(sec==='practice'&&!S.pq[S.cls])return newPractice();
@@ -819,7 +822,7 @@ function render(){
   $('#tClear').style.display=q&&!q.talk?'':'none';
   $('#tPrev').disabled=S.sec==='intro'||S.sec==='practice';
   $('#tNext').textContent=S.sec==='practice'?'New question ▶':'Next ▶';
-  $('#tStep').textContent=S.sec==='intro'?'Intro':S.sec==='play'||S.sec==='pw'||S.sec==='fc'?'Play':S.sec==='practice'?'Q '+S.pn:`${S.i[S.sec]+1} / ${LES[S.sec].length}`;
+  $('#tStep').textContent=S.sec==='intro'?'Intro':S.sec==='play'||S.sec==='pw'||S.sec==='fc'||S.sec==='mc'?'Play':S.sec==='practice'?'Q '+S.pn:`${S.i[S.sec]+1} / ${LES[S.sec].length}`;
   $('#stars').textContent='★ '+S.stars;
   if(!isQ)return;
   const tg=$('#qTag');tg.textContent=q.tag;tg.className='tag '+q.tag.split(' ')[0];
@@ -856,7 +859,7 @@ function type(k){
 $('#pad').onclick=e=>{const b=e.target.closest('button');if(b)type(b.dataset.k)};
 document.addEventListener('keydown',e=>{
   if(e.target.isContentEditable||e.target.tagName==='SELECT')return;
-  if(S.sec==='intro'||S.sec==='play'||S.sec==='pw'||S.sec==='fc')return;
+  if(S.sec==='intro'||S.sec==='play'||S.sec==='pw'||S.sec==='fc'||S.sec==='mc')return;
   if(/^\d$/.test(e.key))type(e.key);
   else if(e.key==='Backspace'){type('back');e.preventDefault()}
   else if(e.key==='Tab'){type('tab');e.preventDefault()}
@@ -898,13 +901,14 @@ function show(){
 function clearQ(){const q=cur();if(!q)return;delete S.vals[key()];render()}
 function secIdx(){return C().secs.findIndex(x=>x[0]===S.sec)}
 function next(){
+  if(S.sec==='mc'&&window.mysNext&&mysNext())return;
   if(S.sec==='practice')return newPractice();
   const a=LES[S.sec];
   if(a&&S.i[S.sec]<a.length-1){S.i[S.sec]++;return render()}
   go(C().secs[secIdx()+1][0]);
 }
 function prev(){
-  const a=LES[S.sec];if(!a){if(S.sec==='play'||S.sec==='pw'||S.sec==='fc')go(C().secs[secIdx()-1][0]);return}
+  const a=LES[S.sec];if(!a){if(S.sec==='mc'&&window.mysPrev&&mysPrev())return;if(S.sec==='play'||S.sec==='pw'||S.sec==='fc'||S.sec==='mc')go(C().secs[secIdx()-1][0]);return}
   if(S.i[S.sec]>0){S.i[S.sec]--;render()}else go(C().secs[secIdx()-1][0]);
 }
 $('#tNext').onclick=next;$('#tPrev').onclick=prev;$('#tCheck').onclick=check;$('#tShow').onclick=show;$('#tClear').onclick=clearQ;
@@ -1282,12 +1286,14 @@ $('#iGo').onclick=()=>go(C().secs[1][0]);
 CLS={
  g1:{label:'Grade 1',start:'Lesson 3',teacher:'Teacher Jennifer',gen:GEN1,script:SCRIPT1,env:ENV1,groups:[['a3','Lesson 3',['Part-whole model','Number sentence']],['a4','Lesson 4',['Missing part','Fact family']]],secs:[['intro','Intro'],['a3','Lesson 3'],['a4','Lesson 4'],['pw','Play'],['ip','Individual Practice'],['practice','Extra practice']]},
  g4:{label:'4G1',start:'Lesson 1',teacher:'Teacher Jennifer',gen:GEN,script:SCRIPT,env:ENV,groups:[['l1','L1: km and m',['km to m','m to km']],['l2','L2: Grid',['Count the squares','Add the sides','Missing side','Word problems']],['m5','L5: Missing lengths',['L-shapes']],['m6','L6: Polygons',['Polygons']]],secs:[['intro','Intro'],['l1','L1: km and m'],['l2','L2: Grid'],['m5','L5: Missing lengths'],['m6','L6: Polygons'],['eu','Unit check'],['practice','Extra practice']]},
- g3:{label:'3G1',folders:[{k:'perim',label:'Perimeter',kids:['pc','fc']}],start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['pc','Perimeter Challenge'],['fc','Fence Challenge'],['play','Length Play'],['practice','Extra practice']]}
+ g3:{label:'3G1',folders:[{k:'perim',label:'Perimeter',kids:['pc','fc','mc']}],start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['pc','Perimeter Challenge'],['fc','Fence Challenge'],['mc','Mystery Challenge'],['play','Length Play'],['practice','Extra practice']]}
 };
 $('#cls').innerHTML=Object.keys(CLS).map(k=>`<button data-c="${k}">${CLS[k].label}</button>`).join('');
 function fromHash(){const h=(location.hash||'').slice(1),c=['g3','g1'].find(k=>h.startsWith(k+'-'))||'g4',x=CLS[c].secs.map(v=>v[0]).find(v=>hashOf(c,v)===h)||'intro';return[c,x]}
 window.addEventListener('hashchange',()=>{const[c,x]=fromHash();if(c!==S.cls)setClass(c,x);else if(x!==S.sec)go(x)});
 {const[c,x]=fromHash();setClass(c,x)}
 </script>
+<script src="robot.js"></script>
+<script src="mystery.js"></script>
 </body>
 </html>
