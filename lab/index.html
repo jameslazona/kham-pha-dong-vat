@@ -257,8 +257,8 @@ body[data-xst=grip] .xs-grip,body[data-xst=leg] .xs-leg,body[data-xst=react] .xs
 .tabs button[data-go=race]{display:none}
 body[data-lab=matter] .tabs button[data-go=race]{display:inline-block}
 #drum{position:relative}
-#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#et6Host,#et7Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
-body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=exit7] #bar .tabs{display:none}
+#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#bmlHost,#et6Host,#et7Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
+body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=bml] #bar .tabs,body[data-lab=exit7] #bar .tabs{display:none}
 #race{gap:.8rem;padding:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f1f8,#f7fafc)}
 #rcMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;min-height:0}
 #rcSide{width:21rem;flex:none;background:#fff;border-radius:1.1rem;padding:.8rem;box-shadow:0 .15rem .5rem rgba(18,38,58,.08);display:flex;flex-direction:column;gap:.45rem;overflow:auto}
@@ -458,7 +458,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
       </div>
     </section>
     <section class="gsec" data-g="4">
-      <h2 class="gh"><span class="gb">Grade 4</span><span class="vi inline"> · Lớp 4</span><small>2 activities</small></h2>
+      <h2 class="gh"><span class="gb">Grade 4</span><span class="vi inline"> · Lớp 4</span><small>3 activities</small></h2>
       <div class="cards">
       <div class="card">
         <img class="thumb" src="race-img/drum-thumb.webp" alt="">
@@ -472,6 +472,11 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <h2>How do we measure sound?<span class="vi">Chúng ta đo âm thanh thế nào?</span></h2>
         <button class="go" data-go="sound">Start the lab ➜</button>
         <button class="go" data-go="exit" style="background:#d7261e">📝 Exit Ticket ➜</button>
+      </div>
+      <div class="card">
+        <img class="thumb" src="bml/thumb.webp" alt="">
+        <h2>Bottle Music Lab: blowing and tapping<span class="vi">Nhạc chai: thổi và gõ</span></h2>
+        <button class="go" data-go="bml">Start the lab ➜</button>
       </div>
       </div>
     </section>
@@ -812,6 +817,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
   <section class="screen" id="ptc"><div id="ptcHost"></div></section>
   <section class="screen" id="brw"><div id="brwHost"></div></section>
   <section class="screen" id="pdl"><div id="pdlHost"></div></section>
+  <section class="screen" id="bml"><div id="bmlHost"></div></section>
   <section class="screen" id="bdet"><div id="bdetHost"></div></section>
   <section class="screen" id="mdet"><div id="mdetHost"></div></section>
   <section class="screen" id="tdy"><div id="tdyHost"></div></section>
@@ -2184,6 +2190,39 @@ table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}ta
 <div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
 <div class="main" id="main"></div>
 </div></template>
+<template id="bmlTpl"><style>:host{flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:#1c2440;background:#eef3fb;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:disabled{opacity:.5}
+.vi{display:block;font-weight:700;opacity:.72;font-size:.8em;font-style:italic}
+.wrap{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.top{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;background:linear-gradient(90deg,#0f3d91,#1d5fd6);color:#fff;box-shadow:0 3px 10px #0003;flex-wrap:wrap}
+.top h1{font-size:1.2rem;font-weight:900;margin-right:auto;line-height:1.05}.top h1 .vi{font-size:.72em}
+#modes{display:flex;gap:.4rem}.md{background:#ffffff22;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.35rem 1rem;font-weight:900;font-size:1.05rem;line-height:1.05}.md .vi{font-size:.7em}.md.on{background:#ffd23f;border-color:#ffd23f;color:#3b2a00}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,30vw,430px);gap:.7rem;padding:.7rem}
+.sim{position:relative;border-radius:1.2rem;overflow:hidden;background:#22314a;box-shadow:0 6px 20px #0a1a4033}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#msg{position:absolute;left:50%;top:4rem;transform:translate(-50%,-20px);opacity:0;background:#fff;color:#1c2440;font-weight:900;padding:.5rem 1rem;border-radius:999px;transition:.3s;pointer-events:none}#msg.on{opacity:1;transform:translate(-50%,0)}
+.side{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.55rem}
+#tabs{display:flex;gap:.4rem}.tb{flex:1;background:#fff;border-radius:.8rem;padding:.45rem;font-weight:900;color:#1d5fd6;box-shadow:0 3px 0 #cfdcf3;line-height:1.05}.tb .vi{font-size:.72em}.tb.on{background:#1d5fd6;color:#fff;box-shadow:0 3px 0 #0f3d91}
+.card{background:#fff;border-radius:1rem;padding:.7rem .85rem;box-shadow:0 4px 14px #0a1a4018}.card.dim{opacity:.55}
+.sh{display:flex;align-items:center;gap:.5rem;font-weight:900;font-size:1.1rem;color:#0f3d91;margin-bottom:.35rem}.sh .vi{display:inline;margin-left:.3rem;font-size:.75em}.sh .n{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#1d5fd6;color:#fff}
+.q{font-weight:800;line-height:1.25;font-size:clamp(.95rem,1.2vw,1.08rem)}.q .vi{font-size:.85em}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;margin-top:.5rem}.pb{aspect-ratio:1;border-radius:.6rem;background:#eef3fb;border:2px solid #cfdcf3;font-weight:900;font-size:1.2rem;color:#0f3d91}.pb.on{background:#ffd23f;border-color:#c99700;color:#3b2a00}
+.ok{margin-top:.45rem;font-weight:900;color:#2b7a3b}.ok .vi{display:inline;margin-left:.3rem}
+.btns{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}.b{background:#eef3fb;color:#0f3d91;font-weight:900;padding:.5rem .85rem;border-radius:.75rem;box-shadow:0 3px 0 #cfdcf3;line-height:1.05}.b .vi{font-size:.72em}.b.go{background:#2f9e44;color:#fff;box-shadow:0 3px 0 #1d6b2c}.b.blu{background:#1d5fd6;color:#fff;box-shadow:0 3px 0 #0f3d91;margin-top:.5rem}.b:active{transform:translateY(2px);box-shadow:none}
+.cnt{font-weight:900;color:#5d6b85}
+.force{display:flex;align-items:center;gap:.35rem;margin-top:.55rem;font-weight:900;flex-wrap:wrap}.force>span .vi{display:inline;margin-left:.25rem}.fb{background:#eef3fb;border-radius:.6rem;padding:.3rem .6rem;font-weight:900;line-height:1.05}.fb .vi{font-size:.72em}.fb.on{background:#f59f00;color:#fff}
+.fair{display:block;margin-top:.4rem;font-weight:800;color:#6b5400;background:#fff8dc;border-radius:.5rem;padding:.3rem .5rem}.fair .vi{display:inline;margin-left:.25rem}
+.res{border:2px solid #b2f2bb}.rule{margin-top:.45rem;font-weight:900;background:#e7f5ff;border-radius:.6rem;padding:.4rem .6rem;color:#0f3d91;line-height:1.25}.rule .vi{font-size:.85em}
+.lad{display:flex;align-items:flex-end;gap:.3rem;height:90px;margin:.3rem 0;padding:.3rem;background:#f4f7fc;border-radius:.6rem}.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bar i{width:100%;border-radius:.35rem .35rem .15rem .15rem}.bar span{font-weight:900;font-size:.8rem;color:#5d6b85}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.two b{font-weight:900;font-size:.9rem}.two b .vi{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:.25rem 0}.row b{font-weight:900;color:#0f3d91;text-align:right}.row .vi{font-size:.8em}
+input[type=range]{width:100%;accent-color:#1d5fd6;height:1.8rem}
+.meter{position:relative;height:1.3rem;background:linear-gradient(90deg,#d0ebff,#ffe3e3);border-radius:999px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:0 .5rem;font-size:.75rem;font-weight:900;color:#5d6b85}.meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4dabf7,#f76707);opacity:.75;border-radius:999px}.meter span{position:relative}
+.note{font-size:.82rem;font-weight:700;color:#5d6b85;line-height:1.3}.note .vi{font-size:.95em}
+.dq{border:2px solid #e3ebf7;border-radius:.8rem;padding:.5rem .6rem;margin-top:.45rem}.dt{display:flex;align-items:center;gap:.5rem;font-weight:900;line-height:1.2}.dt b{flex:none;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#e7f5ff;color:#1d5fd6}.dt span{flex:1}.dt .vi{font-size:.82em}.dt button{flex:none;background:#1d5fd6;color:#fff;border-radius:.6rem;padding:.3rem .6rem;font-weight:900;font-size:.85rem}
+.da{display:none;margin-top:.4rem;font-weight:900;color:#2b7a3b;font-size:1.05rem}.da .vi{font-size:.85em}.dq.open{border-color:#b2f2bb;background:#f3fbf4}.dq.open .da{display:block}
+@media (max-width:900px){.main{grid-template-columns:1fr;grid-template-rows:minmax(340px,1fr) auto}}
+</style><div class="wrap"><div class="top"><h1 id="ttl"></h1><div id="modes"></div></div>
+<div class="main"><div class="sim"><canvas id="cv"></canvas><div id="msg"></div></div><div class="side"><div id="tabs"></div><div id="side" style="display:flex;flex-direction:column;gap:.55rem;flex:1;min-height:0;overflow:auto;padding-bottom:.3rem"></div></div></div></div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{opacity:.4;cursor:default}
@@ -2885,6 +2924,7 @@ function go(id){
   if(id==='race')rcRender();
   if(id==='freezer'&&cur!=='freeze')return go('home');
   if(id==='exit7'){document.body.dataset.lab='exit7';$('#topic').innerHTML='Exit Ticket: Particles<span class="vi inline"> · Phiếu kiểm tra: Các hạt</span>'}
+  if(id==='bml'){document.body.dataset.lab='bml';$('#topic').innerHTML='Bottle Music Lab<span class="vi inline"> · Nhạc chai</span>'}
   if(id==='pdl'){document.body.dataset.lab='pdl';$('#topic').innerHTML='Particle Detective Virtual Lab<span class="vi inline"> · Phòng thí nghiệm ảo Thám tử hạt</span>'}
   if(id==='brw'){document.body.dataset.lab='brw';$('#topic').innerHTML='Brownian Motion<span class="vi inline"> · Chuyển động Brown</span>'}
   if(id==='ptc'){document.body.dataset.lab='ptc';$('#topic').innerHTML='Particle Investigations<span class="vi inline"> · Khám phá các hạt</span>'}
@@ -9232,6 +9272,126 @@ function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))ret
 $('#homeB').onclick=()=>{G.v='home';save();render()};
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
+render();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ===== Bottle Music Lab (Grade 4, sound) ===== */
+(()=>{const HOST=document.getElementById('bmlHost'),ROOT=HOST.attachShadow({mode:'open'});ROOT.appendChild(document.getElementById('bmlTpl').content.cloneNode(true));
+const $=s=>ROOT.querySelector(s),$$=s=>[...ROOT.querySelectorAll(s)];const SCR=document.getElementById('bml');
+let VI=document.body.classList.contains('vi-on');
+const bi=(en,vi)=>en+(VI?'<span class="vi">'+vi+'</span>':'');const tx=(en,vi)=>VI?vi:en;
+const cv=$('#cv'),ctx=cv.getContext('2d');const DW=1000,DH=560;let SC=1,OX=0,OY=0,DPR=1;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);SC=Math.min(r.width/DW,r.height/DH);OX=(r.width-DW*SC)/2;OY=(r.height-DH*SC)/2}
+new ResizeObserver(fit).observe(cv);
+const LG=(x0,y0,x1,y1,st)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+const RG=(x0,y0,r0,x1,y1,r1,st)=>{const g=ctx.createRadialGradient(x0,y0,r0,x1,y1,r1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+/* ---------- state ---------- */
+const LV0=[14,26,38,50,62,74,86];
+const S={mode:'blow',lv:LV0.slice(),sel:3,force:2,pred:{},played:{blow:{},tap:{}},shown:{blow:false,tap:false},tab:'inv',open:{},t:0,anim:[],waves:[],playing:false};
+const NB=7,BX=i=>95+i*135,BASE=470,BH=300,BW=92;
+/* pitch model: blowing -> the air column vibrates (more water = shorter air column = higher)
+   tapping -> the glass and water vibrate (more water = heavier = lower) */
+function freq(mode,lv){const u=(lv-14)/72;return mode==='blow'?261.6*Math.pow(2,u*11/12):1046.5*Math.pow(2,-u*10/12)}
+function pitchWord(mode,lv){const f=freq(mode,lv),lo=mode==='blow'?261.6:1046.5*Math.pow(2,-10/12),hi=mode==='blow'?261.6*Math.pow(2,11/12):1046.5,u=Math.log(f/lo)/Math.log(hi/lo);
+ return u<.2?['Very low','Rất trầm',u]:u<.4?['Low','Trầm',u]:u<.6?['Middle','Trung bình',u]:u<.8?['High','Cao',u]:['Very high','Rất cao',u]}
+/* ---------- sound (Web Audio) ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function noiseBuf(){const b=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+let NB_=null;
+function play(i){const a=ac();if(!a)return;if(!NB_)NB_=noiseBuf();const f=freq(S.mode,S.lv[i]),vol=[0,.08,.18,.34][S.force],T=a.currentTime;
+ if(S.mode==='blow'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=5;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(vol,T+.12);g.gain.setValueAtTime(vol,T+.75);g.gain.exponentialRampToValueAtTime(.0008,T+1.15);o.connect(g);g.connect(a.destination);
+  const n=a.createBufferSource();n.buffer=NB_;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=6;const ng=a.createGain();ng.gain.setValueAtTime(0,T);ng.gain.linearRampToValueAtTime(vol*.9,T+.08);ng.gain.exponentialRampToValueAtTime(.0008,T+1.1);n.connect(bp);bp.connect(ng);ng.connect(a.destination);
+  o.start(T);lfo.start(T);n.start(T);o.stop(T+1.2);lfo.stop(T+1.2);n.stop(T+1.2)}
+ else{for(const[m,v,d] of[[1,1,1.4],[2.76,.35,.6],[5.4,.12,.3]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(vol*v,T+.004);g.gain.exponentialRampToValueAtTime(.0008,T+d);o.connect(g);g.connect(a.destination);o.start(T);o.stop(T+d+.05)}
+  const n=a.createBufferSource();n.buffer=NB_;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=3000;const ng=a.createGain();ng.gain.setValueAtTime(vol*.5,T);ng.gain.exponentialRampToValueAtTime(.0008,T+.04);n.connect(hp);hp.connect(ng);ng.connect(a.destination);n.start(T);n.stop(T+.06)}}
+function hit(i){S.sel=i;play(i);S.anim.push({i,mode:S.mode,t:0,dur:S.mode==='blow'?70:60});S.waves.push({i,mode:S.mode,t:0,f:freq(S.mode,S.lv[i]),force:S.force});
+ S.played[S.mode][i]=1;if(Object.keys(S.played[S.mode]).length===NB&&!S.shown[S.mode]&&S.pred[S.mode]!==undefined){S.shown[S.mode]=true;S.jump=1;setTimeout(render,600)}render()}
+function playAll(){if(S.playing)return;S.playing=true;render();let k=0;const nx=()=>{if(k>=NB||!SCR.classList.contains('on')){S.playing=false;if(S.pred[S.mode]!==undefined){S.shown[S.mode]=true;S.jump=1}render();return}hit(k++);setTimeout(nx,650)};nx()}
+/* ---------- drawing ---------- */
+function bottlePath(x,b){const w=BW/2,h=BH,sh=b-h*.58,nk=b-h*.82,top=b-h,nw=15;ctx.beginPath();ctx.moveTo(x-w+10,b);ctx.quadraticCurveTo(x-w,b,x-w,b-12);ctx.lineTo(x-w,sh);ctx.bezierCurveTo(x-w,sh-h*.12,x-nw,nk+h*.06,x-nw,nk);ctx.lineTo(x-nw,top+8);ctx.lineTo(x-nw-4,top+6);ctx.lineTo(x-nw-4,top);ctx.lineTo(x+nw+4,top);ctx.lineTo(x+nw+4,top+6);ctx.lineTo(x+nw,top+8);ctx.lineTo(x+nw,nk);ctx.bezierCurveTo(x+nw,nk+h*.06,x+w,sh-h*.12,x+w,sh);ctx.lineTo(x+w,b-12);ctx.quadraticCurveTo(x+w,b,x+w-10,b);ctx.closePath()}
+const lvY=lv=>BASE-8-(BH*.78-8)*lv/100;
+function drawBottle(i){const an=S.anim.find(a=>a.i===i),x=BX(i)+(an&&an.mode==='tap'?Math.sin(an.t*1.7)*Math.max(0,3-an.t*.06):0),b=BASE,lv=S.lv[i],ly=lvY(lv);
+ ctx.save();// shadow
+ ctx.fillStyle=RG(x+6,b+4,2,x+6,b+4,70,[[0,'rgba(0,0,0,.4)'],[1,'rgba(0,0,0,0)']]);ctx.save();ctx.translate(x+6,b+4);ctx.scale(1,.16);ctx.beginPath();ctx.arc(0,0,70,0,7);ctx.fill();ctx.restore();
+ // glass body (back)
+ bottlePath(x,b);ctx.fillStyle=LG(x-BW/2,0,x+BW/2,0,[[0,'rgba(170,200,190,.45)'],[.3,'rgba(235,248,244,.18)'],[.7,'rgba(235,248,244,.14)'],[1,'rgba(150,185,175,.45)']]);ctx.fill();
+ // air column vibrating while blowing
+ if(an&&an.mode==='blow'){ctx.save();bottlePath(x,b);ctx.clip();const a=Math.max(0,1-an.t/an.dur);for(let k=0;k<6;k++){const yy=b-BH+20+(ly-(b-BH+20))*k/6;ctx.strokeStyle='rgba(255,170,40,'+(.55*a)+')';ctx.lineWidth=2.5;ctx.beginPath();for(let xx=x-46;xx<=x+46;xx+=4){const y=yy+Math.sin(xx*.25+S.t*.9+k)*3*a;xx===x-46?ctx.moveTo(xx,y):ctx.lineTo(xx,y)}ctx.stroke()}ctx.restore()}
+ // water
+ ctx.save();bottlePath(x,b);ctx.clip();const rip=an&&an.mode==='tap'?Math.max(0,1-an.t/an.dur):0;
+ ctx.beginPath();ctx.moveTo(x-60,b+5);ctx.lineTo(x-60,ly);for(let xx=x-60;xx<=x+60;xx+=4)ctx.lineTo(xx,ly+Math.sin(xx*.3+S.t*.8)*3*rip);ctx.lineTo(x+60,b+5);ctx.closePath();
+ ctx.fillStyle=LG(x-BW/2,0,x+BW/2,0,[[0,'rgba(20,110,190,.85)'],[.25,'rgba(90,170,235,.7)'],[.75,'rgba(90,170,235,.7)'],[1,'rgba(20,110,190,.85)']]);ctx.fill();
+ ctx.fillStyle=LG(0,ly,0,b,[[0,'rgba(255,255,255,.1)'],[1,'rgba(0,40,100,.25)']]);ctx.fill();
+ const ww=ly>b-BH*.58?BW/2-3:Math.max(14,(BW/2-3)*((ly-(b-BH*.82))/(BH*.24)));ctx.fillStyle='rgba(200,235,255,.75)';ctx.beginPath();ctx.ellipse(x,ly,ww,5,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,ly,ww,5,0,0,Math.PI);ctx.stroke();
+ if(an&&an.mode==='tap'){ctx.strokeStyle='rgba(255,255,255,'+(.6*rip)+')';for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(x,ly+(b-ly)*.5,10+k*12+an.t*.6,4+k*3,0,0,7);ctx.stroke()}}
+ ctx.restore();
+ // glass front: edges, highlights, base
+ ctx.lineWidth=2;ctx.strokeStyle='rgba(90,130,120,.85)';bottlePath(x,b);ctx.stroke();
+ ctx.save();bottlePath(x,b);ctx.clip();ctx.fillStyle=LG(x-BW/2,0,x-BW/2+10,0,[[0,'rgba(80,120,110,.45)'],[1,'rgba(80,120,110,0)']]);ctx.fillRect(x-BW/2,b-BH,10,BH);ctx.fillStyle=LG(x+BW/2,0,x+BW/2-10,0,[[0,'rgba(80,120,110,.45)'],[1,'rgba(80,120,110,0)']]);ctx.fillRect(x+BW/2-10,b-BH,10,BH);
+ ctx.fillStyle=LG(x-34,0,x-22,0,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.8)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(x-34,b-BH*.55,12,BH*.5);ctx.fillStyle=LG(x-12,0,x-6,0,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.7)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(x-12,b-BH+12,6,BH*.18);
+ ctx.fillStyle='rgba(160,195,185,.5)';ctx.fillRect(x-BW/2,b-7,BW,7);ctx.restore();
+ // water-level mark
+ ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='900 13px Nunito,sans-serif';ctx.textAlign='center';
+ // label
+ const sel=S.sel===i;ctx.fillStyle=sel?'#ffd23f':'#fff';ctx.beginPath();ctx.arc(x,b+34,17,0,7);ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=sel?'#c99700':'#9aa7b8';ctx.stroke();ctx.fillStyle='#1c2440';ctx.font='900 18px Nunito,sans-serif';ctx.textBaseline='middle';ctx.fillText(i+1,x,b+35);
+ ctx.font='800 13px Nunito,sans-serif';ctx.fillStyle='#e7eef7';ctx.fillText(Math.round(lv)+'%',x,b+64);
+ // tools
+ if(an&&an.mode==='tap'){const sw=Math.max(0,1-an.t/10),hx=x+BW/2+4,hy=Math.max(ly+20,b-BH*.35);ctx.save();ctx.translate(hx+70,hy-70);ctx.rotate(-.75+sw*.6);ctx.fillStyle=LG(0,-4,0,4,[[0,'#d9a066'],[1,'#8a5a2b']]);ctx.fillRect(-4,0,8,0);ctx.restore();
+  ctx.save();ctx.translate(hx+80+sw*20,hy-60-sw*20);ctx.rotate(-.8);ctx.fillStyle=LG(0,-5,0,5,[[0,'#e2b07a'],[1,'#8a5a2b']]);ctx.fillRect(0,-4,110,8);ctx.restore();ctx.fillStyle=RG(hx+2+sw*20,hy-3-sw*20,2,hx+4+sw*20,hy-sw*20,13,[[0,'#ff9a9a'],[1,'#b42020']]);ctx.beginPath();ctx.arc(hx+5+sw*20,hy-sw*20,12,0,7);ctx.fill()}
+ if(an&&an.mode==='blow'&&an.t<an.dur*.85){const tx_=x+18,ty=b-BH-2;ctx.save();ctx.strokeStyle='rgba(170,210,255,.85)';ctx.lineWidth=2.2;for(let k=0;k<4;k++){const o=(S.t*3+k*14)%56;ctx.globalAlpha=1-o/56;ctx.beginPath();ctx.moveTo(tx_+60-o*.2,ty-26+k*5);ctx.quadraticCurveTo(tx_+20,ty-14+k*3,tx_-4+o*.1,ty+2);ctx.stroke()}ctx.restore();ctx.font='26px serif';ctx.fillText('😗',tx_+78,ty-30)}
+ ctx.restore()}
+function drawWaves(){for(const w of S.waves){const x=BX(w.i),y=BASE-BH-20,sp=Math.max(10,22000/w.f),a=Math.max(0,1-w.t/90)*[0,.45,.7,1][w.force];ctx.save();ctx.strokeStyle=w.mode==='blow'?'rgba(255,190,60,'+a+')':'rgba(120,220,255,'+a+')';ctx.lineWidth=1+w.force;
+ for(let k=0;k<5;k++){const r=w.t*1.6-k*sp;if(r<6)continue;ctx.beginPath();ctx.arc(x,y,r,-Math.PI*.85,-Math.PI*.15);ctx.stroke()}ctx.restore()}}
+function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);
+ // classroom wall + wooden table
+ ctx.fillStyle=LG(0,-200,0,BASE,[[0,'#22314a'],[1,'#33476a']]);ctx.fillRect(-400,-400,1800,BASE+400);
+ ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;for(let y=BASE-40;y>-300;y-=40){ctx.beginPath();ctx.moveTo(-400,y);ctx.lineTo(1400,y);ctx.stroke()}
+ ctx.fillStyle=LG(0,BASE,0,BASE+140,[[0,'#a8743f'],[.08,'#8c5d30'],[1,'#5a3a1c']]);ctx.fillRect(-400,BASE,1800,500);ctx.strokeStyle='rgba(60,35,15,.35)';for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(-400,BASE+14+k*16);ctx.bezierCurveTo(200,BASE+10+k*17,600,BASE+20+k*15,1400,BASE+12+k*16);ctx.stroke()}
+ ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(-400,BASE,1800,3);
+ drawWaves();for(let i=0;i<NB;i++)drawBottle(i);
+ // mode banner
+ ctx.font='900 20px Nunito,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=S.mode==='blow'?'#ffd23f':'#8ee0ff';
+ ctx.fillText(S.mode==='blow'?'😗 '+tx('BLOWING: the AIR inside vibrates','THỔI: KHÔNG KHÍ bên trong rung động'):'🥢 '+tx('TAPPING: the WATER and glass vibrate','GÕ: NƯỚC và thủy tinh rung động'),20,26);
+ ctx.font='800 14px Nunito,sans-serif';ctx.fillStyle='#b9c6db';ctx.fillText(tx('Click a bottle to play it.','Bấm vào một chai để nghe.'),20,52);
+ ctx.font='700 12px Nunito,sans-serif';ctx.fillStyle='#e7d3b8';ctx.textAlign='center';ctx.fillText(tx('Water level','Mực nước'),BX(0)-62,BASE+64)}
+function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;if(!cv.width)fit();S.t++;for(const a of S.anim)a.t++;S.anim=S.anim.filter(a=>a.t<a.dur);for(const w of S.waves)w.t++;S.waves=S.waves.filter(w=>w.t<90);draw()}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-OX)/SC,y=(e.clientY-r.top-OY)/SC;for(let i=0;i<NB;i++)if(Math.abs(x-BX(i))<BW/2+8&&y>BASE-BH-10&&y<BASE+50){hit(i);return}});
+/* ---------- side panel ---------- */
+const DISC=[['What vibrates when we blow?','Khi thổi, cái gì rung động?','Air.','Không khí.'],['What vibrates when we tap?','Khi gõ, cái gì rung động?','Water (and the glass).','Nước (và thủy tinh).'],['What are we changing?','Chúng ta thay đổi điều gì?','The volume of water.','Lượng nước.'],['Should the bottles be the same size?','Các chai có cần cùng kích thước không?','Yes.','Có.'],['Why should we use the same force?','Vì sao phải dùng cùng một lực?','To make a fair test.','Để thí nghiệm công bằng.'],['What happens if we tap harder?','Điều gì xảy ra nếu gõ mạnh hơn?','The sound becomes louder. The pitch stays the same.','Âm thanh to hơn. Độ cao không đổi.']];
+function ladder(mode){const fs=S.lv.map(l=>freq(mode,l)),mn=Math.min(...fs),mx=Math.max(...fs);return '<div class="lad">'+fs.map((f,i)=>'<div class="bar"><i style="height:'+(18+82*(Math.log(f/mn)/Math.log(mx/mn||2)||0))+'%;background:'+(mode==='blow'?'#f59f00':'#22b8cf')+'"></i><span>'+(i+1)+'</span></div>').join('')+'</div>'}
+function render(){$('#ttl').innerHTML=bi('Bottle Music Lab','Phòng thí nghiệm nhạc chai');
+ $('#modes').innerHTML=[['blow','😗 Blowing','😗 Thổi'],['tap','🥢 Tapping','🥢 Gõ']].map(m=>'<button class="md'+(S.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'">'+bi(m[1],m[2])+'</button>').join('');
+ $('#tabs').innerHTML='<button class="tb'+(S.tab==='inv'?' on':'')+'" data-tab="inv">🔬 '+bi('Investigate','Khám phá')+'</button><button class="tb'+(S.tab==='disc'?' on':'')+'" data-tab="disc">💬 '+bi('Discussion','Thảo luận')+'</button>';
+ const m=S.mode,pr=S.pred[m],pl=Object.keys(S.played[m]).length,sh=S.shown[m],pw=pitchWord(m,S.lv[S.sel]);
+ let h='';
+ if(S.tab==='inv'){
+  // step 1: predict
+  h+='<div class="card"><div class="sh"><b class="n">1</b>'+bi('Predict','Dự đoán')+'</div><p class="q">'+bi((m==='blow'?'We will BLOW across each bottle. ':'We will TAP each bottle. ')+'Which bottle will make the HIGHEST sound?',(m==='blow'?'Chúng ta sẽ THỔI qua miệng chai. ':'Chúng ta sẽ GÕ vào từng chai. ')+'Chai nào phát ra âm CAO NHẤT?')+'</p><div class="pick">'+[...Array(NB)].map((_,i)=>'<button class="pb'+(pr===i?' on':'')+'" data-pred="'+i+'">'+(i+1)+'</button>').join('')+'</div>'+(pr!==undefined?'<p class="ok">✍️ '+bi('Your prediction: bottle '+(pr+1),'Dự đoán của em: chai '+(pr+1))+'</p>':'')+'</div>';
+  // step 2: test
+  h+='<div class="card'+(pr===undefined?' dim':'')+'"><div class="sh"><b class="n">2</b>'+bi('Test','Thử nghiệm')+'</div><p class="q">'+bi('Click each bottle, or play them all in order.','Bấm vào từng chai, hoặc phát lần lượt tất cả.')+'</p><div class="btns"><button class="b go" id="all"'+(S.playing?' disabled':'')+'>▶ '+bi('Play all 1 → 7','Phát tất cả 1 → 7')+'</button><span class="cnt">'+pl+' / 7 '+tx('played','đã nghe')+'</span></div>'+
+   '<div class="force"><span>'+bi('Force','Lực')+'</span>'+[[1,'Gentle','Nhẹ'],[2,'Medium','Vừa'],[3,'Hard','Mạnh']].map(f=>'<button class="fb'+(S.force===f[0]?' on':'')+'" data-f="'+f[0]+'">'+bi(f[1],f[2])+'</button>').join('')+'</div><small class="fair">⚖️ '+bi('Fair test: use the same force for every bottle.','Thí nghiệm công bằng: dùng cùng một lực cho mọi chai.')+'</small></div>';
+  // step 3: result
+  if(sh){const fs=S.lv.map(l=>freq(m,l)),hi=fs.indexOf(Math.max(...fs));h+='<div class="card res"><div class="sh"><b class="n">3</b>'+bi('Result','Kết quả')+'</div>'+ladder(m)+'<p class="q">'+bi('The highest sound: bottle '+(hi+1)+'. '+(pr===hi?'Your prediction was right! 🎉':'Your prediction was bottle '+(pr+1)+'.'),'Âm cao nhất: chai '+(hi+1)+'. '+(pr===hi?'Em dự đoán đúng! 🎉':'Em đã dự đoán chai '+(pr+1)+'.'))+'</p><p class="rule">'+(m==='blow'?bi('Blowing: MORE water → LESS air → HIGHER pitch.','Thổi: NHIỀU nước → ÍT không khí → âm CAO hơn.'):bi('Tapping: MORE water → LOWER pitch.','Gõ: NHIỀU nước → âm TRẦM hơn.'))+'</p>'+(!S.shown[m==='blow'?'tap':'blow']?'<button class="b blu" id="sw">'+bi('Now try '+(m==='blow'?'tapping':'blowing')+' ➜','Bây giờ thử '+(m==='blow'?'gõ':'thổi')+' ➜')+'</button>':'')+'</div>'}
+  if(S.shown.blow&&S.shown.tap)h+='<div class="card cmp"><div class="sh">🔍 '+bi('Compare','So sánh')+'</div><div class="two"><div><b>😗 '+bi('Blowing','Thổi')+'</b>'+ladder('blow')+'</div><div><b>🥢 '+bi('Tapping','Gõ')+'</b>'+ladder('tap')+'</div></div><p class="rule">'+bi('The patterns are opposite! Blowing: the air vibrates. Tapping: the water vibrates.','Hai quy luật ngược nhau! Thổi: không khí rung. Gõ: nước rung.')+'</p></div>';
+  // selected bottle
+  h+='<div class="card sel"><div class="sh">🍾 '+bi('Bottle '+(S.sel+1),'Chai '+(S.sel+1))+'</div><div class="row"><span>'+bi('Water level','Mực nước')+'</span><b>'+Math.round(S.lv[S.sel])+'%</b></div><input type="range" id="lv" min="5" max="92" value="'+S.lv[S.sel]+'">'+
+   '<div class="row"><span>'+bi('What vibrates?','Cái gì rung động?')+'</span><b>'+(m==='blow'?bi('Air','Không khí'):bi('Water and glass','Nước và thủy tinh'))+'</b></div><div class="row"><span>'+bi('Relative pitch','Độ cao tương đối')+'</span><b>'+bi(pw[0]+' pitch','Âm '+pw[1].toLowerCase())+'</b></div><div class="meter"><i style="width:'+(8+92*pw[2])+'%"></i><span>'+tx('low','trầm')+'</span><span>'+tx('high','cao')+'</span></div>'+
+   '<div class="btns" style="margin-top:.5rem"><button class="b" id="one">🔊 '+bi('Play this bottle','Nghe chai này')+'</button><button class="b" id="rs">↺ '+bi('Reset experiment','Làm lại thí nghiệm')+'</button></div></div>';
+  h+='<p class="note">'+bi('This is a model. It shows relative pitch. The sounds are made by the computer, so real bottles may sound a little different.','Đây là mô hình cho thấy độ cao tương đối. Âm thanh do máy tính tạo ra nên chai thật có thể nghe hơi khác.')+'</p>'}
+ else{h+='<div class="card"><div class="sh">💬 '+bi('Guided discussion','Thảo luận có hướng dẫn')+'</div><p class="q" style="margin-bottom:.4rem">'+bi('Ask the question. Let students answer. Then tap to show the answer.','Đặt câu hỏi. Cho học sinh trả lời. Sau đó bấm để xem đáp án.')+'</p>'+
+  DISC.map((d,i)=>'<div class="dq'+(S.open[i]?' open':'')+'"><div class="dt"><b>'+(i+1)+'</b><span>'+bi(d[0],d[1])+'</span><button data-op="'+i+'">'+(S.open[i]?tx('Hide','Ẩn'):tx('Answer','Đáp án'))+'</button></div><div class="da">✅ '+bi(d[2],d[3])+'</div></div>').join('')+'</div>'}
+ $('#side').innerHTML=h;bind();if(S.jump){S.jump=0;const r=ROOT.querySelector('.cmp')||ROOT.querySelector('.res');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}}
+function bind(){$$('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;render()});$$('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+ $$('[data-pred]').forEach(b=>b.onclick=()=>{S.pred[S.mode]=+b.dataset.pred;if(Object.keys(S.played[S.mode]).length===NB)S.shown[S.mode]=true;render()});
+ $$('[data-f]').forEach(b=>b.onclick=()=>{S.force=+b.dataset.f;render()});$$('[data-op]').forEach(b=>b.onclick=()=>{S.open[b.dataset.op]=!S.open[b.dataset.op];render()});
+ const g=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};g('all',()=>{if(S.pred[S.mode]===undefined){toast(tx('Make a prediction first!','Hãy dự đoán trước!'));return}playAll()});g('sw',()=>{S.mode=S.mode==='blow'?'tap':'blow';render()});g('one',()=>hit(S.sel));
+ g('rs',()=>{S.lv=LV0.slice();S.pred={};S.played={blow:{},tap:{}};S.shown={blow:false,tap:false};S.force=2;render()});
+ const r=$('#lv');if(r){r.oninput=()=>{S.lv[S.sel]=+r.value;const pw=pitchWord(S.mode,S.lv[S.sel]);ROOT.querySelector('.sel .row b').textContent=r.value+'%'};r.onchange=()=>render()}}
+let TT=null;function toast(m){const e=$('#msg');e.textContent=m;e.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>e.classList.remove('on'),2200)}
+document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
+new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');fit();render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
 render();requestAnimationFrame(loop);
 })();
 </script>
