@@ -482,6 +482,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <img class="thumb" src="ptd/thumb.webp" alt="">
         <h2>Pitch Detective Virtual Laboratory: 4 missions with a student worksheet<span class="vi">Phòng thí nghiệm ảo Thám tử độ cao âm: 4 nhiệm vụ kèm phiếu học tập</span></h2>
         <button class="go" data-go="ptd">Start the lab ➜</button>
+        <a class="go" href="ptd/Pitch_Detective_Worksheet.pdf" download style="background:#2f9e44">⬇ Worksheet (PDF)</a>
         <button class="go" data-go="exit8" style="background:#d7261e">📝 Exit Ticket ➜</button>
       </div>
       </div>
@@ -516,6 +517,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <img class="thumb" src="pdl/thumb.webp" alt="">
         <h2>Particle Detective Virtual Laboratory: 3 missions with a student worksheet<span class="vi">Phòng thí nghiệm ảo Thám tử hạt: 3 nhiệm vụ kèm phiếu học tập</span></h2>
         <button class="go" data-go="pdl">Start the lab ➜</button>
+        <a class="go" href="pdl/Particle_Detective_Worksheet.pdf" download style="background:#2f9e44">⬇ Worksheet (PDF)</a>
         <button class="go" data-go="exit7" style="background:#b07a2a">📝 Exit Ticket ➜</button>
       </div>
       <div class="card">
@@ -2193,8 +2195,12 @@ table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}ta
 @media (max-width:900px){.main.mis{grid-template-columns:1fr;grid-template-rows:minmax(380px,1fr) auto}.mg{grid-template-columns:1fr}}
 .stag{display:inline-block;border-radius:999px;padding:.08rem .6rem;font-weight:900;font-size:.8rem;letter-spacing:.04em;margin-right:.2rem;color:#1b1b2b}.stag.g{background:#ffe066}.stag.t{background:#b2f2bb}.stag.l{background:#a5d8ff}.stag.e{background:#d0bfff}
 .bank{background:#fff8dc;border:1.5px solid #f2c94c;border-radius:.6rem;padding:.35rem .55rem;font-weight:800;font-size:.85rem;margin:.2rem 0 .5rem;line-height:1.4}
-.sb .vi{display:none}</style><div class="wrap">
-<div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
+.sb .vi{display:none}.hbtn.ws{background:#ffd23f;border-color:#ffd23f;color:#3b2a00}
+.wsv{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#5b5f6b}
+.wsv .bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:#1c2440;color:#fff;flex-wrap:wrap}.wsv .bar h3{font-weight:900;margin-right:auto;font-size:1.1rem}
+.wsv .bar a,.wsv .bar button{background:#ffffff22;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.35rem .9rem;font-weight:900;text-decoration:none;font-size:.98rem}.wsv .bar a.dl{background:#2f9e44;border-color:#2f9e44}
+.wsv .pages{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem}.wsv .pages img{width:min(900px,96%);background:#fff;box-shadow:0 6px 24px #0006;border-radius:.3rem}</style><div class="wrap">
+<div class="top"><h1 id="ttl"></h1><button class="hbtn ws" id="wsTop">📄 Worksheet</button><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
 <div class="main" id="main"></div>
 </div></template>
 <template id="bmlTpl"><style>:host{flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:#1c2440;background:#eef3fb;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -2308,8 +2314,12 @@ table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}ta
 .tm{margin-left:auto;background:#fff3bf;color:#7a5200;border-radius:999px;padding:.2rem .8rem;font-weight:900}.tm.late{background:#ffe3e3;color:#c92a2a}
 .b.big{font-size:1.2rem;padding:.7rem 1.2rem}.btns.tr{align-items:center;margin-top:.3rem}.btns.tr>span{font-weight:900;width:1.4rem}
 #toast{position:absolute;left:50%;bottom:1.2rem;transform:translate(-50%,160%);background:#1c1840;color:#fff;font-weight:900;font-size:1.1rem;padding:.6rem 1.2rem;border-radius:999px;transition:transform .3s;z-index:40;text-align:center}#toast.on{transform:translate(-50%,0)}#toast.good{background:#2f9e44}#toast.bad{background:#e03131}
-.top{background:linear-gradient(90deg,#0f3d91,#1d5fd6 60%,#7c3fd0)}</style><div class="wrap">
-<div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
+.top{background:linear-gradient(90deg,#0f3d91,#1d5fd6 60%,#7c3fd0)}.hbtn.ws{background:#ffd23f;border-color:#ffd23f;color:#3b2a00}
+.wsv{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#5b5f6b}
+.wsv .bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:#1c2440;color:#fff;flex-wrap:wrap}.wsv .bar h3{font-weight:900;margin-right:auto;font-size:1.1rem}
+.wsv .bar a,.wsv .bar button{background:#ffffff22;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.35rem .9rem;font-weight:900;text-decoration:none;font-size:.98rem}.wsv .bar a.dl{background:#2f9e44;border-color:#2f9e44}
+.wsv .pages{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:1rem}.wsv .pages img{width:min(900px,96%);background:#fff;box-shadow:0 6px 24px #0006;border-radius:.3rem}</style><div class="wrap">
+<div class="top"><h1 id="ttl"></h1><button class="hbtn ws" id="wsTop">📄 Worksheet</button><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
 <div class="main" id="main"></div><div id="toast"></div>
 </div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
@@ -9336,8 +9346,8 @@ function render(){$('#ttl').innerHTML=bi('Particle Detective Virtual Laboratory'
  const main=$('#main');VIEWS=[];
  if(G.v==='home'){main.className='main home';main.innerHTML='<div class="hero"><h2>'+bi('PARTICLE DETECTIVE<br>VIRTUAL LABORATORY!','PHÒNG THÍ NGHIỆM ẢO<br>THÁM TỬ HẠT!')+'</h2><div class="ptoe">'+STEPN.map(s=>'<span>'+s[2]+' '+(VI?s[1]:s[0]).toUpperCase()+'</span>').join('<b>•</b>')+'</div></div>'+
   '<div class="mg">'+MIS.map((m,i)=>'<button class="mc'+(G.done[i]?' done':'')+'" data-mis="'+i+'"><div class="pic"><img src="'+m.img+'" alt=""><span class="num">'+tx('MISSION ','NHIỆM VỤ ')+(i+1)+'</span><span class="ok">✓ '+G.pts[i]+'/3</span></div><div class="tx"><h3>'+bi(m.en,m.vi)+'</h3><p>⏱ '+m.min+' '+tx('minutes','phút')+' • ⭐ 3 '+tx('points','điểm')+'</p></div></button>').join('')+'</div>'+
-  '<div class="hb"><button class="b blu" id="wsB">🖨 '+bi('Print the worksheet','In phiếu học tập')+'</button><button class="b go" id="certB">🏅 '+bi('Finish and get the certificate','Hoàn thành và nhận chứng nhận')+'</button><button class="b" id="etB" style="background:#b07a2a;color:#fff;box-shadow:0 3px 0 #7a5418">📝 '+bi('Exit Ticket','Phiếu kiểm tra')+'</button><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div>';
-  $('#wsB').onclick=printWS;$('#etB').onclick=()=>{if(typeof go==='function')go('exit7')};$('#certB').onclick=cert;$('#rsAll').onclick=()=>{if(confirmReset()){G.pts=[0,0,0];G.done=[0,0,0];G.ans={};save();render()}};
+  '<div class="hb"><button class="b blu" id="wsB">🖨 '+bi('Worksheet: view, download, print','Phiếu học tập: xem, tải, in')+'</button><button class="b go" id="certB">🏅 '+bi('Finish and get the certificate','Hoàn thành và nhận chứng nhận')+'</button><button class="b" id="etB" style="background:#b07a2a;color:#fff;box-shadow:0 3px 0 #7a5418">📝 '+bi('Exit Ticket','Phiếu kiểm tra')+'</button><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div>';
+  $('#wsB').onclick=showWS;$('#etB').onclick=()=>{if(typeof go==='function')go('exit7')};$('#certB').onclick=cert;$('#rsAll').onclick=()=>{if(confirmReset()){G.pts=[0,0,0];G.done=[0,0,0];G.ans={};save();render()}};
   $$('[data-mis]').forEach(b=>b.onclick=()=>{G.v='m'+(+b.dataset.mis+1);G.step=0;save();render()});return}
  const mi=+G.v[1]-1,m=MIS[mi];main.className='main mis';
  let sim='';if(mi===1)sim='<div class="tri">'+[['Pour the liquid','Rót chất lỏng'],['Dissolve the sugar','Hòa tan đường'],['Compress the gas','Nén chất khí']].map((t,i)=>{const T=[T1,T2,T3][i];return '<div class="tcol"><h5>'+(VI?'THỬ NGHIỆM ':'TEST ')+(i+1)+' · '+bi(t[0],t[1])+'</h5><canvas id="c'+i+'"></canvas><div class="tbtn"><button class="b sm'+(T.pv?'':' on')+'" data-pv="'+i+'" data-val="0">'+bi('Normal view','Bình thường')+'</button><button class="b sm'+(T.pv?' on':'')+'" data-pv="'+i+'" data-val="1">🔬 '+bi('Particle View','Xem hạt')+'</button>'+(i===1?'<button class="b sm'+(T2.stir?' on':'')+'" id="stirB">🥄 '+bi('Stir','Khuấy')+'</button><button class="b sm" id="sugB">↺</button>':'')+(i===2?'<button class="b sm red" id="pushB">'+bi('Push','Đẩy')+'</button><button class="b sm blu" id="pullB">'+bi('Pull','Kéo')+'</button>':'')+(i===0?'<button class="b sm" id="tipB">↺</button>':'')+'</div></div>'}).join('')+'</div>';
@@ -9449,6 +9459,8 @@ function printWS(){const w=window.open('','_blank');if(!w)return;
 /* ---------- loop ---------- */
 T1.init();T2.init();T3.init();PB.mk('solid');BM.init();
 function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;for(const v of VIEWS)if(use(v))v.draw();S.t++}
+function showWS(){const o=document.createElement('div');o.className='wsv';o.innerHTML='<div class="bar"><h3>📄 '+bi('Particle Detective Worksheet','Phiếu học tập')+'</h3><a class="dl" href="pdl/Particle_Detective_Worksheet.pdf" download>⬇ '+bi('Download PDF','Tải PDF')+'</a><button id="wsP">🖨 '+bi('Print','In')+'</button><button id="wsX">✕ '+bi('Close','Đóng')+'</button></div><div class="pages">'+['pdl/ws1.webp','pdl/ws2.webp','pdl/ws3.webp'].map(s=>'<img src="'+s+'" alt="Worksheet page">').join('')+'</div>';ROOT.querySelector('.wrap').appendChild(o);o.querySelector('#wsX').onclick=()=>o.remove();o.querySelector('#wsP').onclick=()=>printWS()}
+$('#wsTop').onclick=showWS;
 $('#homeB').onclick=()=>{G.v='home';save();render()};
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
@@ -9791,8 +9803,8 @@ function render(){$('#ttl').innerHTML=bi('Pitch Detective Virtual Laboratory','P
  const main=$('#main');VIEWS=[];
  if(G.v==='home'){main.className='main home';main.innerHTML='<div class="hero"><h2>'+bi('PITCH DETECTIVE<br>VIRTUAL LABORATORY!','PHÒNG THÍ NGHIỆM ẢO<br>THÁM TỬ ĐỘ CAO ÂM!')+'</h2><div class="ptoe">'+STEPN.map(s=>'<span>'+s[2]+' '+(VI?s[1]:s[0]).toUpperCase()+'</span>').join('<b>•</b>')+'</div></div>'+
   '<div class="mg">'+MIS.map((m,i)=>'<button class="mc'+(G.done[i]?' done':'')+'" data-mis="'+i+'"><div class="pic"><img src="'+m.img+'" alt=""><span class="num">'+tx('MISSION ','NHIỆM VỤ ')+(i+1)+'</span><span class="ok">✓ '+G.pts[i]+'/25</span></div><div class="tx"><h3>'+bi(m.en,m.vi)+'</h3><p>⏱ 2 '+tx('min','phút')+' • ⭐ 25 '+tx('points','điểm')+'</p></div></button>').join('')+'</div>'+
-  '<div class="hb"><button class="b blu" id="wsB">🖨 '+bi('Print the worksheet','In phiếu học tập')+'</button><button class="b go" id="certB">🏅 '+bi('Finish and get the certificate','Hoàn thành và nhận chứng nhận')+'</button><button class="b" id="etB" style="background:#d7261e;color:#fff;box-shadow:0 3px 0 #8f1712">📝 '+bi('Exit Ticket','Phiếu kiểm tra')+'</button><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div>';
-  $('#wsB').onclick=printWS;$('#etB').onclick=()=>{if(typeof go==='function')go('exit8')};$('#certB').onclick=cert;$('#rsAll').onclick=()=>{if(window.confirm(tx('Clear all points and answers for a new class?','Xóa toàn bộ điểm và câu trả lời để bắt đầu lớp mới?'))){G.pts=[0,0,0,0];G.done=[0,0,0,0];G.ans={};RU.tested={};BR.seq=[];BR.miss=0;ST4.made={hi:0,lo:0};save();render()}};
+  '<div class="hb"><button class="b blu" id="wsB">🖨 '+bi('Worksheet: view, download, print','Phiếu học tập: xem, tải, in')+'</button><button class="b go" id="certB">🏅 '+bi('Finish and get the certificate','Hoàn thành và nhận chứng nhận')+'</button><button class="b" id="etB" style="background:#d7261e;color:#fff;box-shadow:0 3px 0 #8f1712">📝 '+bi('Exit Ticket','Phiếu kiểm tra')+'</button><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div>';
+  $('#wsB').onclick=showWS;$('#etB').onclick=()=>{if(typeof go==='function')go('exit8')};$('#certB').onclick=cert;$('#rsAll').onclick=()=>{if(window.confirm(tx('Clear all points and answers for a new class?','Xóa toàn bộ điểm và câu trả lời để bắt đầu lớp mới?'))){G.pts=[0,0,0,0];G.done=[0,0,0,0];G.ans={};RU.tested={};BR.seq=[];BR.miss=0;ST4.made={hi:0,lo:0};save();render()}};
   $$('[data-mis]').forEach(b=>b.onclick=()=>{G.v='m'+(+b.dataset.mis+1);G.step=0;G.t0=Date.now();save();render()});return}
  const mi=+G.v[1]-1,m=MIS[mi];main.className='main mis';
  main.innerHTML='<div class="sim"><div class="mt"><span class="mn">'+tx('MISSION ','NHIỆM VỤ ')+(mi+1)+'</span><h2>'+bi(m.en,m.vi)+'</h2><span class="tm" id="tm">'+timerTxt()+'</span></div>'+stepBar()+'<div class="cv"><canvas id="c0"></canvas></div></div><div class="side">'+[m1Side,m2Side,m3Side,m4Side][mi]()+'<div class="nav">'+(G.step>0?'<button class="b" data-step="'+(G.step-1)+'">‹ '+bi('Back','Quay lại')+'</button>':'<span></span>')+(G.step<3?'<button class="b go" data-step="'+(G.step+1)+'">'+bi('Next: '+SN(G.step+1)[0],'Tiếp: '+SN(G.step+1)[1])+' ›</button>':'<button class="b go" id="finM">🏁 '+bi('Finish mission','Hoàn thành nhiệm vụ')+'</button>')+'</div></div>';
@@ -9881,6 +9893,8 @@ function printWS(){const w=window.open('','_blank');if(!w)return;
   '</style></head><body><div class="page">'+p1+'</div><div class="page">'+p2+'</div><script>setTimeout(()=>print(),500)<\/script></body></html>');w.document.close()}
 
 function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;for(const v of VIEWS)if(use(v))v.draw();const tm=$('#tm');if(tm&&T%30===0){tm.textContent=timerTxt();tm.classList.toggle('late',Date.now()-G.t0>120000)}}
+function showWS(){const o=document.createElement('div');o.className='wsv';o.innerHTML='<div class="bar"><h3>📄 '+bi('Pitch Detective Worksheet','Phiếu học tập')+'</h3><a class="dl" href="ptd/Pitch_Detective_Worksheet.pdf" download>⬇ '+bi('Download PDF','Tải PDF')+'</a><button id="wsP">🖨 '+bi('Print','In')+'</button><button id="wsX">✕ '+bi('Close','Đóng')+'</button></div><div class="pages">'+['ptd/ws1.webp','ptd/ws2.webp'].map(s=>'<img src="'+s+'" alt="Worksheet page">').join('')+'</div>';ROOT.querySelector('.wrap').appendChild(o);o.querySelector('#wsX').onclick=()=>o.remove();o.querySelector('#wsP').onclick=()=>printWS()}
+$('#wsTop').onclick=showWS;
 $('#homeB').onclick=()=>{G.v='home';save();render()};
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
