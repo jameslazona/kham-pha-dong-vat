@@ -19,6 +19,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .myban em{font-style:normal;color:var(--pink)}
 .mysent{font-family:Fredoka;font-weight:600;font-size:clamp(19px,2vw,31px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.25}
 .mysentbox{background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;min-height:1.9em;word-spacing:.05em}
+.myph{color:#9aa3c2;font-size:clamp(13px,1.25vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.mysentbox{overflow:hidden}
 .mycaret{display:inline-block;width:3px;height:1.1em;background:var(--ink);margin-left:3px;animation:myBl 1s steps(1) infinite}
 @keyframes myBl{50%{opacity:0}}
 .mypad .myop{background:#e7e3fb;border-color:#c9bff2;font-size:clamp(22px,2.2vw,34px)}
@@ -208,7 +210,7 @@ function cardSVG(type,i){const T=RB_TYPES.find(x=>x.key===type);
 const isSent=st=>!!(st.terms||st.sub);
 const model=st=>st.model||st.terms.join('+')+'='+st.ans;
 const pretty=v=>v.replace(/([+−=])/g,' $1 ').replace(/\s+/g,' ').trim();
-function sentHTML(st){const v=M.val;return `<div class="mysent mysentbox">${v?pretty(v):'<span style="color:#9aa3c2">Type the number sentence here</span>'}${/=\d+$/.test(v)?' '+st.unit:''}<span class="mycaret"></span></div>`}
+function sentHTML(st){const v=M.val;return `<div class="mysent mysentbox">${v?pretty(v):'<span class="myph">Type the number sentence here</span>'}${/=\d+$/.test(v)?' '+st.unit:''}<span class="mycaret"></span></div>`}
 function stepDone(i){const st=CH[M.cur].steps[i],v=(M.sent[M.cur]||{})[i]||model(st);return `<div class="mydone">${pretty(v)} ${st.unit} ✓</div>`}
 function keyIn(k){const st=CH[M.cur].steps[M.step];if(k==='back')M.val=M.val.slice(0,-1);else if(k==='clear')M.val='';
   else if(M.val.length<44){const op=/[+−=]/.test(k),last=M.val.slice(-1);if(op&&(!M.val||/[+−=]/.test(last)))return;if(k==='='&&M.val.includes('='))return;M.val+=k}
