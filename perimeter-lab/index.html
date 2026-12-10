@@ -547,6 +547,26 @@ const EU=[
  {tag:'Practice',unit:'End of unit check · 8',img:'eu8',title:'Jessica puts 7 tiles (5 cm by 1 cm) together to make a large rectangle. What is the perimeter?',lines:['The large rectangle is [[7]] cm wide and [[5]] cm tall.','The perimeter is [[24]] cm.'],explain:'7 tiles side by side make 7 cm across. Each tile is 5 cm tall. 7 + 5 + 7 + 5 = 24 cm.'}
 ];
 
+
+/* ---------- 3G1 Perimeter Challenge ---------- */
+function rulerSVG(mm){const x0=40,k=150,g=[];
+  g.push(`<rect x="${x0-20}" y="150" width="${3*k+70}" height="90" rx="8" fill="#ffe27a" stroke="#1c2340" stroke-width="3"/>`);
+  for(let i=0;i<=30;i++){const x=x0+i*k/10,big=i%10===0,half=i%5===0;g.push(`<line x1="${x}" y1="150" x2="${x}" y2="${150+(big?40:half?28:18)}" stroke="#1c2340" stroke-width="${big?3:1.6}"/>`);
+    if(big)g.push(`<text x="${x}" y="215" text-anchor="middle" font-family="Fredoka" font-size="26" font-weight="600" fill="#1c2340">${i/10}</text>`)}
+  g.push(`<text x="${x0+3*k+30}" y="215" font-family="Fredoka" font-size="20" fill="#5b6485">cm</text>`);
+  g.push(`<rect x="${x0}" y="95" width="${mm*k/10}" height="34" rx="6" fill="#e23d5b" stroke="#1c2340" stroke-width="3"/><line x1="${x0+mm*k/10}" y1="95" x2="${x0+mm*k/10}" y2="150" stroke="#e23d5b" stroke-width="3" stroke-dasharray="5 4"/>`);
+  return `<svg viewBox="0 0 560 280" width="560" height="280">${g.join('')}</svg>`}
+const PC=[
+ {tag:'Challenge',unit:'Perimeter Challenge',fig:`<div class="bigfact">LET’S MEASURE<br>THE <em>PERIMETER!</em><small>MEASURE → ADD → ANSWER</small></div>`,title:'Today’s challenge',hint:'Press “Show answer” to share the plan with the class.',talk:true,explain:'Measure each side. Add all the sides together. Write the answer with its unit, like cm or mm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Hexagon',fig:polySVG(6,'3 cm'),title:'Find the perimeter of the hexagon.',hint:'All the sides are the same length. Do we need to measure every side?',lines:['The hexagon has [[6]] sides.','3 + 3 + 3 + 3 + 3 + 3 = [[18]] cm'],explain:'Every side is 3 cm, so we only measure one side. 3 + 3 + 3 + 3 + 3 + 3 = 18 cm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Square',fig:polySVG(4,'25 mm'),title:'Find the perimeter of the square.',hint:'A square has 4 equal sides.',lines:['The square has [[4]] equal sides.','25 + 25 + 25 + 25 = [[100]] mm'],explain:'All 4 sides are 25 mm. 25 + 25 + 25 + 25 = 100 mm.'},
+ {tag:'Challenge',unit:'Part 2 · Measure or calculate? · Rectangle',fig:rectSVG({w:10,h:4,labels:{top:'long side',left:'short'},fill:'#ffd9b3'}),title:'Find the perimeter of the rectangle.',hint:'Measure the long side in your textbook with a ruler. Do not measure the TV screen!',lines:['Short side = [[o]] cm','Long side = [[o]] cm','Perimeter = [[o]] cm'],
+  custom:v=>{const[a,b,p]=v;if(!a||!b)return{ok:false,msg:'Write the length of the short side and the long side.'};return p===2*(a+b)?{ok:true,msg:`${a} + ${a} + ${b} + ${b} = ${p} cm.`}:{ok:false,msg:'Not yet. Add the two short sides and the two long sides.'}},
+  explain:'Add the two short sides and the two long sides. The answer depends on what you measure in your book.'},
+ {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:`<div class="bigfact" style="font-size:clamp(26px,3.6vw,54px)">USE THE <em>SAME UNIT</em><br>BEFORE ADDING!<small>1 cm = 10 mm &nbsp;·&nbsp; 1 m = 100 cm</small></div>`,title:'Fill in the missing numbers.',lines:['1 cm = [[10]] mm','1 m = [[100]] cm'],explain:'1 cm is 10 mm, and 1 m is 100 cm. Change the lengths to the same unit before you add them.'},
+ {tag:'Challenge',unit:'Part 3 · Unit conversion reminder',fig:rulerSVG(15),title:'How long is the red strip?',hint:'Count the small marks. Each small mark is 1 mm.',lines:['1 cm 5 mm = [[15]] mm','15 mm = [[1]] cm [[5]] mm'],explain:'1 cm is 10 mm. 10 mm + 5 mm = 15 mm.'}
+];
+
 /* ---------- Grade 1 pictures ---------- */
 function ctr(x,y,fill,r=20){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#1c2340" stroke-width="2.5"/><path d="M${x-r*.55} ${y-r*.2} a${r*.6} ${r*.6} 0 0 1 ${r*.5} -${r*.45}" stroke="#fff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/>`}
 function slots(m,cx,cy,sp){const cols=m<=4?2:m<=9?3:4,rows=Math.ceil(m/cols);return Array.from({length:m},(_,j)=>{const r=Math.floor(j/cols),c=j%cols,n=r===rows-1?m-cols*(rows-1):cols;return[cx+(c-(n-1)/2)*sp,cy+(r-(rows-1)/2)*sp]})}
@@ -592,11 +612,11 @@ const GEN1={
  'Fact family':()=>{let w,a,b;do{[w,a,b]=two()}while(a===b);return{title:'Write the number sentence in two ways.',fig:ringsSVG(a,b),lines:[`[[a:${a}]] + [[a:${b}]] = [[${w}]]`,`[[b:${b}]] + [[b:${a}]] = [[${w}]]`,`[[${w}]] = [[c:${a}]] + [[c:${b}]]`],distinct:[['a','b']],explain:`${a} + ${b} = ${w} and ${b} + ${a} = ${w}. You can put the parts in any order.`}}
 };
 
-const S={cls:'g4',sec:'intro',i:{l1:0,l2:0,m5:0,m6:0,eu:0,l6:0,l7:0,l8:0,a3:0,a4:0,ip:0},vals:{},done:new Set(),stars:0,topic:{g4:null,g3:null,g1:null},pq:{g4:null,g3:null,g1:null},pn:0,act:null,team:[0,0],snd:true};
-const LES={l1:L1,l2:L2,m5:M5,m6:M6,eu:EU,l6:L6,l7:L7,l8:L8,a3:K3,a4:K4,ip:KP};
+const S={cls:'g4',sec:'intro',i:{l1:0,l2:0,m5:0,m6:0,eu:0,l6:0,l7:0,l8:0,a3:0,a4:0,ip:0,pc:0},vals:{},done:new Set(),stars:0,topic:{g4:null,g3:null,g1:null},pq:{g4:null,g3:null,g1:null},pn:0,act:null,team:[0,0],snd:true};
+const LES={l1:L1,l2:L2,m5:M5,m6:M6,eu:EU,l6:L6,l7:L7,l8:L8,pc:PC,a3:K3,a4:K4,ip:KP};
 let CLS={};
 const C=()=>CLS[S.cls];
-const hashOf=(c,x)=>(c==='g4'?'':c+'-')+(x==='intro'||x==='practice'||x==='play'||x==='pw'?x:x==='ip'?'individual':x==='eu'?'unit-check':'lesson-'+x.slice(1));
+const hashOf=(c,x)=>(c==='g4'?'':c+'-')+(x==='intro'||x==='practice'||x==='play'||x==='pw'?x:x==='ip'?'individual':x==='eu'?'unit-check':x==='pc'?'challenge':'lesson-'+x.slice(1));
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
 $('#topics').onclick=e=>{const b=e.target.closest('button');if(b){S.topic[S.cls]=b.dataset.t;newPractice()}};
 $('#cls').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.c!==S.cls)setClass(b.dataset.c,'intro')};
@@ -636,6 +656,7 @@ function newPractice(){
 function lineHTML(s){
   return s.replace(/\[\[(.+?)\]\]/g,(m,a)=>{
     if(a[0]==='='){const[ans,o]=a.slice(1).split('|');return `<span class="box pick" tabindex="0" data-a="${ans}" data-o="${o}"></span>`}
+    if(a==='o')return `<span class="box" tabindex="0" data-open="1"></span>`;
     let m2;if(m2=a.match(/^([a-z]):(\d+)$/))return `<span class="box" tabindex="0" data-g="${m2[1]}" data-a="${m2[2]}"></span>`;
     if(m2=a.match(/^\+([a-z]):(\d+):(\d+)$/))return `<span class="box" tabindex="0" data-s="${m2[1]}" data-t="${m2[2]}" data-a="${m2[3]}"></span>`;
     if(a.includes('/')){const[n,d]=a.split('/');return `<span class="frac" data-n="${n}" data-d="${d}"><span class="box" tabindex="0"></span><span class="bar"></span><span class="box" tabindex="0"></span></span>`}
@@ -711,6 +732,9 @@ function reward(){const k=key();if(!S.done.has(k)){S.done.add(k);S.stars++;$('#s
 function fb(cls,t){const f=$('#qFb');f.className='fb '+cls;f.textContent=t}
 function check(){
   const q=cur();if(!q||q.talk)return;
+  if(q.custom){const bx=boxes(),v=bx.map(b=>b.textContent);if(v.some(x=>!x)){fb('bad','Fill in every box, then check again.');return}
+    const r=q.custom(v.map(Number));bx.forEach(b=>{b.classList.toggle('ok',r.ok);b.classList.toggle('no',!r.ok)});
+    if(r.ok){reward();fb('good','Correct! '+r.msg);cheer(true)}else{fb('bad',r.msg);cheer(false)}return}
   if(q.opts){const s=$('.opt.sel');if(!s)return fb('info','Choose an answer first.');
     if(s.dataset.o===q.answer){s.classList.add('ok');reward();fb('good','Correct! '+q.explain);cheer(true)}else{s.classList.add('no');fb('bad',q.wrong||'Not yet. Try again.');cheer(false)}return}
   let all=true,empty=false;
@@ -1037,7 +1061,7 @@ $('#iGo').onclick=()=>go(C().secs[1][0]);
 CLS={
  g1:{label:'Grade 1',start:'Lesson 3',teacher:'Teacher Jennifer',gen:GEN1,script:SCRIPT1,env:ENV1,groups:[['a3','Lesson 3',['Part-whole model','Number sentence']],['a4','Lesson 4',['Missing part','Fact family']]],secs:[['intro','Intro'],['a3','Lesson 3'],['a4','Lesson 4'],['pw','Play'],['ip','Individual Practice'],['practice','Extra practice']]},
  g4:{label:'4G1',start:'Lesson 1',teacher:'Teacher Jennifer',gen:GEN,script:SCRIPT,env:ENV,groups:[['l1','L1: km and m',['km to m','m to km']],['l2','L2: Grid',['Count the squares','Add the sides','Missing side','Word problems']],['m5','L5: Missing lengths',['L-shapes']],['m6','L6: Polygons',['Polygons']]],secs:[['intro','Intro'],['l1','L1: km and m'],['l2','L2: Grid'],['m5','L5: Missing lengths'],['m6','L6: Polygons'],['eu','Unit check'],['practice','Extra practice']]},
- g3:{label:'3G1',start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['play','Length Play'],['practice','Extra practice']]}
+ g3:{label:'3G1',start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['pc','Challenge'],['play','Length Play'],['practice','Extra practice']]}
 };
 $('#cls').innerHTML=Object.keys(CLS).map(k=>`<button data-c="${k}">${CLS[k].label}</button>`).join('');
 function fromHash(){const h=(location.hash||'').slice(1),c=['g3','g1'].find(k=>h.startsWith(k+'-'))||'g4',x=CLS[c].secs.map(v=>v[0]).find(v=>hashOf(c,v)===h)||'intro';return[c,x]}
