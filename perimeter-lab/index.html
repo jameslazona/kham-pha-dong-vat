@@ -114,9 +114,15 @@ body.inking .inkbar{display:flex}
 .stars{font-weight:800;font-size:clamp(13px,1.2vw,18px);white-space:nowrap}
 
 /* main */
-main{overflow:auto;padding:14px 16px;min-height:0}
-.view{height:100%;display:none}
+main{overflow:auto;padding:14px 16px;min-height:0;display:flex;flex-direction:column;gap:10px}
+.view{display:none;flex:1;min-height:0}
 .view.on{display:block}
+.subnav{display:none;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.subnav .flab{font-family:Fredoka;font-weight:600;color:var(--purple);font-size:clamp(14px,1.3vw,19px);margin-right:4px}
+.subnav button{padding:7px 16px;border-radius:999px;font-weight:800;font-size:clamp(13px,1.2vw,18px);background:#fff;border:2px solid var(--line)}
+.subnav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+nav .fold{background:#3b2f6e}
+nav .fold small{display:inline-block;margin-left:6px;background:#ffd166;color:var(--ink);border-radius:999px;padding:0 7px;font-size:.85em}
 
 /* intro */
 .intro{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:16px;height:100%}
@@ -251,6 +257,7 @@ footer .btn{padding:8px 11px;font-size:clamp(12px,1.05vw,17px)}
 </header>
 
 <main>
+  <div class="subnav" id="sub"></div>
   <!-- INTRO -->
   <section class="view" id="v-intro">
     <div class="intro">
@@ -741,14 +748,16 @@ const LES={l1:L1,l2:L2,m5:M5,m6:M6,eu:EU,l6:L6,l7:L7,l8:L8,pc:PC,a3:K3,a4:K4,ip:
 let CLS={};
 const C=()=>CLS[S.cls];
 const hashOf=(c,x)=>(c==='g4'?'':c+'-')+(x==='intro'||x==='practice'||x==='play'||x==='pw'?x:x==='ip'?'individual':x==='eu'?'unit-check':x==='pc'?'challenge':x==='fc'?'fence':'lesson-'+x.slice(1));
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){const f=C().folders.find(x=>x.k===b.dataset.f);return go(f.last||f.kids[0])}go(b.dataset.s)};
+$('#sub').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.s)};
+const folderOf=sec=>(C().folders||[]).find(f=>f.kids.includes(sec));
 $('#topics').onclick=e=>{const b=e.target.closest('button');if(b){S.topic[S.cls]=b.dataset.t;newPractice()}};
 $('#cls').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.c!==S.cls)setClass(b.dataset.c,'intro')};
 $('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')+'<button data-k="back" aria-label="Delete">⌫</button><button data-k="tab" aria-label="Next box">⇥</button>';
 function setClass(c,sec){
   stopTalk();S.cls=c;T.i=0;
   document.querySelectorAll('#cls button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
-  $('#nav').innerHTML=C().secs.map(([k,n])=>`<button data-s="${k}">${n}</button>`).join('');
+  $('#nav').innerHTML=C().secs.map(([k,n])=>{const f=folderOf(k);if(!f)return `<button data-s="${k}">${n}</button>`;return f.kids[0]===k?`<button class="fold" data-f="${f.k}">${f.label}<small>${f.kids.length}</small></button>`:''}).join('');
   $('#topics').innerHTML=C().groups.map(([k,l,ts])=>`<div class="tgrp" data-g="${k}"><b>${l}</b>${ts.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('')}</div>`).join('');
   document.body.dataset.c=c;voStop();$('#avJen').style.display=c!=='g3'?'':'none';$('#avJames').style.display=c==='g3'?'':'none';
   $('#tName').textContent=C().teacher;
@@ -764,7 +773,10 @@ function key(){return S.sec==='practice'?'p'+S.cls+S.pn:S.sec+S.i[S.sec]}
 function go(sec){
   const prev=S.sec;stopTalk();S.sec=sec;
   if(sec==='practice'){const gp=C().groups.find(g=>g[0]===prev);if(gp&&!gp[2].includes(S.topic[S.cls])){S.topic[S.cls]=gp[2][0];S.pq[S.cls]=null}if(!S.topic[S.cls])S.topic[S.cls]=C().groups[0][2][0]}
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===sec));
+  const fo=folderOf(sec);if(fo)fo.last=sec;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===sec||(!!fo&&b.dataset.f===fo.k)));
+  $('#sub').style.display=fo?'flex':'none';
+  if(fo)$('#sub').innerHTML=`<span class="flab">${fo.label}:</span>`+fo.kids.map(k=>`<button data-s="${k}" class="${k===sec?'on':''}">${C().secs.find(x=>x[0]===k)[1]}</button>`).join('');
   voStop();S.pw.tok++;
   $('#v-fence').classList.toggle('on',sec==='fc');S.fc.tok++;
   $('#v-intro').classList.toggle('on',sec==='intro');$('#v-play').classList.toggle('on',sec==='play');$('#v-pw').classList.toggle('on',sec==='pw');$('#v-q').classList.toggle('on',sec!=='intro'&&sec!=='play'&&sec!=='pw'&&sec!=='fc');
@@ -1270,7 +1282,7 @@ $('#iGo').onclick=()=>go(C().secs[1][0]);
 CLS={
  g1:{label:'Grade 1',start:'Lesson 3',teacher:'Teacher Jennifer',gen:GEN1,script:SCRIPT1,env:ENV1,groups:[['a3','Lesson 3',['Part-whole model','Number sentence']],['a4','Lesson 4',['Missing part','Fact family']]],secs:[['intro','Intro'],['a3','Lesson 3'],['a4','Lesson 4'],['pw','Play'],['ip','Individual Practice'],['practice','Extra practice']]},
  g4:{label:'4G1',start:'Lesson 1',teacher:'Teacher Jennifer',gen:GEN,script:SCRIPT,env:ENV,groups:[['l1','L1: km and m',['km to m','m to km']],['l2','L2: Grid',['Count the squares','Add the sides','Missing side','Word problems']],['m5','L5: Missing lengths',['L-shapes']],['m6','L6: Polygons',['Polygons']]],secs:[['intro','Intro'],['l1','L1: km and m'],['l2','L2: Grid'],['m5','L5: Missing lengths'],['m6','L6: Polygons'],['eu','Unit check'],['practice','Extra practice']]},
- g3:{label:'3G1',start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['pc','Challenge'],['fc','Fence Challenge'],['play','Length Play'],['practice','Extra practice']]}
+ g3:{label:'3G1',folders:[{k:'perim',label:'Perimeter',kids:['pc','fc']}],start:'Lesson 6',teacher:'Teacher James',gen:GEN3,script:SCRIPT3,env:ENV3,groups:[['l6','L6: Compare',['cm and m','mm and cm','Compare']],['l7','L7: Add',['Add lengths','Adding stories']],['l8','L8: Subtract',['Subtract lengths','Subtracting stories']]],secs:[['intro','Intro'],['l6','L6: Compare'],['l7','L7: Add'],['l8','L8: Subtract'],['pc','Perimeter Challenge'],['fc','Fence Challenge'],['play','Length Play'],['practice','Extra practice']]}
 };
 $('#cls').innerHTML=Object.keys(CLS).map(k=>`<button data-c="${k}">${CLS[k].label}</button>`).join('');
 function fromHash(){const h=(location.hash||'').slice(1),c=['g3','g1'].find(k=>h.startsWith(k+'-'))||'g4',x=CLS[c].secs.map(v=>v[0]).find(v=>hashOf(c,v)===h)||'intro';return[c,x]}
