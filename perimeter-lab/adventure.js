@@ -77,7 +77,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 
 const A={scr:'hub',stars:[0,0,0],cheered:false,
   m1:{r:0,joined:false,ok:false,no:null},
-  m2:{r:0,added:0,ok:false,anim:null},
+  m2:{r:0,in:0,anim:null},
   m3:{r:0,parts:[null,null],sel:0,ok:false,no:null,wrongPart:null}};
 S.add=A;
 const M1=[[3,4,[6,7,8]],[5,3,[7,8,9]],[2,6,[8,7,9]]];
@@ -180,7 +180,7 @@ function countThem(){const[a,b]=M1[A.m1.r],tok=++A.tokC;const gs=[...document.qu
 A.tokC=0;
 
 /* ---------- Mission 2: Magic Marble Jar ---------- */
-const NX=n=>70+n*76,JAR={x:150,y:70,w:200,h:300};
+const NX=n=>70+n*76,JAR={x:160,y:30,w:180,h:260};
 function jarSVG(cx,y0,s,inner,icon){const w=200*s,h=290*s,x=cx-w/2;
   return `<g><defs><linearGradient id="adGl${icon?'i':''}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".18" stop-color="#e6f4ff" stop-opacity=".25"/><stop offset=".8" stop-color="#e6f4ff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity=".7"/></linearGradient></defs>
    <ellipse cx="${cx}" cy="${y0+h+30*s}" rx="${w*.55}" ry="${14*s}" fill="#000" opacity=".12"/>
@@ -189,32 +189,38 @@ function jarSVG(cx,y0,s,inner,icon){const w=200*s,h=290*s,x=cx-w/2;
    <path d="M${x} ${y0+50*s} Q${x} ${y0+30*s} ${x+20*s} ${y0+30*s} L${x+w-20*s} ${y0+30*s} Q${x+w} ${y0+30*s} ${x+w} ${y0+50*s} L${x+w} ${y0+h} Q${x+w} ${y0+h+26*s} ${x+w-26*s} ${y0+h+26*s} L${x+26*s} ${y0+h+26*s} Q${x} ${y0+h+26*s} ${x} ${y0+h}Z" fill="url(#adGl${icon?'i':''})" stroke="#8fbcd9" stroke-width="${4*s}"/>
    <rect x="${x+14*s}" y="${y0+8*s}" width="${w-28*s}" height="${26*s}" rx="${9*s}" fill="#d7ecfb" stroke="#8fbcd9" stroke-width="${3*s}"/>
    <path d="M${x+20*s} ${y0+70*s} L${x+20*s} ${y0+h-20*s}" stroke="#fff" stroke-width="${10*s}" stroke-linecap="round" opacity=".65"/><path d="M${x+40*s} ${y0+80*s} L${x+40*s} ${y0+150*s}" stroke="#fff" stroke-width="${5*s}" stroke-linecap="round" opacity=".5"/></g>`}
-function slotXY(j){const row=Math.floor(j/4),col=j%4;return[250+(col-1.5)*42,335-row*40]}
-function m2(){const R=A.m2,[f,n]=M2[R.r],now=f+R.added,done=R.added>=n,last=R.r===M2.length-1;
-  let inner='';for(let j=0;j<now;j++){const[x,y]=slotXY(j);inner+=marble(x,y,j<f?0:j-f+1,(R.anim==='drop'&&j===now-1)?'addrop':'')}
-  let bowl=`<ellipse cx="660" cy="214" rx="150" ry="30" fill="#000" opacity=".1"/><path d="M510 160 Q520 220 660 222 Q800 220 810 160Z" fill="#b9783c"/><ellipse cx="660" cy="160" rx="150" ry="26" fill="#8a5a2b"/><ellipse cx="660" cy="158" rx="140" ry="20" fill="#5e3a1f"/><path d="M520 172 Q540 205 600 214" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none"/>`;
-  for(let k=R.added;k<n;k++)bowl+=marble(600+(k-R.added)*44,150,k+1,'admb',17,`data-m="${k}"`);
-  const arcs=[...Array(R.added)].map((_,k)=>{const x1=NX(f+k),x2=NX(f+k+1),cls=(R.anim==='jump'||R.anim==='drop')&&k===R.added-1?'adarc':'';return `<path class="${cls}" d="M${x1} 388 Q${(x1+x2)/2} 336 ${x2} 388" stroke="#f97316" stroke-width="5" fill="none" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="344" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#c2410c" dy="34">+1</text>`}).join('');
-  const jumpNow=(R.anim==='jump'||R.anim==='drop')&&R.added>0;
-  const scene=`<svg viewBox="0 0 900 460" id="adM2svg"><defs>${marbleDefs()}</defs>
-   ${jarSVG(250,48,1,inner)}
-   ${n-R.added>0?`<text x="660" y="104" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#2b7bbf">Drag a marble into the jar</text>`:`<text x="660" y="120" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="#1f8a4c">STOP!</text>`}
-   ${bowl}
+function slotXY(j){const row=Math.floor(j/4),col=j%4;return[250+(col-1.5)*38,260-row*36]}
+function plateXY(k,f,n){const bc=Math.ceil(f/2),pc=Math.ceil(n/2),w=(bc+pc)*42+34,x0=660-w/2+21;
+  return k<f?[x0+Math.floor(k/2)*42,186+(k%2)*36]:[x0+bc*42+34+Math.floor((k-f)/2)*42,186+((k-f)%2)*36]}
+function m2(){const R=A.m2,[f,n]=M2[R.r],t=f+n,inn=R.in,done=inn>=t,last=R.r===M2.length-1,firstDone=inn>=f;
+  let inner='';for(let j=0;j<inn;j++){const[x,y]=slotXY(j);inner+=marble(x,y,j<f?0:1,(R.anim==='drop'&&j===inn-1)?'addrop':'')}
+  let plate=`<ellipse cx="664" cy="236" rx="196" ry="30" fill="#000" opacity=".12"/>
+   <ellipse cx="660" cy="206" rx="200" ry="58" fill="url(#adPlate)" stroke="#c7d2de" stroke-width="3"/>
+   <ellipse cx="660" cy="203" rx="150" ry="38" fill="#f8fafc" stroke="#dde5ee" stroke-width="2"/>
+   <path d="M500 190 Q520 160 600 154" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  for(let k=inn;k<t;k++){const[x,y]=plateXY(k,f,n),can=k<f||firstDone;plate+=marble(x,y,k<f?0:1,can?'admb':'',17,`data-m="${k}"${can?'':' opacity=".4"'}`)}
+  const arcs=[...Array(inn)].map((_,k)=>{const x1=NX(k),x2=NX(k+1),add=k>=f,cls=R.anim==='drop'&&k===inn-1?'adarc':'';
+    return `<path class="${cls}" d="M${x1} 388 Q${(x1+x2)/2} 336 ${x2} 388" stroke="${add?'#f97316':'#3b82f6'}" stroke-width="5" fill="none" stroke-linecap="round"/>${add?`<text x="${(x1+x2)/2}" y="378" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#c2410c">+1</text>`:''}`}).join('');
+  const msg=!firstDone?`Put in ${f} marbles. Count!`:!done?`Now add ${n} more!`:'STOP!';
+  const scene=`<svg viewBox="0 0 900 460" id="adM2svg"><defs>${marbleDefs()}<radialGradient id="adPlate" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef3f8"/><stop offset="1" stop-color="#cfd9e3"/></radialGradient></defs>
+   ${jarSVG(250,28,.8,inner)}
+   <text x="660" y="${done?120:110}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${done?30:26}" fill="${done?'#1f8a4c':firstDone?'#c2410c':'#2b7bbf'}">${msg}</text>
+   ${plate}
    <line x1="${NX(0)-20}" y1="400" x2="${NX(10)+20}" y2="400" stroke="#1c2340" stroke-width="4"/>
-   ${[...Array(11)].map((_,k)=>`<line x1="${NX(k)}" y1="390" x2="${NX(k)}" y2="410" stroke="#1c2340" stroke-width="3"/><text x="${NX(k)}" y="438" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="${k===f?'#2b7bbf':k===now&&done?'#1f8a4c':'#1c2340'}">${k}</text>`).join('')}
-   <circle cx="${NX(f)}" cy="429" r="21" fill="none" stroke="#2b7bbf" stroke-width="3"/>
+   ${[...Array(11)].map((_,k)=>`<line x1="${NX(k)}" y1="390" x2="${NX(k)}" y2="410" stroke="#1c2340" stroke-width="3"/><text x="${NX(k)}" y="438" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="${firstDone&&k===f?'#2b7bbf':done&&k===t?'#1f8a4c':'#1c2340'}">${k}</text>`).join('')}
+   ${firstDone?`<circle cx="${NX(f)}" cy="429" r="21" fill="none" stroke="#2b7bbf" stroke-width="3"/>`:''}
    ${arcs}
-   <g transform="translate(${NX(now)} 0)"><g class="${jumpNow?'adjump':''}" style="--dx:-76px"><path d="M-9 340 L9 340 L0 392Z" fill="#e23d5b"/><circle cx="0" cy="322" r="22" fill="#e23d5b" stroke="#9e1730" stroke-width="3"/><text x="0" y="330" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff">${now}</text></g></g></svg>`;
-  const phase=done?3:R.added===0?0:R.anim==='jump'||R.anim==='drop'?2:1;
-  let side=`<div class="adchips">${['START.','ADD.','JUMP.','STOP.'].map((t,i)=>`<span class="${i===phase||(i===1&&phase===2)?'on':''}">${t}</span>`).join('')}</div>
-   <div class="adq" style="font-size:clamp(34px,4.2vw,64px)">${f} + ${n} = <em>${done?now:'?'}</em></div>
-   <div class="adboxes"><div><small>First</small><b>${f}</b></div><div><small>Added</small><b>${R.added}</b></div><div><small>Now</small><b>${now}</b></div></div>`;
-  if(!done)side+=`<div class="adrow"><button class="adbig blue" id="adAdd1">Add 1 marble</button><button class="adbig soft" id="adReset">Reset the jar</button></div>`;
-  else side+=`<div class="admsg good">${f} + ${n} = ${now}. Well done!</div>`+doneBox(1,last).replace('</div>',`<button class="adbig soft" id="adReset">Reset the jar</button></div>`);
+   <g transform="translate(${NX(inn)} 0)"><g class="${R.anim==='drop'&&inn>0?'adjump':''}" style="--dx:-76px"><path d="M-9 340 L9 340 L0 392Z" fill="#e23d5b"/><circle cx="0" cy="322" r="22" fill="#e23d5b" stroke="#9e1730" stroke-width="3"/><text x="0" y="330" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#fff">${inn}</text></g></g></svg>`;
+  const phase=done?3:!firstDone?0:inn===f?1:2;
+  let side=`<div class="adchips">${['START.','ADD.','JUMP.','STOP.'].map((x,i)=>`<span class="${i===phase||(phase===2&&i===1)?'on':''}">${x}</span>`).join('')}</div>
+   <div class="adq" style="font-size:clamp(34px,4.2vw,64px)">${f} + ${n} = <em>${done?t:'?'}</em></div>
+   <div class="adboxes"><div><small>First</small><b>${Math.min(inn,f)}</b></div><div><small>Added</small><b>${Math.max(0,inn-f)}</b></div><div><small>Now</small><b>${inn}</b></div></div>`;
+  if(!done)side+=`<div class="adrow"><button class="adbig blue" id="adAdd1">Add 1 marble</button><button class="adbig soft" id="adReset">Empty the jar</button></div>`;
+  else side+=`<div class="admsg good">${f} + ${n} = ${t}. Well done!</div><div class="adrow"><button class="adbig go" id="${last?'adFinish':'adNextR'}">${last?'Get your star ★':'Next ▶'}</button><button class="adbig soft" id="adReset">Empty the jar</button></div>`;
   return top(1,R.r+1,M2.length)+`<div class="adbody"><div class="adscene" id="adScene">${scene}</div><div class="adside">${side}</div></div>`}
-function m2Add(){const R=A.m2,[f,n]=M2[R.r];if(R.added>=n)return;R.added++;R.anim='drop';plink(R.added);render();
-  setTimeout(()=>sayNum(f+R.added),250);
-  if(R.added>=n){setTimeout(()=>{if(A.scr!=='m2')return;yay();tick();saySumDelayed(f,n,f+n)},900)}}
+function m2Add(){const R=A.m2,[f,n]=M2[R.r];if(R.in>=f+n)return;R.in++;R.anim='drop';plink(R.in);render();
+  setTimeout(()=>sayNum(R.in),250);
+  if(R.in>=f+n){setTimeout(()=>{if(A.scr!=='m2')return;yay();tick();saySumDelayed(f,n,f+n)},900)}}
 function saySumDelayed(a,b,c){setTimeout(()=>saySum(a,b,c),900)}
 
 /* ---------- Mission 3: Problem Detective ---------- */
@@ -252,11 +258,11 @@ function render(){const el=document.getElementById('adv');if(!el)return;
 window.advRender=render;
 function finish(i){A.stars[i]=1;yay();A.scr='hub';render();try{party(document.getElementById('adv'))}catch(e){}}
 function nextRound(){const s=A.scr;if(s==='m1'){Object.assign(A.m1,{r:A.m1.r+1,joined:false,ok:false,no:null})}
-  else if(s==='m2'){Object.assign(A.m2,{r:A.m2.r+1,added:0,ok:false,anim:null})}
+  else if(s==='m2'){Object.assign(A.m2,{r:A.m2.r+1,in:0,anim:null})}
   else Object.assign(A.m3,{r:A.m3.r+1,parts:[null,null],sel:0,ok:false,no:null});render()}
 function openMission(i){A.scr='m'+(i+1);
   if(i===0&&A.m1.r>=M1.length-1&&A.m1.ok)Object.assign(A.m1,{r:0,joined:false,ok:false,no:null});
-  if(i===1&&A.m2.r>=M2.length-1&&A.m2.added>=M2[A.m2.r][1])Object.assign(A.m2,{r:0,added:0});
+  if(i===1&&A.m2.r>=M2.length-1&&A.m2.in>=M2[A.m2.r][0]+M2[A.m2.r][1])Object.assign(A.m2,{r:0,in:0});
   if(i===2&&A.m3.r>=M3.length-1&&A.m3.ok)Object.assign(A.m3,{r:0,parts:[null,null],sel:0,ok:false,no:null});
   render()}
 const root=document.getElementById('v-add');
@@ -273,10 +279,10 @@ root.addEventListener('click',e=>{const b=e.target.closest('button,.pc');if(!b)r
     case'adJoin':return m1Join();
     case'adCount':return countThem();
     case'adAdd1':return m2Add();
-    case'adReset':A.m2.added=0;A.m2.anim=null;soft();return render();
+    case'adReset':A.m2.in=0;A.m2.anim=null;soft();return render();
     case'adNextR':return nextRound();
     case'adFinish':return finish(A.scr==='m1'?0:A.scr==='m2'?1:2);
-    case'adAgain':Object.assign(A,{stars:[0,0,0],cheered:false});Object.assign(A.m1,{r:0,joined:false,ok:false,no:null});Object.assign(A.m2,{r:0,added:0,anim:null});Object.assign(A.m3,{r:0,parts:[null,null],sel:0,ok:false,no:null});return render()}});
+    case'adAgain':Object.assign(A,{stars:[0,0,0],cheered:false});Object.assign(A.m1,{r:0,joined:false,ok:false,no:null});Object.assign(A.m2,{r:0,in:0,anim:null});Object.assign(A.m3,{r:0,parts:[null,null],sel:0,ok:false,no:null});return render()}});
 /* drag a marble from the bowl into the jar */
 let DR=null;
 root.addEventListener('pointerdown',e=>{const g=e.target.closest('.admb');if(!g||A.scr!=='m2')return;const svg=document.getElementById('adM2svg');e.preventDefault();
