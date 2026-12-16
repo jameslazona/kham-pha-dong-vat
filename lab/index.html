@@ -257,8 +257,8 @@ body[data-xst=grip] .xs-grip,body[data-xst=leg] .xs-leg,body[data-xst=react] .xs
 .tabs button[data-go=race]{display:none}
 body[data-lab=matter] .tabs button[data-go=race]{display:inline-block}
 #drum{position:relative}
-#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#bmlHost,#ptdHost,#et6Host,#et7Host,#et8Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
-body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=bml] #bar .tabs,body[data-lab=ptd] #bar .tabs,body[data-lab=exit7] #bar .tabs,body[data-lab=exit8] #bar .tabs{display:none}
+#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#ldlHost,#bmlHost,#ptdHost,#et6Host,#et7Host,#et8Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
+body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=bml] #bar .tabs,body[data-lab=ldl] #bar .tabs,body[data-lab=ptd] #bar .tabs,body[data-lab=exit7] #bar .tabs,body[data-lab=exit8] #bar .tabs{display:none}
 #race{gap:.8rem;padding:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f1f8,#f7fafc)}
 #rcMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;min-height:0}
 #rcSide{width:21rem;flex:none;background:#fff;border-radius:1.1rem;padding:.8rem;box-shadow:0 .15rem .5rem rgba(18,38,58,.08);display:flex;flex-direction:column;gap:.45rem;overflow:auto}
@@ -401,7 +401,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
     <p>Pick a lab to start.<span class="vi">Chọn một phòng thí nghiệm để bắt đầu.</span></p>
     <div class="gfilter" id="gfilter"><button class="gchip on" data-g="all">All grades<span class="vi">Tất cả</span></button><button class="gchip" data-g="1">Grade 1<span class="vi">Lớp 1</span></button><button class="gchip" data-g="2">Grade 2<span class="vi">Lớp 2</span></button><button class="gchip" data-g="3">Grade 3<span class="vi">Lớp 3</span></button><button class="gchip" data-g="4">Grade 4<span class="vi">Lớp 4</span></button><button class="gchip" data-g="7">Middle School<span class="vi">Trung học cơ sở</span></button></div>
     <section class="gsec" data-g="1">
-      <h2 class="gh"><span class="gb">Grade 1</span><span class="vi inline"> · Lớp 1</span><small>3 activities</small></h2>
+      <h2 class="gh"><span class="gb">Grade 1</span><span class="vi inline"> · Lớp 1</span><small>4 activities</small></h2>
       <div class="cards">
       <div class="card">
         <img class="thumb" src="eggs/thumb.webp" alt="">
@@ -420,6 +420,11 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <h2>Animal Life Cycle Adventure: class TV (Grade 1)<span class="vi">Cuộc phiêu lưu vòng đời động vật: màn hình lớp (Lớp 1)</span></h2>
         <button class="go" data-go="alc">Start the adventure ➜</button>
         <button class="go" data-go="exit6" style="background:#b07a2a">📝 Exit Ticket ➜</button>
+      </div>
+      <div class="card">
+        <img class="thumb" src="ldl/thumb.webp" alt="">
+        <h2>Light Detective Virtual Laboratory: light and dark<span class="vi">Phòng thí nghiệm ảo Thám tử ánh sáng: sáng và tối</span></h2>
+        <button class="go" data-go="ldl">Start the lab ➜</button>
       </div>
       </div>
     </section>
@@ -822,6 +827,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
 
   <section class="screen" id="birds"><div id="birdsHost"></div></section>
   <section class="screen" id="alc"><div id="alcHost"></div></section>
+  <section class="screen" id="ldl"><div id="ldlHost"></div></section>
   <section class="screen" id="ptc"><div id="ptcHost"></div></section>
   <section class="screen" id="brw"><div id="brwHost"></div></section>
   <section class="screen" id="pdl"><div id="pdlHost"></div></section>
@@ -2322,6 +2328,95 @@ table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}ta
 <div class="top"><h1 id="ttl"></h1><button class="hbtn ws" id="wsTop">📄 Worksheet</button><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
 <div class="main" id="main"></div><div id="toast"></div>
 </div></template>
+<template id="ldlTpl"><style>:host{--ink:#1c1840;--pur:#5b2a9e;--pur2:#7c3fd0;--sun:#ffd23f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f1fb;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.vi{display:block;font-weight:700;opacity:.72;font-size:.8em;font-style:italic}
+.wrap{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.top{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;background:linear-gradient(90deg,#2a1260,#6a31c4);color:#fff;box-shadow:0 3px 10px #0003;z-index:2}
+.top h1{font-size:1.15rem;font-weight:900;margin-right:auto;line-height:1.05}.top h1 .vi{font-size:.72em}
+#score{background:#fff;color:#7a5200;border-radius:999px;padding:.3rem .9rem;font-weight:900;font-size:1.1rem;box-shadow:inset 0 -3px 0 #f0c040}
+.hbtn{background:#ffffff24;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.3rem .9rem;font-weight:900}
+.b{background:#efeaff;color:#3a1878;font-weight:900;padding:.5rem .85rem;border-radius:.75rem;box-shadow:0 3px 0 #cfc3f0;font-size:.98rem;line-height:1.05;text-align:center}
+.b .vi{font-size:.72em}.b.on{background:var(--pur2);color:#fff;box-shadow:0 3px 0 #4b1f93}.b.go{background:#2f9e44;color:#fff;box-shadow:0 3px 0 #1d6b2c}.b.red{background:#e03131;color:#fff;box-shadow:0 3px 0 #9b1c1c}.b.blu{background:#1f7ae0;color:#fff;box-shadow:0 3px 0 #1450a0}
+.b:active{transform:translateY(2px);box-shadow:none}.b.sm{padding:.35rem .6rem;font-size:.85rem;border-radius:.6rem}
+.btns{display:flex;gap:.45rem;flex-wrap:wrap}
+.main{flex:1;min-height:0;padding:.7rem}
+.main.home{overflow:auto;background:radial-gradient(ellipse at 20% 0,#fff 0,#f3f1fb 50%,#e6e0f6 100%)}
+.hero{text-align:center;margin:.3rem 0 1rem}.hero h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1;color:#3a1878;text-shadow:0 3px 0 #fff}.hero h2 .vi{font-size:.45em}
+.ptoe{display:inline-flex;gap:.6rem;align-items:center;margin-top:.7rem;background:var(--sun);color:#3b2a00;border-radius:999px;padding:.35rem 1.2rem;font-weight:900;letter-spacing:.06em}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1200px;margin:0 auto}
+.mc{background:#fff;border-radius:1.2rem;overflow:hidden;text-align:left;box-shadow:0 6px 0 #0000000d,0 10px 26px #2a1a5a22;transition:transform .15s}.mc:active{transform:scale(.98)}
+.mc .pic{position:relative;height:clamp(130px,24vh,230px);background:#0b0d12}.mc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .num{position:absolute;left:.7rem;top:.7rem;background:var(--sun);color:#3b2a00;font-weight:900;border-radius:999px;padding:.25rem .8rem}
+.mc .ok{position:absolute;right:.7rem;top:.7rem;background:#2f9e44;color:#fff;font-weight:900;border-radius:999px;padding:.25rem .8rem;display:none}.mc.done .ok{display:block}
+.mc .tx{padding:.8rem 1rem}.mc h3{font-size:1.45rem;font-weight:900;color:#3a1878;line-height:1.05}.mc h3 .vi{font-size:.6em}.mc p{font-weight:800;color:#5d5a70;margin-top:.3rem}
+.hb{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.1rem 0 .5rem}.hb .b{font-size:1.1rem;padding:.7rem 1.1rem}
+.main.mis{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,460px);gap:.7rem}
+.sim{position:relative;display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:1.2rem;box-shadow:0 6px 20px #2a1a5a22;overflow:hidden}
+.sim.dark{background:#0b0d12}
+.mt{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem 0}.mt .mn{background:var(--sun);color:#3b2a00;border-radius:999px;padding:.2rem .8rem;font-weight:900}.mt h2{font-size:clamp(1.2rem,2.2vw,1.8rem);font-weight:900;color:#3a1878;line-height:1}.mt h2 .vi{font-size:.55em}.sim.dark .mt h2{color:#fff}
+.sbar{display:flex;align-items:center;gap:.3rem;padding:.5rem .8rem;flex-wrap:wrap}.sb{display:flex;align-items:center;gap:.35rem;background:#efeaff;border-radius:999px;padding:.3rem .8rem;font-weight:900;color:#5b2a9e;line-height:1}.sb i{font-style:normal}.sb .vi{display:none}
+.sb.on{background:var(--pur2);color:#fff;box-shadow:0 0 0 3px #d9c4f7}.sb.past{background:#d3f0da;color:#1d6b2c}.ar{color:#b9a9e0;font-weight:900}
+.sim.dark .sb{background:#ffffff1c;color:#e9e3ff}.sim.dark .sb.on{background:var(--pur2);color:#fff}.sim.dark .sb.past{background:#2f9e4466;color:#d3f0da}
+.cv{position:relative;flex:1;min-height:0}.cv>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0 .5rem .5rem}
+.tcol{display:flex;flex-direction:column;min-height:0;background:#f6f4fc;border-radius:.9rem;overflow:hidden}
+.tcol h5{font-size:.95rem;font-weight:900;color:#3a1878;padding:.4rem .6rem;background:#ece6fb}.tcol h5 .vi{display:inline;margin-left:.3rem;font-size:.8em}
+.tcol canvas{flex:1;min-height:0;width:100%;touch-action:none}
+.tbtn{display:flex;gap:.3rem;flex-wrap:wrap;padding:.4rem;justify-content:center}.tbtn .vi{display:none}
+.side{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.6rem}
+.card{background:#fff;border-radius:1rem;padding:.75rem .9rem;box-shadow:0 4px 14px #2a1a5a18}
+.qh{margin:.2rem 0 .45rem}.qh h4{font-size:clamp(1rem,1.3vw,1.18rem);font-weight:900;line-height:1.2;margin-top:.3rem}.qh h4 .vi{font-size:.8em}
+.qh+.chs{margin-bottom:.4rem}.card .qh:not(:first-child){margin-top:.8rem;padding-top:.6rem;border-top:1px dashed #e0d8f5}
+.ws{display:inline-block;background:#fff3bf;color:#7a5200;border:1.5px solid #f2c94c;border-radius:999px;padding:.08rem .6rem;font-weight:900;font-size:.82rem}
+.chs{display:flex;flex-direction:column;gap:.35rem}
+.ch{display:flex;align-items:center;gap:.55rem;text-align:left;background:#f6f3ff;border:2.5px solid #e3dbf7;border-radius:.75rem;padding:.4rem .6rem;font-weight:800;line-height:1.15}
+.ch b{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#d9c9f7;color:#3a1878}.ch .vi{font-size:.8em}
+.ch.pick{border-color:#7c3fd0;background:#ece3ff}.ch.pick b{background:#7c3fd0;color:#fff}
+.ch.right{border-color:#2f9e44;background:#e6f7ea}.ch.right b{background:#2f9e44;color:#fff}.ch.wrong{border-color:#e03131;background:#fff0f0}.ch.wrong b{background:#e03131;color:#fff}
+.fb{margin-top:.4rem;font-weight:900;border-radius:.6rem;padding:.35rem .6rem;line-height:1.2}.fb.ok{background:#e6f7ea;color:#1d6b2c}.fb.no{background:#fff0f0;color:#b02525}.fb.pr{background:#fff8dc;color:#7a5200}.fb .vi{font-size:.8em}
+.sq{font-weight:800;margin:.55rem 0 .3rem}.sq .vi{font-size:.85em}
+.clue{font-weight:900;font-size:1.2rem;background:#fff8dc;border-radius:.7rem;padding:.5rem .7rem;margin-bottom:.5rem}.clue .vi{font-size:.75em}
+.stc{margin-top:.6rem;background:#f1f6ff;border:2px solid #cfe0fa;border-radius:.8rem;padding:.6rem .7rem}.stc h4{font-weight:900;color:#1450a0;letter-spacing:.04em}.stc h4 .vi{font-size:.8em}.stc p{font-weight:800;margin:.2rem 0 .5rem}.stc p .vi{font-size:.85em}
+.meter{display:flex;align-items:center;gap:.5rem;font-weight:900;flex-wrap:wrap}.meter span .vi,.meter b .vi{display:inline;margin-left:.25rem}.bars{display:flex;gap:.2rem}.bars i{width:1.6rem;height:.9rem;border-radius:.25rem;background:#dfe5ef}.bars i.on{background:linear-gradient(#ffb347,#e8590c)}
+.stc small{display:block;margin-top:.45rem;color:#6b6a80;font-weight:700;font-size:.8rem}.stc small .vi{font-size:.95em}
+.tip{background:#eef9f0;border:2px solid #b8e3c2;font-weight:800;line-height:1.3}.tip ol{margin:.4rem 0 0 1.3rem}.tip .vi{font-size:.85em}
+.look{margin-left:1.2rem;font-weight:800;line-height:1.3}.look li{margin:.3rem 0}.look .vi{font-size:.85em}
+table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}table.obs td,table.obs th{border:1px solid #ddd3f3;padding:.3rem;text-align:center}table.obs th{background:#f3eefe}table.obs td:first-child{background:#fff6c8;text-align:left}table.obs .vi{font-size:.8em}
+.big{font-weight:900;color:#e8590c;font-size:1.3rem;margin-bottom:.3rem}.big .vi{font-size:.7em}
+.nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.2rem}.nav .b{font-size:1.05rem}
+.cele{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#1c1040cc;overflow:hidden}
+.cb,.cert{background:#fff;border-radius:1.4rem;padding:1.4rem 2rem;text-align:center;box-shadow:0 20px 50px #0006;max-width:min(720px,92%)}
+.cb .big{font-size:4rem}.cb h2{font-size:2.2rem;font-weight:900;color:#3a1878}.cb h2 .vi{font-size:.5em}.cb p{font-weight:900;font-size:1.3rem;margin:.4rem 0 .8rem}
+.cert{border:10px double #7c3fd0}.cert .seal{font-size:3.4rem}.cert small{letter-spacing:.2em;font-weight:900;color:#7c3fd0}.cert h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:#3a1878;line-height:1}.cert h2 .vi{font-size:.45em}.cert p{font-weight:800;margin:.4rem 0}.cert p .vi{font-size:.85em}
+.cert input{font:inherit;font-weight:900;font-size:1.6rem;text-align:center;border:0;border-bottom:3px solid #b9a9e0;width:80%;padding:.2rem;color:#1c1840;outline:none;background:#faf8ff}
+.cert .sc{font-size:2rem;font-weight:900;color:#7a5200;margin:.3rem 0}.cert .mrow{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;font-weight:800;margin-bottom:.4rem}.cert .dt{color:#6b6a80}
+.conf{position:absolute;top:-3rem;font-size:2rem;animation:fall 3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:900px){.main.mis{grid-template-columns:1fr;grid-template-rows:minmax(380px,1fr) auto}.mg{grid-template-columns:1fr}}
+.stag{display:inline-block;border-radius:999px;padding:.08rem .6rem;font-weight:900;font-size:.8rem;letter-spacing:.04em;margin-right:.2rem;color:#1b1b2b}.stag.g{background:#ffe066}.stag.t{background:#b2f2bb}.stag.l{background:#a5d8ff}.stag.e{background:#d0bfff}
+.bank{background:#fff8dc;border:1.5px solid #f2c94c;border-radius:.6rem;padding:.35rem .55rem;font-weight:800;font-size:.85rem;margin:.2rem 0 .5rem;line-height:1.4}
+.sb .vi{display:none}.top{background:linear-gradient(90deg,#1c2440,#5f3dc4 55%,#f08c00)}
+.cvw{position:relative;flex:1;min-height:0}.cvw canvas{position:absolute;inset:0;width:100%;height:100%}
+.qq{font-weight:900;font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.2;margin:.3rem 0 .5rem}.qq .vi{font-size:.75em}
+.ch b{width:2.3rem;height:2.3rem;font-size:1.4rem;background:#fff3bf}.ch{font-size:1.1rem;padding:.55rem .7rem}
+.chs.two{display:grid;grid-template-columns:1fr 1fr}
+.showf{background:#fff3bf;border:2px dashed #f2c94c;border-radius:.7rem;padding:.4rem .6rem;font-weight:900;color:#7a5200;margin-bottom:.3rem}.showf .vi{font-size:.8em}
+.ctl{display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap}.ctl>span{font-weight:900;min-width:6.5rem;font-size:1.1rem}.ctl>span .vi{font-size:.75em}
+.t{background:#f1f3f5;border:2.5px solid #dee2e6;border-radius:.8rem;padding:.45rem .9rem;font-weight:900;font-size:1.1rem;line-height:1.05}.t .vi{font-size:.72em}.t.on{background:#ffd23f;border-color:#f08c00;color:#3b2a00}
+.tasks{display:flex;flex-direction:column;gap:.3rem}.tk{display:flex;align-items:center;gap:.5rem;font-weight:800;padding:.35rem .5rem;border-radius:.6rem;background:#f8f9fa;line-height:1.15}.tk .vi{font-size:.8em}.tk b{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#dee2e6}.tk.cur{background:#fff3bf;border:2px solid #f2c94c}.tk.cur b{background:#f08c00;color:#fff}.tk.done{color:#2b7a3b}.tk.done b{background:#2f9e44;color:#fff}
+.now{margin-top:.6rem;border-top:2px dashed #e9ecef;padding-top:.5rem}
+.big{margin-top:.6rem;background:#e6f7ea;border:2px solid #69c07c;border-radius:.8rem;padding:.6rem .8rem;font-weight:900;font-size:1.25rem;color:#1d5c2c;line-height:1.2}.big .vi{font-size:.75em}
+.chal{background:linear-gradient(90deg,#fff3bf,#ffe8cc);border:2px solid #f2c94c;font-weight:900;font-size:1.1rem;line-height:1.25}.chal .vi{font-size:.8em}
+.dots{display:flex;justify-content:space-between;align-items:center;margin:.4rem .6rem 0;position:relative}.dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:linear-gradient(90deg,#ffd43b,#212529);border-radius:2px}.dots i{position:relative;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;border:3px solid #868e96}.dots i.on{background:#ffd23f;border-color:#f08c00;transform:scale(1.35)}
+.ends{display:flex;justify-content:space-between;font-weight:900;font-size:.9rem;margin-top:.3rem}.ends .vi{font-size:.8em}
+.note{text-align:center;color:#6b6a80;font-weight:700;margin-top:.6rem}.note .vi{font-size:.9em}
+.bigE{font-size:4rem}.shout{display:inline-block;margin:.6rem 0 .8rem;background:#ffd23f;color:#3b2a00;font-weight:900;font-size:1.4rem;padding:.5rem 1rem;border-radius:1rem}.shout .vi{font-size:.65em}
+#toast{position:absolute;left:50%;bottom:1.2rem;transform:translate(-50%,160%);background:#1c2440;color:#fff;font-weight:900;font-size:1.15rem;padding:.6rem 1.2rem;border-radius:999px;transition:transform .3s;z-index:40;text-align:center}#toast.on{transform:translate(-50%,0)}#toast.good{background:#2f9e44}#toast.bad{background:#e03131}
+.conf{z-index:35}</style><div class="wrap">
+<div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
+<div class="main" id="main"></div><div id="toast"></div><div style="display:none"><canvas id="cv"></canvas></div>
+</div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{opacity:.4;cursor:default}
@@ -3084,6 +3179,7 @@ function go(id){
   if(id==='tdy'){document.body.dataset.lab='tdy';$('#topic').innerHTML='Dress the Teddy Bear<span class="vi inline"> · Mặc đồ cho Gấu bông</span>'}
   if(id==='mdet'){document.body.dataset.lab='mdet';$('#topic').innerHTML='Material Detective Challenge<span class="vi inline"> · Thử thách thám tử vật liệu</span>'}
   if(id==='exit6'){document.body.dataset.lab='exit6';$('#topic').innerHTML='Exit Ticket: Animal Life Cycles<span class="vi inline"> · Phiếu kiểm tra: Vòng đời động vật</span>'}
+  if(id==='ldl'){document.body.dataset.lab='ldl';$('#topic').innerHTML='Light Detective Virtual Lab<span class="vi inline"> · Thám tử ánh sáng</span>'}
   if(id==='alc'){document.body.dataset.lab='alc';$('#topic').innerHTML='Animal Life Cycle Adventure<span class="vi inline"> · Cuộc phiêu lưu vòng đời động vật</span>'}
   if(id==='bdet'){document.body.dataset.lab='bdet';$('#topic').innerHTML='Little Bird Detectives<span class="vi inline"> · Thám tử chim nhỏ</span>'}
   if(id==='birds'){document.body.dataset.lab='birds';$('#topic').innerHTML='Big eggs and small eggs<span class="vi inline"> · Trứng to và trứng nhỏ</span>'}
@@ -9895,6 +9991,178 @@ function printWS(){const w=window.open('','_blank');if(!w)return;
 function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on'))return;for(const v of VIEWS)if(use(v))v.draw();const tm=$('#tm');if(tm&&T%30===0){tm.textContent=timerTxt();tm.classList.toggle('late',Date.now()-G.t0>120000)}}
 function showWS(){const o=document.createElement('div');o.className='wsv';o.innerHTML='<div class="bar"><h3>📄 '+bi('Pitch Detective Worksheet','Phiếu học tập')+'</h3><a class="dl" href="ptd/Pitch_Detective_Worksheet.pdf" download>⬇ '+bi('Download PDF','Tải PDF')+'</a><button id="wsP">🖨 '+bi('Print','In')+'</button><button id="wsX">✕ '+bi('Close','Đóng')+'</button></div><div class="pages">'+['ptd/ws1.webp','ptd/ws2.webp'].map(s=>'<img src="'+s+'" alt="Worksheet page">').join('')+'</div>';ROOT.querySelector('.wrap').appendChild(o);o.querySelector('#wsX').onclick=()=>o.remove();o.querySelector('#wsP').onclick=()=>printWS()}
 $('#wsTop').onclick=showWS;
+$('#homeB').onclick=()=>{G.v='home';save();render()};
+document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
+new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
+render();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ===== Light Detective Virtual Laboratory (Grade 1, light and dark) ===== */
+(()=>{const HOST=document.getElementById('ldlHost'),ROOT=HOST.attachShadow({mode:'open'});ROOT.appendChild(document.getElementById('ldlTpl').content.cloneNode(true));
+const $=s=>ROOT.querySelector(s),$$=s=>[...ROOT.querySelectorAll(s)];const SCR=document.getElementById('ldl');
+let VI=document.body.classList.contains('vi-on');
+const bi=(en,vi)=>en+(VI?'<span class="vi">'+vi+'</span>':'');const tx=(en,vi)=>VI?vi:en;
+const cv=$('#cv'),ctx=cv.getContext('2d');const DW=900,DH=500;let SC=1,OX=0,OY=0,DPR=1,T=0;
+const dk=document.createElement('canvas'),dx=dk.getContext('2d');
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);SC=Math.min(r.width/DW,r.height/DH);OX=(r.width-DW*SC)/2;OY=(r.height-DH*SC)/2;dk.width=cv.width;dk.height=cv.height}
+new ResizeObserver(fit).observe(cv);
+const LG=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+const RG=(c,x0,y0,r0,x1,y1,r1,st)=>{const g=c.createRadialGradient(x0,y0,r0,x1,y1,r1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function label(t,x,y,sz,col,al){ctx.font='900 '+sz+'px Nunito,"Segoe UI",sans-serif';ctx.fillStyle=col;ctx.textAlign=al||'center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+function pill(t,x,y,bg,fg,sz){ctx.font='900 '+(sz||18)+'px Nunito,"Segoe UI",sans-serif';const w=ctx.measureText(t).width+28;rr(ctx,x-w/2,y-18,w,36,18);ctx.fillStyle=bg;ctx.fill();label(t,x,y+1,sz||18,fg)}
+/* darkness layer: fill, then cut light holes with destination-out */
+function darkBegin(a,col){dx.setTransform(1,0,0,1,0,0);dx.clearRect(0,0,dk.width,dk.height);dx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);dx.globalCompositeOperation='source-over';dx.fillStyle=col||'rgba(5,10,30,'+a+')';dx.fillRect(-400,-400,1800,1400);dx.globalCompositeOperation='destination-out'}
+function darkEnd(){dx.globalCompositeOperation='source-over';ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(dk,0,0);ctx.restore()}
+/* ---------- sound ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,type,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const T0=a.currentTime+t;g.gain.setValueAtTime(0,T0);g.gain.linearRampToValueAtTime(v||.15,T0+.01);g.gain.exponentialRampToValueAtTime(.001,T0+d);o.connect(g);g.connect(a.destination);o.start(T0);o.stop(T0+d+.05)}
+const SFX={click:()=>tone(900,0,.06,'square',.05),good:()=>{tone(660,0,.15,'triangle',.18);tone(880,.12,.25,'triangle',.18)},bad:()=>tone(200,0,.25,'square',.05),fan:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.18))}};
+/* ---------- state ---------- */
+const G={v:'home',step:0,stars:0,done:[0,0,0],ans:{}};
+function save(){try{localStorage.setItem('ldl-state',JSON.stringify(G))}catch(_){}}
+try{const s=JSON.parse(localStorage.getItem('ldl-state')||'null');if(s&&s.done)Object.assign(G,s)}catch(_){}
+let TT=null;function toast(m,k){const e=$('#toast');e.innerHTML=m;e.className='on '+(k||'');clearTimeout(TT);TT=setTimeout(()=>e.className='',2400)}
+function confetti(n){const w=$('.wrap');for(let i=0;i<(n||24);i++){const s=document.createElement('div');s.className='conf';s.textContent=['☀️','⭐','💡','✨'][i%4];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.6+'s';w.appendChild(s);setTimeout(()=>s.remove(),3500)}}
+/* ========== Mission 1: Classroom Controller ========== */
+const CL={cur:false,lamp:true,co:0,lo:1,dark:.3,task:0,
+ level(){return (this.cur?1:0)+(this.lamp?1:0)},
+ word(){const l=this.level();return l===2?['Bright classroom','Lớp học sáng']:l===1?['Dim classroom','Lớp học hơi tối']:['Dark classroom','Lớp học tối']},
+ draw(){T++;this.co+=((this.cur?1:0)-this.co)*.08;this.lo+=((this.lamp?1:0)-this.lo)*.15;const L=this.co+this.lo;this.dark+=((L>=1.95?0:L>=.95?(this.cur?.3:.42):.82)-this.dark)*.08;
+  // wall and floor
+  ctx.fillStyle=LG(ctx,0,0,0,330,[[0,'#f6e7c8'],[1,'#ecd6ab']]);ctx.fillRect(-300,-300,1500,630);ctx.fillStyle=LG(ctx,0,330,0,520,[[0,'#c99a62'],[1,'#9c6f3e']]);ctx.fillRect(-300,330,1500,400);
+  ctx.strokeStyle='rgba(90,60,30,.25)';for(let x=-300;x<1200;x+=60){ctx.beginPath();ctx.moveTo(x,330);ctx.lineTo(x-80,520);ctx.stroke()}ctx.fillStyle='#8a6a45';ctx.fillRect(-300,326,1500,8);
+  // ceiling lamps
+  for(const lx of[250,600]){ctx.fillStyle='#d9dde3';ctx.fillRect(lx-70,0,140,14);const on=this.lo;ctx.fillStyle='rgba(255,252,225,'+(.35+.65*on)+')';rr(ctx,lx-64,14,128,12,4);ctx.fill();if(on>.05){ctx.save();ctx.globalAlpha=on*.45;ctx.fillStyle=LG(ctx,0,26,0,330,[[0,'rgba(255,250,210,.9)'],[1,'rgba(255,250,210,0)']]);ctx.beginPath();ctx.moveTo(lx-64,26);ctx.lineTo(lx+64,26);ctx.lineTo(lx+170,330);ctx.lineTo(lx-170,330);ctx.fill();ctx.restore()}}
+  // window with sky, sun, tree
+  const wx=60,wy=70,ww=230,wh=200;ctx.fillStyle=LG(ctx,0,wy,0,wy+wh,[[0,'#6ec2ff'],[1,'#c8ecff']]);ctx.fillRect(wx,wy,ww,wh);ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(wx+170,wy+50,26,0,7);ctx.fill();ctx.fillStyle='rgba(255,212,59,.3)';ctx.beginPath();ctx.arc(wx+170,wy+50,40,0,7);ctx.fill();
+  ctx.fillStyle='#69b34c';ctx.fillRect(wx,wy+150,ww,50);ctx.fillStyle='#2f8a3c';ctx.beginPath();ctx.arc(wx+60,wy+120,38,0,7);ctx.arc(wx+90,wy+100,32,0,7);ctx.fill();ctx.fillStyle='#7a4f26';ctx.fillRect(wx+70,wy+140,12,30);
+  ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.strokeRect(wx,wy,ww,wh);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(wx+ww/2,wy);ctx.lineTo(wx+ww/2,wy+wh);ctx.moveTo(wx,wy+wh/2);ctx.lineTo(wx+ww,wy+wh/2);ctx.stroke();
+  // sun rays into the room
+  if(this.co>.05){ctx.save();ctx.globalAlpha=.35*this.co;ctx.fillStyle=LG(ctx,wx,wy,wx+420,460,[[0,'rgba(255,240,170,.95)'],[1,'rgba(255,240,170,0)']]);ctx.beginPath();ctx.moveTo(wx+20,wy+10);ctx.lineTo(wx+ww,wy+10);ctx.lineTo(wx+ww+330,470);ctx.lineTo(wx+120,470);ctx.fill();ctx.restore()}
+  // curtains (closed amount = 1-co)
+  const cw=20+(ww/2+20)*(1-this.co);ctx.fillStyle='#c2255c';ctx.fillRect(wx-28,wy-22,ww+56,12);
+  for(const side of[0,1]){const x0=side?wx+ww+20-cw:wx-20;ctx.fillStyle=LG(ctx,x0,0,x0+cw,0,[[0,'#a61e4d'],[.5,'#e64980'],[1,'#a61e4d']]);ctx.beginPath();ctx.moveTo(x0,wy-12);ctx.lineTo(x0+cw,wy-12);ctx.lineTo(x0+cw+(side?-6:6),wy+wh+28);ctx.lineTo(x0,wy+wh+28);ctx.fill();ctx.strokeStyle='rgba(110,10,50,.35)';ctx.lineWidth=2;for(let k=1;k<5;k++){const xx=x0+cw*k/5;ctx.beginPath();ctx.moveTo(xx,wy-12);ctx.lineTo(xx,wy+wh+26);ctx.stroke()}}
+  // board, clock, shelf, plant
+  ctx.fillStyle='#2b6a4f';rr(ctx,390,80,330,150,6);ctx.fill();ctx.strokeStyle='#8a6a45';ctx.lineWidth=8;ctx.stroke();ctx.font='900 26px Nunito,sans-serif';ctx.fillStyle='#f1f3f5';ctx.textAlign='center';ctx.fillText('Light ☀️  Dark 🌙',555,140);ctx.font='700 18px Nunito,sans-serif';ctx.fillText(tx('Science','Khoa học'),555,180);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(800,90,26,0,7);ctx.fill();ctx.strokeStyle='#333';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(800,90);ctx.lineTo(800,72);ctx.moveTo(800,90);ctx.lineTo(814,96);ctx.stroke();
+  ctx.fillStyle='#a0703f';ctx.fillRect(760,180,120,150);ctx.fillStyle='#7a4f26';for(const y of[220,270])ctx.fillRect(760,y,120,6);['#e03131','#1c7ed6','#f59f00','#2f9e44','#7048e8'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(768+i*20,186+((i%2)*6),15,30-((i%2)*6))});
+  // desks and chairs
+  for(const[x,y,s] of[[220,380,1],[450,380,1],[680,380,1],[330,440,1.15],[580,440,1.15]]){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#4dabf7';rr(ctx,-30,-20,40,40,5);ctx.fill();ctx.fillStyle='#1971c2';ctx.fillRect(-26,20,4,30);ctx.fillRect(4,20,4,30);ctx.fillStyle='#d9a066';rr(ctx,-10,-6,110,16,4);ctx.fill();ctx.fillStyle='#9c6f3e';ctx.fillRect(0,10,6,40);ctx.fillRect(88,10,6,40);ctx.fillStyle='#fff';ctx.fillRect(30,-12,30,8);ctx.restore()}
+  // light switch
+  ctx.fillStyle='#fff';rr(ctx,345,250,26,40,5);ctx.fill();ctx.strokeStyle='#adb5bd';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=this.lamp?'#2f9e44':'#868e96';rr(ctx,352,this.lamp?256:272,12,12,3);ctx.fill();
+  // darkness
+  if(this.dark>.01){ctx.fillStyle='rgba(8,12,40,'+this.dark+')';ctx.fillRect(-300,-300,1500,1100)}
+  // light meter
+  const l=this.level();pill((l===2?'☀️ ':l===1?'⛅ ':'🌙 ')+tx(...this.word()),450,470,l===2?'#ffd23f':l===1?'#868e96':'#1c2440',l===2?'#3b2a00':'#fff',20);
+  for(let i=0;i<3;i++){ctx.fillStyle=i<l+1&&!(l===0&&i>0)?'#ffd23f':'rgba(255,255,255,.25)';rr(ctx,830+i*0,0,0,0,0)}
+  ctx.save();rr(ctx,810,300,60,150,12);ctx.fillStyle='rgba(255,255,255,.85)';ctx.fill();const h=[18,70,130][l];ctx.fillStyle=LG(ctx,0,440,0,310,[[0,'#ffd23f'],[1,'#fff3bf']]);rr(ctx,820,440-h,40,h,8);ctx.fill();ctx.restore();label(tx('light','ánh sáng'),840,290,14,this.dark>.4?'#fff':'#5c3d1e')}};
+const TASKS=[{en:'Open the curtains.',vi:'Mở rèm cửa.',ok:s=>s.cur,ch:'b'},{en:'Close the curtains.',vi:'Đóng rèm cửa.',ok:s=>!s.cur,ch:'d'},{en:'Switch off the lights.',vi:'Tắt đèn.',ok:s=>!s.lamp,ch:'d'},{en:'Make the classroom bright again.',vi:'Làm lớp học sáng trở lại.',ok:s=>s.cur&&s.lamp,ch:'b'}];
+function clAct(){const t=TASKS[CL.task];if(!t)return;if(G.ans['t'+CL.task+'p']===undefined){return}if(t.ok(CL)){const p=G.ans['t'+CL.task+'p'];G.ans['t'+CL.task+'done']=1;SFX.good();if(p===t.ch){G.stars++;toast('✅ '+tx('Your prediction was right! ⭐','Em dự đoán đúng! ⭐'),'good')}else toast('👀 '+tx('Look! The classroom is '+(t.ch==='b'?'brighter':'darker')+'.','Nhìn kìa! Lớp học '+(t.ch==='b'?'sáng hơn':'tối hơn')+'.'),'good');CL.task++;save();setTimeout(render,500)}}
+/* ========== Mission 2: Night Driver ========== */
+const ND={on:false,drive:false,x:0,cat:620,seen:false,
+ draw(){T++;if(this.drive){this.x+=this.on?3:1.2}const sx=this.x;
+  // night sky, moon, stars
+  ctx.fillStyle=LG(ctx,0,0,0,330,[[0,'#050a24'],[1,'#1b2a52']]);ctx.fillRect(-300,-300,1500,640);ctx.fillStyle='#fff';for(let i=0;i<40;i++){const x=(i*137)%900,y=(i*71)%200;ctx.globalAlpha=.4+.6*Math.abs(Math.sin(T*.03+i));ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1;
+  ctx.fillStyle='#fff7d6';ctx.beginPath();ctx.arc(780,70,26,0,7);ctx.fill();ctx.fillStyle='#1b2a52';ctx.beginPath();ctx.arc(792,62,24,0,7);ctx.fill();
+  // hills and trees (parallax)
+  ctx.fillStyle='#1d3b2a';ctx.beginPath();ctx.moveTo(-300,320);for(let x=-300;x<=1200;x+=40)ctx.lineTo(x,300-30*Math.sin((x+sx*.3)*.01));ctx.lineTo(1200,340);ctx.lineTo(-300,340);ctx.fill();
+  for(let k=-1;k<9;k++){const x=((k*140-sx*.8)%1260+1260)%1260-180;ctx.fillStyle='#2f6b3a';ctx.beginPath();ctx.moveTo(x,330);ctx.lineTo(x+30,230);ctx.lineTo(x+60,330);ctx.fill();ctx.fillStyle='#5a3a1c';ctx.fillRect(x+26,330,8,14)}
+  // road
+  ctx.fillStyle='#3d4148';ctx.fillRect(-300,340,1500,110);ctx.fillStyle='#5c6169';ctx.fillRect(-300,340,1500,6);ctx.fillStyle='#2d6a2f';ctx.fillRect(-300,450,1500,80);
+  ctx.fillStyle='#ffd43b';for(let k=-1;k<14;k++){const x=((k*90-sx*2)%1260+1260)%1260-180;ctx.fillRect(x,396,50,7)}
+  // sign and cat ahead
+  const sgX=((780-sx*2)%1400+1400)%1400-200;ctx.fillStyle='#868e96';ctx.fillRect(sgX,250,6,95);ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.moveTo(sgX+3,214);ctx.lineTo(sgX+38,262);ctx.lineTo(sgX-32,262);ctx.closePath();ctx.fill();ctx.strokeStyle='#e03131';ctx.lineWidth=4;ctx.stroke();label('!',sgX+3,246,26,'#1c2440');
+  const cx=this.cat-(this.drive?sx*0:0);ctx.font='46px serif';ctx.textAlign='center';ctx.fillText('🐈',cx+Math.sin(T*.05)*6,392);
+  // car
+  const cX=150,cY=372;ctx.save();ctx.translate(cX,cY);ctx.fillStyle='#e03131';rr(ctx,-90,-34,180,40,14);ctx.fill();ctx.beginPath();ctx.moveTo(-50,-34);ctx.lineTo(-30,-66);ctx.lineTo(40,-66);ctx.lineTo(62,-34);ctx.fill();ctx.fillStyle='#a5d8ff';ctx.beginPath();ctx.moveTo(-40,-36);ctx.lineTo(-26,-60);ctx.lineTo(6,-60);ctx.lineTo(6,-36);ctx.fill();ctx.beginPath();ctx.moveTo(12,-36);ctx.lineTo(12,-60);ctx.lineTo(36,-60);ctx.lineTo(52,-36);ctx.fill();
+  ctx.font='20px serif';ctx.fillText(this.on||!this.drive?'🙂':'😟',-14,-44);for(const wx of[-52,52]){ctx.fillStyle='#212529';ctx.beginPath();ctx.arc(wx,8,18,0,7);ctx.fill();ctx.fillStyle='#adb5bd';ctx.beginPath();ctx.arc(wx,8,7,0,7);ctx.fill()}
+  ctx.fillStyle=this.on?'#fff9db':'#868e96';rr(ctx,80,-26,12,12,4);ctx.fill();ctx.fillStyle='#c92a2a';rr(ctx,-92,-26,8,12,3);ctx.fill();ctx.restore();
+  // darkness with light holes
+  darkBegin(.9);dx.fillStyle=RG(dx,780,70,0,780,70,140,[[0,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]);dx.beginPath();dx.arc(780,70,140,0,7);dx.fill();
+  if(this.on){dx.fillStyle=LG(dx,240,0,900,0,[[0,'rgba(0,0,0,1)'],[.75,'rgba(0,0,0,.85)'],[1,'rgba(0,0,0,.2)']]);dx.beginPath();dx.moveTo(cX+92,cY-22);dx.lineTo(900,cY-150);dx.lineTo(900,cY+110);dx.lineTo(cX+92,cY-12);dx.closePath();dx.fill();dx.fillStyle=RG(dx,cX+92,cY-20,0,cX+92,cY-20,60,[[0,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']]);dx.beginPath();dx.arc(cX+92,cY-20,60,0,7);dx.fill()}
+  dx.fillStyle=RG(dx,cX,cY-20,0,cX,cY-20,120,[[0,'rgba(0,0,0,.5)'],[1,'rgba(0,0,0,0)']]);dx.beginPath();dx.arc(cX,cY-20,120,0,7);dx.fill();darkEnd();
+  if(this.on){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=LG(ctx,240,0,900,0,[[0,'rgba(255,245,200,.35)'],[1,'rgba(255,245,200,0)']]);ctx.beginPath();ctx.moveTo(cX+92,cY-22);ctx.lineTo(900,cY-150);ctx.lineTo(900,cY+110);ctx.lineTo(cX+92,cY-12);ctx.fill();ctx.restore()}
+  if(this.on&&!this.seen){this.seen=true;setTimeout(()=>toast('🐈 '+tx('Now the driver can see the cat and the road!','Bây giờ tài xế đã nhìn thấy con mèo và con đường!'),'good'),400)}
+  pill(this.on?'💡 '+tx('The road is bright. The driver can see!','Con đường sáng. Tài xế nhìn thấy rồi!'):'🌙 '+tx('The road is dark.','Con đường tối.'),450,470,this.on?'#ffd23f':'#1c2440',this.on?'#3b2a00':'#fff',19);
+  if(this.drive&&!this.on)label('😟 '+tx('I can’t see the road!','Tôi không nhìn thấy đường!'),150,240,18,'#fff')}};
+/* ========== Mission 3: Cave Explorer ========== */
+const CV={pos:0,px:0,
+ draw(){T++;const target=this.pos*420;this.px+=(target-this.px)*.07;const cam=Math.max(0,Math.min(1900-900,this.px-260));
+  ctx.save();ctx.translate(-cam,0);
+  // outside: sky and grass
+  ctx.fillStyle=LG(ctx,0,0,0,400,[[0,'#74c0fc'],[1,'#d0ebff']]);ctx.fillRect(-300,-300,700,900);ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.arc(60,70,30,0,7);ctx.fill();ctx.fillStyle='#69b34c';ctx.fillRect(-300,380,600,200);
+  // cave rock body
+  ctx.fillStyle=LG(ctx,0,0,1900,0,[[0,'#8c7a68'],[1,'#3d342c']]);ctx.beginPath();ctx.moveTo(150,480);ctx.bezierCurveTo(150,200,230,40,420,-20);ctx.lineTo(420,-300);ctx.lineTo(2100,-300);ctx.lineTo(2100,600);ctx.lineTo(150,600);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(40,30,20,.35)';ctx.lineWidth=3;for(let k=0;k<12;k++){ctx.beginPath();ctx.moveTo(240+k*140,40+(k%3)*20);ctx.lineTo(300+k*140,70+(k%3)*20);ctx.stroke()}ctx.fillStyle='#4f8a3a';ctx.beginPath();ctx.ellipse(250,20,90,26,-.6,0,7);ctx.fill();
+  // tunnel inside
+  ctx.fillStyle=LG(ctx,200,0,1900,0,[[0,'#a39282'],[.4,'#6e6052'],[1,'#2a241f']]);ctx.beginPath();ctx.moveTo(200,380);ctx.bezierCurveTo(200,120,320,90,420,100);for(let x=420;x<=1900;x+=60)ctx.lineTo(x,110+18*Math.sin(x*.02));ctx.lineTo(1900,410);for(let x=1900;x>=200;x-=60)ctx.lineTo(x,410+10*Math.sin(x*.03));ctx.closePath();ctx.fill();
+  // stalactites, rocks, puddle, bats
+  ctx.fillStyle='#5a4d40';for(let x=460;x<1880;x+=90){const h=26+((x*7)%40);ctx.beginPath();ctx.moveTo(x-12,112);ctx.lineTo(x,112+h);ctx.lineTo(x+12,112);ctx.fill()}
+  for(let x=520;x<1880;x+=170){ctx.fillStyle='#4a3f35';ctx.beginPath();ctx.ellipse(x,400,40,16,0,Math.PI,0);ctx.fill()}
+  ctx.fillStyle='rgba(120,170,200,.5)';ctx.beginPath();ctx.ellipse(1250,412,70,8,0,0,7);ctx.fill();
+  ctx.font='30px serif';ctx.textAlign='center';for(const bx of[1480,1640,1760])ctx.fillText('🦇',bx+Math.sin(T*.08+bx)*8,150+Math.sin(T*.05+bx)*6);
+  // explorer
+  const ex=this.px+120;ctx.font='70px serif';ctx.fillText('🧒',ex,370+Math.abs(Math.sin(T*.15))*(Math.abs(target-this.px)>3?6:0));
+  // darkness increases with depth
+  ctx.fillStyle=LG(ctx,260,0,1880,0,[[0,'rgba(0,0,8,0)'],[.25,'rgba(0,0,8,.35)'],[.55,'rgba(0,0,8,.7)'],[.8,'rgba(0,0,8,.9)'],[1,'rgba(0,0,8,.97)']]);ctx.fillRect(260,-300,1700,900);
+  ctx.save();ctx.globalAlpha=.3*Math.min(1,this.px/1680);ctx.font='70px serif';ctx.fillText('🧒',ex,370);ctx.restore();
+  // entrance light spilling in
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=LG(ctx,200,0,700,0,[[0,'rgba(255,240,190,.25)'],[1,'rgba(255,240,190,0)']]);ctx.beginPath();ctx.moveTo(212,260);ctx.quadraticCurveTo(300,120,420,105);ctx.lineTo(700,170);ctx.lineTo(700,410);ctx.lineTo(205,405);ctx.fill();ctx.restore();
+  // position markers on the ground
+  for(let i=0;i<5;i++){const x=i*420+120;ctx.fillStyle=i===this.pos?'#ffd23f':'rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(x,440,8,0,7);ctx.fill()}
+  ctx.restore();
+  // light meter
+  const lv=[1,.7,.4,.15,.03][this.pos];ctx.save();rr(ctx,20,20,300,46,23);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fill();rr(ctx,96,32,210,22,11);ctx.fillStyle='#343a40';ctx.fill();rr(ctx,96,32,Math.max(14,210*lv),22,11);ctx.fillStyle=LG(ctx,96,0,306,0,[[0,'#ffd43b'],[1,'#fff3bf']]);ctx.fill();ctx.restore();label(tx('Light','Sáng'),58,43,16,'#3b2a00');
+  const W=[['Cave entrance','Cửa hang'],['A little inside','Vào trong một chút'],['Middle of the cave','Giữa hang'],['Deep inside','Sâu bên trong'],['The deepest place','Nơi sâu nhất']][this.pos];
+  pill('📍 '+tx(W[0],W[1]),450,470,this.pos<2?'#ffd23f':'#1c2440',this.pos<2?'#3b2a00':'#fff',19)}};
+/* ---------- missions ---------- */
+const STEPN=[['Predict','Dự đoán','🤔'],['Test','Thử nghiệm','🧪'],['Observe','Quan sát','👀'],['Explain','Giải thích','💡']];
+const MIS=[{en:'Classroom Controller',vi:'Điều khiển lớp học',img:'ldl/m1.webp',c:'#f08c00'},{en:'Night Driver',vi:'Tài xế ban đêm',img:'ldl/m2.webp',c:'#1c7ed6'},{en:'Cave Explorer',vi:'Nhà thám hiểm hang động',img:'ldl/m3.webp',c:'#5f3dc4'}];
+function choice(key,opts,correct){const a=G.ans[key],pk=G.ans[key+'_c'];
+ return '<div class="chs">'+opts.map((o,i)=>{let cls='';if(a!==undefined){if(correct===null)cls=pk===i?' pick':'';else if(pk===i)cls=i===correct?' right':' wrong'}return '<button class="ch'+cls+'" data-q="'+key+'" data-i="'+i+'" data-c="'+(correct===null?'':correct)+'"><b>'+o[2]+'</b><span>'+bi(o[0],o[1])+'</span></button>'}).join('')+'</div>'+
+  (a!==undefined&&correct!==null?(pk===correct?'<div class="fb ok">✅ '+bi('Yes! Well done!','Đúng rồi! Giỏi lắm!')+(a?' ⭐':'')+'</div>':'<div class="fb no">❌ '+bi('Not yet. Look again!','Chưa đúng. Nhìn lại nhé!')+'</div>'):'')+(a!==undefined&&correct===null?'<div class="fb pr">✋ '+bi('Good guess! Now let’s test it.','Đoán hay! Bây giờ thử nhé.')+'</div>':'')}
+const Q=(en,vi)=>'<h4 class="qq">'+bi(en,vi)+'</h4>';
+const show=(en,vi)=>'<div class="showf">✋ '+bi(en,vi)+'</div>';
+const BD=[['Brighter','Sáng hơn','☀️'],['Darker','Tối hơn','🌙']];
+function m1(){const s=G.step;const ctl='<div class="card"><div class="ctl"><span>🪟 '+bi('Curtains','Rèm cửa')+'</span><button class="t'+(CL.cur?' on':'')+'" data-cur="1">'+bi('Open','Mở')+'</button><button class="t'+(!CL.cur?' on':'')+'" data-cur="0">'+bi('Closed','Đóng')+'</button></div><div class="ctl"><span>💡 '+bi('Lights','Đèn')+'</span><button class="t'+(CL.lamp?' on':'')+'" data-lamp="1">'+bi('On','Bật')+'</button><button class="t'+(!CL.lamp?' on':'')+'" data-lamp="0">'+bi('Off','Tắt')+'</button></div><button class="b" id="rs1">↺ '+bi('Reset','Làm lại')+'</button></div>';
+ if(s===0)return '<div class="card">'+show('Show your answer with your hands!','Giơ tay trả lời nhé!')+Q('We close the curtains and switch off the lights. The classroom will be…','Chúng ta đóng rèm và tắt đèn. Lớp học sẽ…')+choice('m1p',[['bright','sáng','☀️'],['dark','tối','🌙']],null)+'</div>';
+ if(s===1){const t=TASKS[CL.task];let h=ctl+'<div class="card"><div class="tasks">'+TASKS.map((x,i)=>'<div class="tk'+(i<CL.task?' done':i===CL.task?' cur':'')+'"><b>'+(i<CL.task?'✓':i+1)+'</b>'+bi(x.en,x.vi)+'</div>').join('')+'</div>';
+  if(t){const pk=G.ans['t'+CL.task+'p'];h+='<div class="now">'+(pk===undefined?Q('Task '+(CL.task+1)+': '+t.en+' Predict first! The classroom will be…','Nhiệm vụ '+(CL.task+1)+': '+t.vi+' Dự đoán trước! Lớp học sẽ…')+'<div class="chs two">'+BD.map((o,i)=>'<button class="ch" data-tp="'+(i?'d':'b')+'"><b>'+o[2]+'</b><span>'+bi(o[0],o[1])+'</span></button>').join('')+'</div>':'<div class="fb pr">'+bi('Your prediction: ','Dự đoán: ')+(pk==='b'?'☀️ '+tx('brighter','sáng hơn'):'🌙 '+tx('darker','tối hơn'))+'. '+bi('Now do it: '+t.en,'Bây giờ làm: '+t.vi)+'</div>')+'</div>'}
+  else h+='<div class="fb ok">🎉 '+bi('All 4 tasks done!','Hoàn thành cả 4 nhiệm vụ!')+'</div>';return h+'</div>'}
+ if(s===2)return ctl+'<div class="card">'+Q('When is the classroom DARKEST?','Khi nào lớp học TỐI NHẤT?')+choice('m1o',[['Curtains open, lights on','Mở rèm, bật đèn','☀️'],['Curtains closed, lights off','Đóng rèm, tắt đèn','🌙']],1)+'</div>';
+ return '<div class="card">'+Q('Less light makes the classroom…','Ít ánh sáng làm lớp học…')+choice('m1e',[['brighter','sáng hơn','☀️'],['darker','tối hơn','🌙']],1)+(G.ans.m1e_c===1?'<div class="big">'+bi('Less light makes the classroom darker.','Ít ánh sáng làm lớp học tối hơn.')+'</div>':'')+'</div>'}
+function m2(){const s=G.step;const ctl='<div class="card"><div class="ctl"><span>🚗 '+bi('Car lights','Đèn xe')+'</span><button class="t'+(!ND.on?' on':'')+'" data-car="0">'+bi('Off','Tắt')+'</button><button class="t'+(ND.on?' on':'')+'" data-car="1">'+bi('On','Bật')+'</button></div><button class="b" id="drv">'+(ND.drive?'⏸ '+bi('Stop the car','Dừng xe'):'▶ '+bi('Drive','Lái xe'))+'</button></div>';
+ if(s===0)return '<div class="card chal">🚗 '+bi('The driver cannot see the road clearly. Help the driver!','Tài xế không nhìn rõ đường. Hãy giúp tài xế!')+'</div><div class="card">'+show('Show your answer with your hands!','Giơ tay trả lời nhé!')+Q('What will help the driver see?','Điều gì sẽ giúp tài xế nhìn thấy?')+choice('m2p',[['The car lights','Đèn xe','💡'],['The radio','Cái đài','📻'],['The horn','Còi xe','📯']],null)+'</div>';
+ if(s===1)return ctl+'<div class="card tip">🧪 '+bi('Click Drive. Then switch ON the car lights. What can you see now?','Bấm Lái xe. Sau đó BẬT đèn xe. Bây giờ em nhìn thấy gì?')+'</div>';
+ if(s===2)return ctl+'<div class="card">'+Q('What can the driver see with the lights ON?','Khi BẬT đèn, tài xế nhìn thấy gì?')+choice('m2o',[['The road, the sign and a cat','Con đường, biển báo và con mèo','🐈'],['Nothing','Không thấy gì','⬛']],0)+'</div>';
+ return '<div class="card">'+Q('What helped the driver see?','Điều gì đã giúp tài xế nhìn thấy?')+choice('m2e',[['The car lights','Đèn xe','💡'],['The radio','Cái đài','📻'],['The horn','Còi xe','📯']],0)+(G.ans.m2e_c===0?'<div class="big">'+bi('Light helps us see in the dark.','Ánh sáng giúp chúng ta nhìn thấy trong bóng tối.')+'</div>':'')+'</div>'}
+function m3(){const s=G.step;const ctl='<div class="card"><div class="ctl"><button class="b" id="bk">◀ '+bi('Go back','Quay lại')+'</button><button class="b go" id="fw">'+bi('Go further','Đi sâu hơn')+' ▶</button></div><div class="dots">'+[0,1,2,3,4].map(i=>'<i class="'+(i===CV.pos?'on':'')+'"></i>').join('')+'</div><div class="ends"><span>'+bi('Cave entrance','Cửa hang')+'</span><span>'+bi('Deep inside','Sâu bên trong')+'</span></div></div>';
+ if(s===0)return '<div class="card">'+show('Show your answer with your hands!','Giơ tay trả lời nhé!')+Q('We go further into the cave. The light will be…','Chúng ta đi sâu vào hang. Ánh sáng sẽ…')+choice('m3p',[['more','nhiều hơn','☀️'],['less','ít hơn','🌙']],null)+'</div>';
+ if(s===1)return ctl+'<div class="card tip">🧪 '+bi('Click Go further. Walk all the way inside. Then go back to the entrance.','Bấm Đi sâu hơn. Đi vào tận bên trong. Sau đó quay lại cửa hang.')+'</div>';
+ if(s===2)return ctl+'<div class="card">'+Q('Is there more light at the entrance?','Ở cửa hang có nhiều ánh sáng hơn không?')+choice('m3o1',[['Yes','Có','👍'],['No','Không','👎']],0)+Q('What happens when we go further?','Điều gì xảy ra khi đi sâu hơn?')+choice('m3o2',[['It gets darker','Tối hơn','🌙'],['It gets brighter','Sáng hơn','☀️']],0)+Q('Where is the darkest place?','Nơi nào tối nhất?')+choice('m3o3',[['At the entrance','Ở cửa hang','🚪'],['Deep inside','Sâu bên trong','🦇']],1)+'</div>';
+ return '<div class="card">'+Q('The further we go inside the cave…','Càng đi sâu vào hang…')+choice('m3e',[['the darker it gets','càng tối','🌙'],['the brighter it gets','càng sáng','☀️']],0)+(G.ans.m3e_c===0?'<div class="big">'+bi('The further we go inside, the darker it gets.','Càng đi sâu vào trong, càng tối.')+'</div>':'')+'</div>'}
+function render(){$('#ttl').innerHTML=bi('Light Detective Virtual Laboratory','Phòng thí nghiệm ảo: Thám tử ánh sáng');$('#score').textContent='⭐ '+G.stars;$('#homeB').style.display=G.v==='home'?'none':'';const main=$('#main');
+ if(G.v==='home'){main.className='main home';main.innerHTML='<div class="hero"><h2>'+bi('LIGHT DETECTIVE<br>VIRTUAL LABORATORY!','PHÒNG THÍ NGHIỆM ẢO<br>THÁM TỬ ÁNH SÁNG!')+'</h2><div class="ptoe">'+STEPN.map(s=>'<span>'+s[2]+' '+(VI?s[1]:s[0]).toUpperCase()+'</span>').join('<b>•</b>')+'</div></div><div class="mg">'+MIS.map((m,i)=>'<button class="mc'+(G.done[i]?' done':'')+'" data-mis="'+i+'"><div class="pic"><img src="'+m.img+'" alt=""><span class="num" style="background:'+m.c+'">'+tx('MISSION ','NHIỆM VỤ ')+(i+1)+'</span><span class="ok">✓</span></div><div class="tx"><h3>'+bi(m.en,m.vi)+'</h3></div></button>').join('')+'</div><div class="hb"><button class="b" id="rsAll">↺ '+bi('Start a new class','Bắt đầu lớp mới')+'</button></div><p class="note">'+bi('These simulations are simple pictures for learning. They do not measure real light.','Các mô phỏng này là hình ảnh đơn giản để học. Chúng không đo ánh sáng thật.')+'</p>';
+  $$('[data-mis]').forEach(b=>b.onclick=()=>{G.v='m'+(+b.dataset.mis+1);G.step=0;$('#toast').className='';save();render()});$('#rsAll').onclick=()=>{G.stars=0;G.done=[0,0,0];G.ans={};resetAll();save();render()};return}
+ const mi=+G.v[1]-1,m=MIS[mi];main.className='main mis';
+ const bar='<div class="sbar">'+STEPN.map((s,i)=>'<button class="sb'+(G.step===i?' on':'')+(G.step>i?' past':'')+'" data-step="'+i+'"><i>'+s[2]+'</i>'+bi(s[0],s[1])+'</button>').join('<span class="ar">›</span>')+'</div>';
+ if(!main.querySelector('#cv')){main.innerHTML='<div class="sim"><div class="mt"><span class="mn" style="background:'+m.c+'">'+tx('MISSION ','NHIỆM VỤ ')+(mi+1)+'</span><h2 id="mh"></h2></div><div id="bar"></div><div class="cvw" id="cvw"></div></div><div class="side" id="side"></div>';$('#cvw').appendChild(cv);fit()}
+ $('#mh').innerHTML=bi(m.en,m.vi);ROOT.querySelector('.mn').style.background=m.c;ROOT.querySelector('.mn').textContent=tx('MISSION ','NHIỆM VỤ ')+(mi+1);$('#bar').innerHTML=bar;
+ $('#side').innerHTML=[m1,m2,m3][mi]()+'<div class="nav">'+(G.step>0?'<button class="b" data-step="'+(G.step-1)+'">‹ '+bi('Back','Quay lại')+'</button>':'<span></span>')+(G.step<3?'<button class="b go" data-step="'+(G.step+1)+'">'+bi('Next: '+STEPN[G.step+1][0],'Tiếp: '+STEPN[G.step+1][1])+' ›</button>':'<button class="b go" id="finM">🎉 '+bi('Finish mission','Hoàn thành')+'</button>')+'</div>';bind(mi)}
+function resetAll(){Object.assign(CL,{cur:false,lamp:true,task:0});Object.assign(ND,{on:false,drive:false,x:0,seen:false});CV.pos=0}
+function bind(mi){$$('[data-step]').forEach(b=>b.onclick=()=>{G.step=+b.dataset.step;save();render()});
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q,i=+b.dataset.i,c=b.dataset.c;if(c===''){G.ans[k]=1;G.ans[k+'_c']=i}else{const ok=i===+c;if(G.ans[k]===undefined){G.ans[k]=ok?1:0;if(ok)G.stars++}G.ans[k+'_c']=i;ok?SFX.good():SFX.bad();if(ok)confetti(10)}save();render()});
+ const f=$('#finM');if(f)f.onclick=()=>{G.done[mi]=1;G.v='home';save();cheer(mi);render()};
+ const on=(sel,fn)=>$$(sel).forEach(b=>b.onclick=()=>{SFX.click();fn(b);render()});
+ const needP=()=>{if(G.step===1&&TASKS[CL.task]&&G.ans['t'+CL.task+'p']===undefined){toast('✋ '+tx('Predict first!','Hãy dự đoán trước!'),'bad');SFX.bad();return true}return false};
+ on('[data-cur]',b=>{if(needP())return;CL.cur=b.dataset.cur==='1';clAct()});on('[data-lamp]',b=>{if(needP())return;CL.lamp=b.dataset.lamp==='1';clAct()});
+ on('[data-tp]',b=>{G.ans['t'+CL.task+'p']=b.dataset.tp;save()});
+ const r1=$('#rs1');if(r1)r1.onclick=()=>{Object.assign(CL,{cur:false,lamp:true,task:0});for(let i=0;i<4;i++){delete G.ans['t'+i+'p'];delete G.ans['t'+i+'done']}save();render()};
+ on('[data-car]',b=>{ND.on=b.dataset.car==='1';if(!ND.on)ND.seen=false});const d=$('#drv');if(d)d.onclick=()=>{ND.drive=!ND.drive;render()};
+ const bk=$('#bk'),fw=$('#fw');if(bk)bk.onclick=()=>{CV.pos=Math.max(0,CV.pos-1);render()};if(fw)fw.onclick=()=>{CV.pos=Math.min(4,CV.pos+1);if(CV.pos===4)toast('🦇 '+tx('This is the darkest place!','Đây là nơi tối nhất!'));render()}}
+function cheer(mi){SFX.fan();confetti(30);const o=document.createElement('div');o.className='cele';o.innerHTML='<div class="cb"><div class="bigE">🎉</div><h2>'+bi('Mission '+(mi+1)+' complete!','Hoàn thành nhiệm vụ '+(mi+1)+'!')+'</h2><div class="shout">📣 '+bi('Class cheer: "We are light detectives!"','Cả lớp cổ vũ: "Chúng ta là thám tử ánh sáng!"')+'</div><button class="b go">'+bi('Continue','Tiếp tục')+'</button></div>';$('.wrap').appendChild(o);o.querySelector('button').onclick=()=>o.remove()}
+function loop(){requestAnimationFrame(loop);if(!SCR.classList.contains('on')||G.v==='home')return;if(!cv.width)fit();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);[CL,ND,CV][+G.v[1]-1].draw()}
 $('#homeB').onclick=()=>{G.v='home';save();render()};
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
