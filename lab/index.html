@@ -257,8 +257,8 @@ body[data-xst=grip] .xs-grip,body[data-xst=leg] .xs-leg,body[data-xst=react] .xs
 .tabs button[data-go=race]{display:none}
 body[data-lab=matter] .tabs button[data-go=race]{display:inline-block}
 #drum{position:relative}
-#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#ldlHost,#bmlHost,#ptdHost,#et6Host,#et7Host,#et8Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
-body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=bml] #bar .tabs,body[data-lab=ldl] #bar .tabs,body[data-lab=ptd] #bar .tabs,body[data-lab=exit7] #bar .tabs,body[data-lab=exit8] #bar .tabs{display:none}
+#drumHost,#soundHost,#sdetHost,#etHost,#et2Host,#et3Host,#et4Host,#et5Host,#birdsHost,#bdetHost,#mdetHost,#tdyHost,#neutHost,#chemHost,#neu2Host,#alcHost,#ldlHost,#lrmHost,#bmlHost,#ptdHost,#et6Host,#et7Host,#et8Host,#ptcHost,#brwHost,#pdlHost{flex:1;min-width:0;display:flex}
+body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sdet] #bar .tabs,body[data-lab=exit] #bar .tabs,body[data-lab=exit2] #bar .tabs,body[data-lab=exit3] #bar .tabs,body[data-lab=exit4] #bar .tabs,body[data-lab=exit5] #bar .tabs,body[data-lab=birds] #bar .tabs,body[data-lab=bdet] #bar .tabs,body[data-lab=mdet] #bar .tabs,body[data-lab=tdy] #bar .tabs,body[data-lab=neut] #bar .tabs,body[data-lab=chem] #bar .tabs,body[data-lab=neu2] #bar .tabs,body[data-lab=alc] #bar .tabs,body[data-lab=exit6] #bar .tabs,body[data-lab=ptc] #bar .tabs,body[data-lab=brw] #bar .tabs,body[data-lab=pdl] #bar .tabs,body[data-lab=bml] #bar .tabs,body[data-lab=ldl] #bar .tabs,body[data-lab=lrm] #bar .tabs,body[data-lab=ptd] #bar .tabs,body[data-lab=exit7] #bar .tabs,body[data-lab=exit8] #bar .tabs{display:none}
 #race{gap:.8rem;padding:.8rem;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8f1f8,#f7fafc)}
 #rcMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;min-height:0}
 #rcSide{width:21rem;flex:none;background:#fff;border-radius:1.1rem;padding:.8rem;box-shadow:0 .15rem .5rem rgba(18,38,58,.08);display:flex;flex-direction:column;gap:.45rem;overflow:auto}
@@ -441,7 +441,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
       </div>
     </section>
     <section class="gsec" data-g="3">
-      <h2 class="gh"><span class="gb">Grade 3</span><span class="vi inline"> · Lớp 3</span><small>3 activities</small></h2>
+      <h2 class="gh"><span class="gb">Grade 3</span><span class="vi inline"> · Lớp 3</span><small>4 activities</small></h2>
       <div class="cards">
       <div class="card">
         <canvas id="thumb" width="600" height="340"></canvas>
@@ -460,6 +460,11 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
         <img class="thumb" src="ldl/thumb.webp" alt="">
         <h2>Light Detective Virtual Laboratory: light and dark<span class="vi">Phòng thí nghiệm ảo Thám tử ánh sáng: sáng và tối</span></h2>
         <button class="go" data-go="ldl">Start the lab ➜</button>
+      </div>
+      <div class="card">
+        <img class="thumb" src="lrm/thumb.webp" alt="">
+        <h2>Light Rescue Mission: group laptop activity (3 missions, 6 stars)<span class="vi">Nhiệm vụ giải cứu ánh sáng: hoạt động nhóm trên máy tính (3 nhiệm vụ, 6 sao)</span></h2>
+        <button class="go" data-go="lrm">Start the mission ➜</button>
       </div>
     </section>
     <section class="gsec" data-g="4">
@@ -828,6 +833,7 @@ body[data-lab=drum] #bar .tabs,body[data-lab=sound] #bar .tabs,body[data-lab=sde
   <section class="screen" id="birds"><div id="birdsHost"></div></section>
   <section class="screen" id="alc"><div id="alcHost"></div></section>
   <section class="screen" id="ldl"><div id="ldlHost"></div></section>
+  <section class="screen" id="lrm"><div id="lrmHost"></div></section>
   <section class="screen" id="ptc"><div id="ptcHost"></div></section>
   <section class="screen" id="brw"><div id="brwHost"></div></section>
   <section class="screen" id="pdl"><div id="pdlHost"></div></section>
@@ -2417,6 +2423,53 @@ table.obs{width:100%;border-collapse:collapse;font-weight:800;font-size:.9rem}ta
 <div class="top"><h1 id="ttl"></h1><button class="hbtn" id="homeB">🏠 Missions</button><span id="score"></span></div>
 <div class="main" id="main"></div><div id="toast"></div><div style="display:none"><canvas id="cv"></canvas></div>
 </div></template>
+<template id="lrmTpl"><style>:host{flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:#1c2440;background:#fff8e6;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.vi{display:block;font-weight:700;opacity:.72;font-size:.8em;font-style:italic}
+.wrap{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.top{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;background:linear-gradient(90deg,#1c2440,#3b2a7a 50%,#f08c00);color:#fff;box-shadow:0 3px 10px #0003;z-index:2}
+.top h1{font-size:1.2rem;font-weight:900;margin-right:auto;line-height:1.05}.top h1 .vi{font-size:.72em}
+#team{font-weight:900;background:#ffffff22;border-radius:999px;padding:.25rem .8rem}#team:empty{display:none}
+#stars{background:#fff;color:#7a5200;border-radius:999px;padding:.3rem .9rem;font-weight:900;font-size:1.1rem;box-shadow:inset 0 -3px 0 #f0c040}
+.hbtn{background:#ffffff24;border:2px solid #ffffff55;color:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:900}
+#main{flex:1;min-height:0;overflow:auto;padding:.7rem 1rem 1.2rem;background:radial-gradient(ellipse at 15% 0,#fffdf3 0,#fff8e6 50%,#ffefc7 100%)}
+.b{background:#fff;color:#3b2a7a;font-weight:900;padding:.55rem 1rem;border-radius:.8rem;box-shadow:0 3px 0 #e5d9b8;font-size:1.05rem;line-height:1.05}.b .vi{font-size:.72em}.b.go{background:#2f9e44;color:#fff;box-shadow:0 4px 0 #1d6b2c}.b.big{font-size:1.25rem;padding:.75rem 1.4rem}.b:active{transform:translateY(2px);box-shadow:none}
+.card{background:#fff;border-radius:1.2rem;padding:1rem 1.2rem;box-shadow:0 6px 20px #7a520018}
+.start{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;align-items:center}
+.hero{text-align:center}.logo{font-size:3.4rem;line-height:1}.hero h1{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:900;color:#3b2a7a;line-height:1;text-shadow:0 3px 0 #fff}.hero h1 .vi{font-size:.45em}
+.sub{margin-top:.4rem;font-weight:900;letter-spacing:.12em;color:#f08c00}.badge{display:inline-block;margin-top:.4rem;background:#ffd23f;color:#3b2a00;border-radius:999px;padding:.25rem 1rem;font-weight:900}
+.form{width:min(720px,100%);display:flex;flex-direction:column;gap:.6rem}.form h3{font-weight:900;color:#3b2a7a;font-size:1.3rem}.form h3 .vi{display:inline;margin-left:.3rem;font-size:.7em}
+.form input{font:inherit;font-weight:800;font-size:1.1rem;padding:.6rem .8rem;border:2.5px solid #e5d9b8;border-radius:.8rem;outline:none;width:100%}.form input:focus{border-color:#f08c00}
+.mems{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.hint{font-weight:800;color:#6b5a2e;line-height:1.3}.hint .vi{font-size:.85em}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;width:100%}.mini{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 4px 14px #7a520018;display:flex;flex-direction:column}.mini img{width:100%;height:110px;object-fit:cover}.mini b{padding:.4rem .6rem 0;font-weight:900}.mini span{padding:0 .6rem .4rem}
+.mh{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}.mn{background:#f08c00;color:#fff;border-radius:999px;padding:.25rem .9rem;font-weight:900}.mh h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;color:#3b2a7a;line-height:1;margin-right:auto}.mh h2 .vi{font-size:.55em}.ms{font-size:1.5rem}.ms i,.bigstars i,.tb i{font-style:normal;color:#d9c79a}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;background:#fff;border-radius:1.2rem;padding:.8rem;box-shadow:0 6px 20px #7a520018;margin-bottom:.8rem}
+.pimg img{width:100%;height:clamp(140px,30vh,300px);object-fit:cover;border-radius:.9rem;display:block}.ptx{display:flex;flex-direction:column;justify-content:center;gap:.3rem}.ptx p{font-weight:900;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.2;margin-bottom:.4rem}.ptx p .vi{font-size:.72em}
+.lab{display:inline-block;align-self:flex-start;border-radius:999px;padding:.1rem .7rem;font-weight:900;font-size:.85rem;letter-spacing:.06em;color:#fff}.lab.red{background:#e03131}.lab.grn{background:#2f9e44}
+.turn{background:#e7f5ff;border:2px dashed #74c0fc;border-radius:.9rem;padding:.45rem .8rem;font-weight:800;margin-bottom:.7rem}.turn b{color:#1864ab;font-size:1.1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pc{position:relative;background:#fff;border:4px solid #fff;border-radius:1rem;overflow:hidden;box-shadow:0 6px 16px #7a520022;display:flex;flex-direction:column;text-align:center;transition:transform .12s}.pc:hover:not(:disabled){transform:translateY(-3px)}
+.pc .im{height:clamp(110px,22vh,230px);overflow:hidden;background:#222}.pc.wide .im{height:clamp(110px,24vh,240px)}.pc.cave .im{height:clamp(90px,19vh,200px)}.pc .im img,.pc .im .svgc{width:100%;height:100%;object-fit:cover;display:block}
+.pc>span{padding:.45rem .4rem;font-weight:900;font-size:1.05rem;line-height:1.15}.pc>span .vi{font-size:.78em}.pc>span.big{font-size:1.8rem;padding:.2rem}
+.pc.sel{border-color:#f08c00;box-shadow:0 0 0 4px #ffd8a8,0 6px 16px #7a520022}.pc .tick{position:absolute;top:.4rem;right:.4rem;width:2rem;height:2rem;border-radius:50%;background:#f08c00;color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center}
+.pc.right{border-color:#2f9e44;box-shadow:0 0 0 4px #b2f2bb}.pc.wrong{border-color:#e03131;opacity:.7}.pc.dim{opacity:.45}.pc.used{opacity:.3}.pc.solo{max-width:560px;margin:0 auto .6rem}
+.act{display:flex;justify-content:center;align-items:center;gap:.8rem;margin-top:1rem}.cnt{font-weight:900;color:#6b5a2e;font-size:1.1rem}
+.done,.okline{margin-top:.9rem;background:#e6f7ea;border:2px solid #69c07c;border-radius:1rem;padding:.6rem .9rem;font-weight:900;font-size:1.15rem;color:#1d5c2c;line-height:1.25}.done .vi,.okline .vi{font-size:.8em}.okline{margin:0 0 .7rem}
+.sent{text-align:center;font-weight:900;font-size:clamp(1.3rem,2.4vw,1.9rem);margin:.6rem 0;line-height:1.3}.sent .vi{font-size:.6em}
+.blank{display:inline-block;min-width:6rem;border-bottom:4px solid #3b2a7a;color:#2f9e44}.blank.fill{background:#e6f7ea;border-radius:.4rem;padding:0 .4rem}
+.words{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}.wd{background:#fff;border:3px solid #e5d9b8;border-radius:1rem;padding:.6rem 1.4rem;font-weight:900;font-size:1.5rem;box-shadow:0 4px 0 #e5d9b8;line-height:1.05}.wd .vi{font-size:.55em}.wd.wrong{border-color:#e03131;opacity:.6}
+.mis3{background:#fff;border-radius:1rem;padding:.6rem .9rem;font-weight:900;font-size:1.2rem;margin-bottom:.7rem;box-shadow:0 4px 14px #7a520018}.mis3 .vi{font-size:.8em}
+.slots{display:flex;align-items:center;gap:.5rem;margin-top:1rem}.slots.small{margin:0 0 .6rem}.slot{flex:1;min-height:7rem;border:3px dashed #d9c79a;border-radius:1rem;background:#fffdf5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.4rem;cursor:pointer;position:relative}.slot small{font-weight:900;color:#6b5a2e}
+.slot.full{border:3px solid #f08c00;background:#fff}.slot .im{width:100%;height:clamp(60px,12vh,130px);border-radius:.6rem;overflow:hidden}.slot .im img{width:100%;height:100%;object-fit:cover}.slot b{font-size:1.4rem;font-weight:900}.slot .q{font-size:2.4rem;color:#d9c79a}.arr{font-style:normal;font-size:1.8rem;color:#f08c00;font-weight:900}
+.end{max-width:760px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5rem}.trophy{font-size:4.5rem;line-height:1}.end h1{font-size:2.6rem;font-weight:900;color:#3b2a7a;line-height:1}.end h1 .vi{font-size:.45em}
+.gname{font-size:1.8rem;font-weight:900;color:#f08c00}.mlist{font-weight:800;color:#6b5a2e}.bigstars{font-size:3rem;letter-spacing:.1em}.score{font-weight:900;font-size:1.4rem}
+.tb{border-collapse:collapse;background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 4px 14px #7a520018;font-weight:900;font-size:1.1rem}.tb td{padding:.45rem .9rem;border-bottom:1px solid #f3ead2;text-align:left}
+.learn{background:#fff;border-radius:1rem;padding:.7rem 1rem;text-align:left;box-shadow:0 4px 14px #7a520018;width:100%}.learn ul{margin:.3rem 0 0 1.2rem;font-weight:800;line-height:1.4}.learn .vi{font-size:.82em}
+.show{font-weight:900;font-size:1.2rem;color:#1864ab;background:#e7f5ff;border-radius:1rem;padding:.5rem 1rem}.show .vi{font-size:.75em}
+#toast{position:absolute;left:50%;bottom:1.2rem;transform:translate(-50%,180%);background:#1c2440;color:#fff;font-weight:900;font-size:1.15rem;padding:.6rem 1.2rem;border-radius:999px;transition:transform .3s;z-index:40;text-align:center;max-width:92%}#toast.on{transform:translate(-50%,0)}#toast.good{background:#2f9e44}#toast.bad{background:#e03131}
+.conf{position:absolute;top:-3rem;font-size:2rem;animation:fall 3s linear forwards;pointer-events:none;z-index:35}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.prob{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
+</style><div class="wrap"><div class="top"><h1 id="ttl"></h1><span id="team"></span><button class="hbtn" id="homeL">🏠</button><span id="stars"></span></div><div id="main"></div><div id="toast"></div></div></template>
 <template id="birdsTpl"><style>:host{--navy:#12306f;--ink:#12263a;--yel:#ffd23f;--red:#d7261e;--blue:#1d5fd6;--green:#24963f;flex:1;min-width:0;height:100%;display:flex;font-family:"Nunito","Baloo 2",ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#e9f1f8;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:disabled{opacity:.4;cursor:default}
@@ -3179,6 +3232,7 @@ function go(id){
   if(id==='tdy'){document.body.dataset.lab='tdy';$('#topic').innerHTML='Dress the Teddy Bear<span class="vi inline"> · Mặc đồ cho Gấu bông</span>'}
   if(id==='mdet'){document.body.dataset.lab='mdet';$('#topic').innerHTML='Material Detective Challenge<span class="vi inline"> · Thử thách thám tử vật liệu</span>'}
   if(id==='exit6'){document.body.dataset.lab='exit6';$('#topic').innerHTML='Exit Ticket: Animal Life Cycles<span class="vi inline"> · Phiếu kiểm tra: Vòng đời động vật</span>'}
+  if(id==='lrm'){document.body.dataset.lab='lrm';$('#topic').innerHTML='Light Rescue Mission<span class="vi inline"> · Giải cứu ánh sáng</span>'}
   if(id==='ldl'){document.body.dataset.lab='ldl';$('#topic').innerHTML='Light Detective Virtual Lab<span class="vi inline"> · Thám tử ánh sáng</span>'}
   if(id==='alc'){document.body.dataset.lab='alc';$('#topic').innerHTML='Animal Life Cycle Adventure<span class="vi inline"> · Cuộc phiêu lưu vòng đời động vật</span>'}
   if(id==='bdet'){document.body.dataset.lab='bdet';$('#topic').innerHTML='Little Bird Detectives<span class="vi inline"> · Thám tử chim nhỏ</span>'}
@@ -10167,6 +10221,98 @@ $('#homeB').onclick=()=>{G.v='home';save();render()};
 document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
 new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
 render();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* ===== Light Rescue Mission (Grade 3, group laptops) ===== */
+(()=>{const HOST=document.getElementById('lrmHost'),ROOT=HOST.attachShadow({mode:'open'});ROOT.appendChild(document.getElementById('lrmTpl').content.cloneNode(true));
+const $=s=>ROOT.querySelector(s),$$=s=>[...ROOT.querySelectorAll(s)];const SCR=document.getElementById('lrm');
+let VI=document.body.classList.contains('vi-on');
+const bi=(en,vi)=>en+(VI?'<span class="vi">'+vi+'</span>':'');const tx=(en,vi)=>VI?vi:en;
+const P='lrm/';
+/* drawn cards for the classroom lights */
+const LAMP=on=>'<svg viewBox="0 0 320 220" class="svgc"><rect width="320" height="220" fill="'+(on?'#f6e7c8':'#2a2f45')+'"/>'+(on?'<path d="M90 30 L230 30 L310 220 L10 220Z" fill="#fff6c2" opacity=".75"/>':'')+'<rect x="70" y="0" width="180" height="18" fill="#c9ced6"/><rect x="80" y="18" width="160" height="14" rx="5" fill="'+(on?'#fffbe6':'#5c6378')+'"/>'+(on?'<g stroke="#ffd43b" stroke-width="5" stroke-linecap="round"><path d="M60 50 l-20 14"/><path d="M260 50 l20 14"/><path d="M160 46 v22"/></g>':'')+
+ '<rect x="128" y="120" width="64" height="86" rx="10" fill="'+(on?'#fff':'#8a90a3')+'" stroke="#9aa0ad" stroke-width="4"/><rect x="146" y="'+(on?132:162)+'" width="28" height="32" rx="6" fill="'+(on?'#2f9e44':'#495057')+'"/><text x="160" y="'+(on?190:150)+'" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="'+(on?'#2f9e44':'#ced4da')+'">'+(on?'ON':'OFF')+'</text></svg>';
+const IMG=k=>'<img src="'+P+k+'.webp" alt="">';
+/* ---------- sound ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,type,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const T0=a.currentTime+t;g.gain.setValueAtTime(0,T0);g.gain.linearRampToValueAtTime(v||.15,T0+.01);g.gain.exponentialRampToValueAtTime(.001,T0+d);o.connect(g);g.connect(a.destination);o.start(T0);o.stop(T0+d+.05)}
+const SFX={pick:()=>tone(820,0,.06,'square',.05),good:()=>{tone(660,0,.15,'triangle',.18);tone(880,.12,.25,'triangle',.18)},bad:()=>tone(200,0,.25,'square',.05),fan:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.18))}};
+function confetti(n){const w=$('.wrap');for(let i=0;i<(n||24);i++){const s=document.createElement('div');s.className='conf';s.textContent=['⭐','💡','☀️','✨'][i%4];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*.6+'s';w.appendChild(s);setTimeout(()=>s.remove(),3500)}}
+/* ---------- state ---------- */
+const fresh=()=>({v:'start',group:'',mem:['','','',''],stars:[0,0,0],turn:0,m1:{sel:[],tries:0,done:0},m2:{pick:null,word:null,pDone:0,wDone:0,order:Math.random()<.5?['car_on','car_off']:['car_off','car_on']},m3:{slots:[],oDone:0,word:null,wDone:0,tries:0}});
+let G=fresh();
+function save(){try{localStorage.setItem('lrm-state',JSON.stringify(G))}catch(_){}}
+try{const s=JSON.parse(localStorage.getItem('lrm-state')||'null');if(s&&s.m1)G=s}catch(_){}
+const total=()=>G.stars.reduce((a,b)=>a+b,0);
+const names=()=>G.mem.map(s=>s.trim()).filter(Boolean);
+function turnName(){const n=names();return n.length?n[G.turn%n.length]:tx('Your team','Cả nhóm')}
+function nextTurn(){G.turn++}
+let TT=null;function toast(m,k){const e=$('#toast');e.innerHTML=m;e.className='on '+(k||'');clearTimeout(TT);TT=setTimeout(()=>e.className='',2400)}
+/* ---------- screens ---------- */
+const turnBox=()=>'<div class="turn">👉 <b>'+turnName()+'</b> '+tx('— your turn! Talk with your team first.','— đến lượt em! Hãy bàn với nhóm trước.')+'</div>';
+const probBox=(img,en,vi,men,mvi)=>'<div class="prob"><div class="pimg">'+img+'</div><div class="ptx"><div class="lab red">❗ '+tx('PROBLEM','VẤN ĐỀ')+'</div><p>'+bi(en,vi)+'</p><div class="lab grn">🎯 '+tx('MISSION','NHIỆM VỤ')+'</div><p>'+bi(men,mvi)+'</p></div></div>';
+function mHead(n){const M=[['Rescue the Classroom!','Giải cứu lớp học!'],['Help the Driver!','Giúp đỡ tài xế!'],['Find the Darkest Place!','Tìm nơi tối nhất!']][n-1];return '<div class="mh"><span class="mn">'+tx('MISSION ','NHIỆM VỤ ')+n+'</span><h2>'+bi(M[0],M[1])+'</h2><span class="ms">'+'⭐'.repeat(G.stars[n-1])+'<i>'+'☆'.repeat(2-G.stars[n-1])+'</i></span></div>'}
+function vStart(){return '<div class="start"><div class="hero"><div class="logo">🔦</div><h1>'+bi('LIGHT RESCUE MISSION!','NHIỆM VỤ GIẢI CỨU ÁNH SÁNG!')+'</h1><div class="sub">'+tx('WORK TOGETHER • FIND THE LIGHT!','CÙNG NHAU • TÌM ÁNH SÁNG!')+'</div><div class="badge">'+tx('3 Missions • 6 Stars','3 nhiệm vụ • 6 ngôi sao')+'</div></div>'+
+ '<div class="card form"><h3>👥 '+bi('Our team','Nhóm của chúng em')+'</h3><input id="gn" maxlength="24" placeholder="'+tx('Team name (e.g. Team 1)','Tên nhóm (ví dụ: Nhóm 1)')+'" value="'+esc(G.group)+'"><div class="mems">'+[0,1,2,3].map(i=>'<input class="mem" data-i="'+i+'" maxlength="16" placeholder="'+tx('Member ','Thành viên ')+(i+1)+(i===3?tx(' (optional)',' (không bắt buộc)'):'')+'" value="'+esc(G.mem[i])+'">').join('')+'</div>'+
+ '<p class="hint">'+bi('Everyone helps! The app will show whose turn it is. Point, choose and talk together.','Mọi người cùng giúp! Ứng dụng sẽ cho biết đến lượt ai. Cùng chỉ, chọn và nói với nhau.')+'</p><button class="b go big" id="go">🚀 '+bi('Start the mission','Bắt đầu nhiệm vụ')+'</button></div>'+
+ '<div class="row3">'+[['class_dark','Rescue the Classroom!','Giải cứu lớp học!'],['car_off','Help the Driver!','Giúp đỡ tài xế!'],['cave_deep','Find the Darkest Place!','Tìm nơi tối nhất!']].map((m,i)=>'<div class="mini"><img src="'+P+m[0]+'.webp" alt=""><b>'+(i+1)+'. '+tx(m[1],m[2])+'</b><span>⭐⭐</span></div>').join('')+'</div></div>'}
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const C1=[{k:'curt_open',en:'Open the curtains',vi:'Mở rèm cửa',ok:1},{k:'lamp_on',en:'Switch on the lights',vi:'Bật đèn',ok:1,svg:1},{k:'curt_closed',en:'Close the curtains',vi:'Đóng rèm cửa',ok:0},{k:'lamp_off',en:'Switch off the lights',vi:'Tắt đèn',ok:0,svg:1}];
+const ORD1=[2,0,3,1];
+function vM1(){const m=G.m1;let h=mHead(1)+probBox(IMG('class_dark'),'The classroom is too dark.','Lớp học quá tối.','Make it brighter. Choose 2 picture cards.','Làm cho lớp học sáng hơn. Chọn 2 thẻ hình.');
+ if(!m.done)h+=turnBox();
+ h+='<div class="grid4">'+ORD1.map(i=>{const c=C1[i],sel=m.sel.includes(i),rev=m.done||m.tries>=1&&false;let cls=sel?' sel':'';if(m.done)cls+=c.ok?' right':(sel?' wrong':' dim');return '<button class="pc'+cls+'" data-c1="'+i+'"'+(m.done?' disabled':'')+'><div class="im">'+(c.svg?LAMP(c.k==='lamp_on'):IMG(c.k))+'</div><span>'+bi(c.en,c.vi)+'</span>'+(sel&&!m.done?'<i class="tick">✓</i>':'')+'</button>'}).join('')+'</div>';
+ if(!m.done)h+='<div class="act"><span class="cnt">'+m.sel.length+' / 2 '+tx('chosen','đã chọn')+'</span><button class="b go big" id="chk1"'+(m.sel.length!==2?' disabled':'')+'>✔ '+bi('Check','Kiểm tra')+'</button></div>';
+ else h+='<div class="done">'+'⭐'.repeat(G.stars[0])+' '+bi('To make the classroom brighter: open the curtains and switch on the lights.','Để lớp học sáng hơn: mở rèm cửa và bật đèn.')+'</div><div class="act"><button class="b go big" data-go="m2">'+bi('Next mission','Nhiệm vụ tiếp theo')+' ➜</button></div>';
+ return h}
+function vM2(){const m=G.m2;let h=mHead(2)+probBox(IMG('car_off'),'The driver cannot see clearly.','Tài xế không nhìn rõ.','Choose what the driver needs.','Chọn thứ tài xế cần.');
+ if(!m.pDone)h+=turnBox()+'<div class="grid2">'+m.order.map(k=>'<button class="pc wide'+(m.pick===k?' wrong':'')+'" data-c2="'+k+'"><div class="im">'+IMG(k)+'</div><span>'+(k==='car_on'?bi('Car lights ON','Đèn xe BẬT'):bi('Car lights OFF','Đèn xe TẮT'))+'</span></button>').join('')+'</div>';
+ else{h+='<div class="okline">✅ '+bi('The car lights are ON. Now the driver can see!','Đèn xe đã BẬT. Bây giờ tài xế nhìn thấy rồi!')+'</div><div class="pc wide right solo"><div class="im">'+IMG('car_on')+'</div></div>';
+  h+=(!m.wDone?turnBox():'')+'<div class="sent">'+bi('The car lights help the driver ','Đèn xe giúp tài xế ')+'<span class="blank'+(m.wDone?' fill':'')+'">'+(m.wDone?tx('see','nhìn thấy'):'_____')+'</span>.</div>';
+  if(!m.wDone)h+='<div class="words">'+[['see','nhìn thấy'],['sleep','ngủ'],['sing','hát']].map(w=>'<button class="wd'+(m.word===w[0]?' wrong':'')+'" data-w2="'+w[0]+'">'+bi(w[0],w[1])+'</button>').join('')+'</div>';
+  else h+='<div class="act"><button class="b go big" data-go="m3">'+bi('Next mission','Nhiệm vụ tiếp theo')+' ➜</button></div>'}
+ return h}
+const CAVES={A:'cave_deep',B:'cave_entrance',C:'cave_middle'};
+function vM3(){const m=G.m3;let h=mHead(3)+'<div class="mis3">🎯 '+bi('Put the pictures in order from the BRIGHTEST to the DARKEST.','Xếp các bức tranh theo thứ tự từ SÁNG NHẤT đến TỐI NHẤT.')+'</div>';
+ if(!m.oDone){h+=turnBox()+'<div class="grid3">'+['A','B','C'].map(L=>'<button class="pc cave'+(m.slots.includes(L)?' used':'')+'" data-c3="'+L+'"><div class="im">'+IMG(CAVES[L])+'</div><span class="big">'+L+'</span></button>').join('')+'</div>'+
+  '<div class="slots">'+[0,1,2].map(i=>'<div class="slot'+(m.slots[i]?' full':'')+'" data-s3="'+i+'"><small>'+[tx('☀️ Brightest','☀️ Sáng nhất'),'2',tx('🌑 Darkest','🌑 Tối nhất')][i]+'</small>'+(m.slots[i]?'<div class="im">'+IMG(CAVES[m.slots[i]])+'</div><b>'+m.slots[i]+'</b>':'<b class="q">?</b>')+'</div>').join('<i class="arr">➜</i>')+'</div>'+
+  '<div class="act"><button class="b" id="clr3">↺ '+bi('Clear','Xóa')+'</button><button class="b go big" id="chk3"'+(m.slots.length!==3?' disabled':'')+'>✔ '+bi('Check the order','Kiểm tra thứ tự')+'</button></div>'}
+ else{h+='<div class="okline">✅ '+bi('B → C → A. The entrance is the brightest. Deep inside is the darkest.','B → C → A. Cửa hang sáng nhất. Sâu bên trong tối nhất.')+'</div><div class="slots small">'+['B','C','A'].map(L=>'<div class="slot full"><div class="im">'+IMG(CAVES[L])+'</div><b>'+L+'</b></div>').join('<i class="arr">➜</i>')+'</div>'+
+  (!m.wDone?turnBox():'')+'<div class="sent">'+bi('The further we go inside, the ','Càng đi sâu vào trong, càng ')+'<span class="blank'+(m.wDone?' fill':'')+'">'+(m.wDone?tx('darker','tối'):'_____')+'</span>'+tx(' it gets.','.')+'</div>';
+  if(!m.wDone)h+='<div class="words">'+[['darker','tối hơn'],['brighter','sáng hơn']].map(w=>'<button class="wd'+(m.word===w[0]?' wrong':'')+'" data-w3="'+w[0]+'">'+bi(w[0],w[1])+'</button>').join('')+'</div>';
+  else h+='<div class="act"><button class="b go big" data-go="end">🏁 '+bi('See our stars','Xem số sao của nhóm')+'</button></div>'}
+ return h}
+function vEnd(){const t=total();return '<div class="end"><div class="trophy">'+(t>=5?'🏆':t>=3?'🥈':'🌟')+'</div><h1>'+bi('Light Rescue Team!','Đội giải cứu ánh sáng!')+'</h1><div class="gname">'+esc(G.group||tx('Our team','Nhóm của chúng em'))+'</div>'+(names().length?'<div class="mlist">'+names().map(esc).join(' • ')+'</div>':'')+
+ '<div class="bigstars">'+'⭐'.repeat(t)+'<i>'+'☆'.repeat(6-t)+'</i></div><div class="score">'+t+' / 6 '+tx('stars','sao')+'</div>'+
+ '<table class="tb"><tr><td>1. '+tx('Rescue the Classroom','Giải cứu lớp học')+'</td><td>'+'⭐'.repeat(G.stars[0])+'<i>'+'☆'.repeat(2-G.stars[0])+'</i></td></tr><tr><td>2. '+tx('Help the Driver','Giúp đỡ tài xế')+'</td><td>'+'⭐'.repeat(G.stars[1])+'<i>'+'☆'.repeat(2-G.stars[1])+'</i></td></tr><tr><td>3. '+tx('Find the Darkest Place','Tìm nơi tối nhất')+'</td><td>'+'⭐'.repeat(G.stars[2])+'<i>'+'☆'.repeat(2-G.stars[2])+'</i></td></tr></table>'+
+ '<div class="learn"><b>💡 '+tx('We learned:','Chúng em đã học:')+'</b><ul><li>'+bi('Less light makes a place darker.','Ít ánh sáng làm nơi đó tối hơn.')+'</li><li>'+bi('Light helps us see.','Ánh sáng giúp chúng ta nhìn thấy.')+'</li><li>'+bi('The further we go into a cave, the darker it gets.','Càng đi sâu vào hang, càng tối.')+'</li></ul></div>'+
+ '<p class="show">🙋 '+bi('Raise your hand and show this screen to your teacher!','Giơ tay và cho thầy cô xem màn hình này!')+'</p><button class="b" id="again">↺ '+bi('New team','Nhóm mới')+'</button></div>'}
+function render(){$('#ttl').innerHTML='🔦 '+bi('Light Rescue Mission!','Nhiệm vụ giải cứu ánh sáng!');$('#team').textContent=G.v==='start'?'':(G.group||tx('Our team','Nhóm'));$('#stars').textContent='⭐ '+total()+' / 6';
+ $('#main').innerHTML=G.v==='start'?vStart():G.v==='m1'?vM1():G.v==='m2'?vM2():G.v==='m3'?vM3():vEnd();$('#main').scrollTop=0;bind();save()}
+function award(mi){G.stars[mi]++;SFX.good();confetti(14)}
+function bind(){const go=$('#go');if(go)go.onclick=()=>{G.group=$('#gn').value.trim();$$('.mem').forEach(i=>G.mem[+i.dataset.i]=i.value);if(!G.group){toast(tx('Write your team name first!','Hãy viết tên nhóm trước!'),'bad');$('#gn').focus();return}G.v=!G.m1.done?'m1':!G.m2.wDone?'m2':!G.m3.wDone?'m3':'end';ac();render()};
+ $$('[data-go]').forEach(b=>b.onclick=()=>{G.v=b.dataset.go;nextTurn();if(G.v==='end'){SFX.fan();confetti(40);$('#toast').className=''}render()});
+ // mission 1
+ $$('[data-c1]').forEach(b=>b.onclick=()=>{const i=+b.dataset.c1,s=G.m1.sel;SFX.pick();if(s.includes(i))s.splice(s.indexOf(i),1);else{if(s.length>=2)s.shift();s.push(i)}render()});
+ const c1=$('#chk1');if(c1)c1.onclick=()=>{const m=G.m1,good=m.sel.filter(i=>C1[i].ok).length;m.tries++;
+  if(m.tries===1){G.stars[0]=good}
+  if(good===2){m.done=1;if(m.tries===1){SFX.good();confetti(20)}toast(good===2&&m.tries===1?'⭐⭐ '+tx('Perfect! Two stars!','Tuyệt vời! Hai ngôi sao!'):'✅ '+tx('Now it is right!','Bây giờ đúng rồi!'),'good');nextTurn()}
+  else{SFX.bad();if(m.tries>=2){m.done=1;toast(tx('Look at the green cards. They make the classroom brighter.','Nhìn các thẻ màu xanh. Chúng làm lớp học sáng hơn.'),'bad')}else toast((good?'⭐ ':'')+tx(good+' card is right. Think again and change one card!',good+' thẻ đúng. Suy nghĩ lại và đổi một thẻ!'),'bad')}render()};
+ // mission 2
+ $$('[data-c2]').forEach(b=>b.onclick=()=>{const k=b.dataset.c2,m=G.m2;if(k==='car_on'){if(m.pick===null)award(1);m.pDone=1;nextTurn();toast('✅ '+tx('Yes! The car lights help.','Đúng rồi! Đèn xe giúp tài xế.'),'good')}else{m.pick=k;SFX.bad();toast(tx('The road is still dark. Try again!','Con đường vẫn tối. Thử lại nhé!'),'bad')}render()});
+ $$('[data-w2]').forEach(b=>b.onclick=()=>{const w=b.dataset.w2,m=G.m2;if(w==='see'){if(m.word===null)award(1);m.wDone=1;toast('✅ '+tx('The car lights help the driver see!','Đèn xe giúp tài xế nhìn thấy!'),'good')}else{m.word=w;SFX.bad();toast(tx('Read the sentence again!','Đọc lại câu nhé!'),'bad')}render()});
+ // mission 3
+ $$('[data-c3]').forEach(b=>b.onclick=()=>{const L=b.dataset.c3,s=G.m3.slots;if(s.includes(L)||s.length>=3)return;SFX.pick();s.push(L);render()});
+ $$('[data-s3]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s3;if(G.m3.slots[i]){G.m3.slots.splice(i,1);render()}});
+ const cl=$('#clr3');if(cl)cl.onclick=()=>{G.m3.slots=[];render()};
+ const c3=$('#chk3');if(c3)c3.onclick=()=>{const m=G.m3;m.tries++;if(m.slots.join('')==='BCA'){if(m.tries===1)award(2);m.oDone=1;nextTurn();toast('✅ '+tx('Great order!','Thứ tự rất đúng!'),'good')}else{SFX.bad();if(m.tries>=2){m.oDone=1;toast(tx('Look at the right order: B → C → A.','Hãy xem thứ tự đúng: B → C → A.'),'bad')}else{toast(tx('Not yet. Which picture has the most light?','Chưa đúng. Bức tranh nào có nhiều ánh sáng nhất?'),'bad');m.slots=[]}}render()};
+ $$('[data-w3]').forEach(b=>b.onclick=()=>{const w=b.dataset.w3,m=G.m3;if(w==='darker'){if(m.word===null)award(2);m.wDone=1;toast('✅ '+tx('The further we go inside, the darker it gets!','Càng đi sâu vào trong, càng tối!'),'good')}else{m.word=w;SFX.bad();toast(tx('Look at the cave pictures again!','Nhìn lại các bức tranh hang động nhé!'),'bad')}render()});
+ const ag=$('#again');if(ag)ag.onclick=()=>{if(window.confirm(tx('Start again with a new team?','Bắt đầu lại với nhóm mới?'))){G=fresh();render()}}}
+$('#homeL').onclick=()=>{if(G.v!=='start'&&!window.confirm(tx('Go back to the start? Your stars will stay.','Quay về màn hình đầu? Số sao vẫn được giữ.')))return;G.v='start';render()};
+document.getElementById('viBtn').addEventListener('click',()=>setTimeout(()=>{VI=document.body.classList.contains('vi-on');render()},0));
+new MutationObserver(()=>{if(SCR.classList.contains('on')){VI=document.body.classList.contains('vi-on');render()}}).observe(SCR,{attributes:true,attributeFilter:['class']});
+render();
 })();
 </script>
 <script>
